@@ -1,18 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-import { Card } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+import {
+  GoogleMap,
+  useJsApiLoader,
+  Polygon,
+} from '@react-google-maps/api';
+import { Layers, Loader } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
-import { Layers } from 'lucide-react';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
+import { Switch } from '@/components/ui/switch';
 
 type LayerVisibility = {
   claims: boolean;
@@ -20,69 +23,137 @@ type LayerVisibility = {
   waterbodies: boolean;
 };
 
+const mapContainerStyle = {
+  height: '500px',
+  width: '100%',
+};
+
+const center = {
+  lat: 21.5,
+  lng: 82.5,
+};
+
 const claimData = [
   {
     id: 'claim-1',
     status: 'Verified',
-    coords: { top: '20%', left: '30%', width: '15%', height: '10%' },
     state: 'Madhya Pradesh',
+    path: [
+      { lat: 23.5, lng: 79.5 },
+      { lat: 24.0, lng: 80.0 },
+      { lat: 23.0, lng: 80.5 },
+    ],
   },
   {
     id: 'claim-2',
     status: 'Pending Review',
-    coords: { top: '50%', left: '65%', width: '12%', height: '15%' },
     state: 'Odisha',
+    path: [
+      { lat: 20.0, lng: 85.0 },
+      { lat: 20.5, lng: 85.5 },
+      { lat: 19.5, lng: 85.5 },
+    ],
   },
   {
     id: 'claim-3',
     status: 'Rejected',
-    coords: { top: '70%', left: '25%', width: '10%', height: '12%' },
     state: 'Telangana',
+    path: [
+      { lat: 18.0, lng: 79.0 },
+      { lat: 18.5, lng: 79.5 },
+      { lat: 17.5, lng: 79.5 },
+    ],
   },
   {
     id: 'claim-4',
     status: 'Verified',
-    coords: { top: '35%', left: '80%', width: '8%', height: '10%' },
     state: 'Tripura',
+    path: [
+      { lat: 23.8, lng: 91.5 },
+      { lat: 24.0, lng: 91.8 },
+      { lat: 23.6, lng: 91.8 },
+    ],
   },
 ];
 
 const farmlandData = [
   {
     id: 'farm-1',
-    coords: { top: '15%', left: '10%', width: '18%', height: '15%' },
+    path: [
+      { lat: 22.5, lng: 78.5 },
+      { lat: 23.0, lng: 79.0 },
+      { lat: 22.0, lng: 79.0 },
+    ],
   },
   {
     id: 'farm-2',
-    coords: { top: '60%', left: '40%', width: '25%', height: '20%' },
+    path: [
+      { lat: 19.0, lng: 83.0 },
+      { lat: 19.5, lng: 83.5 },
+      { lat: 18.5, lng: 83.5 },
+    ],
   },
 ];
 
 const waterbodyData = [
   {
     id: 'water-1',
-    coords: { top: '40%', left: '5%', width: '10%', height: '30%' },
+    path: [
+      { lat: 21.0, lng: 81.0 },
+      { lat: 21.5, lng: 81.5 },
+      { lat: 20.5, lng: 81.5 },
+    ],
   },
   {
     id: 'water-2',
-    coords: { top: '10%', left: '50%', width: '30%', height: '8%' },
+    path: [
+      { lat: 24.5, lng: 92.0 },
+      { lat: 24.7, lng: 92.2 },
+      { lat: 24.3, lng: 92.2 },
+    ],
   },
 ];
 
-const getStatusColor = (status: string) => {
+const getStatusOptions = (status: string) => {
   switch (status) {
     case 'Verified':
-      return 'bg-green-500/50 border-green-400';
+      return {
+        fillColor: '#22c55e',
+        strokeColor: '#16a34a',
+      };
     case 'Pending Review':
-      return 'bg-yellow-500/50 border-yellow-400';
+      return {
+        fillColor: '#f59e0b',
+        strokeColor: '#d97706',
+      };
     case 'Rejected':
-      return 'bg-red-500/50 border-red-400';
+      return {
+        fillColor: '#ef4444',
+        strokeColor: '#dc2626',
+      };
     default:
-      return 'bg-gray-500/50 border-gray-400';
+      return {
+        fillColor: '#6b7280',
+        strokeColor: '#4b5563',
+      };
   }
 };
 
+const polygonOptions = {
+  fillOpacity: 0.5,
+  strokeWeight: 2,
+  clickable: true,
+  draggable: false,
+  editable: false,
+  geodesic: false,
+  zIndex: 1,
+};
+
 export function InteractiveMap() {
+  const { isLoaded, loadError } = useJsApiLoader({
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '',
+  });
+
   const [layers, setLayers] = useState<LayerVisibility>({
     claims: true,
     farmlands: true,
@@ -93,57 +164,74 @@ export function InteractiveMap() {
     setLayers((prev) => ({ ...prev, [layer]: !prev[layer] }));
   };
 
+  if (loadError) {
+    return (
+      <div className="flex h-[500px] w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
+        Error loading map. Please check your API key.
+      </div>
+    );
+  }
+
   return (
     <div className="relative h-[500px] w-full rounded-md bg-muted overflow-hidden">
-      <Image
-        src="https://picsum.photos/seed/satellite/1200/800"
-        alt="Satellite map background"
-        fill
-        className="object-cover"
-        data-ai-hint="satellite map"
-      />
-      <div className="absolute inset-0 bg-black/10" />
-
-      {/* Data Layers */}
-      {layers.claims &&
-        claimData.map((claim) => (
-          <div
-            key={claim.id}
-            className={cn(
-              'absolute rounded-md border-2 transition-opacity duration-300',
-              getStatusColor(claim.status)
-            )}
-            style={claim.coords}
-          >
-             <div className="p-1 text-white text-xs font-bold">{claim.state}</div>
-          </div>
-        ))}
-
-      {layers.farmlands &&
-        farmlandData.map((farm) => (
-          <div
-            key={farm.id}
-            className="absolute rounded-lg border-2 border-orange-300 bg-orange-800/40 transition-opacity duration-300"
-            style={farm.coords}
-          />
-        ))}
-
-      {layers.waterbodies &&
-        waterbodyData.map((water) => (
-          <div
-            key={water.id}
-            className="absolute rounded-full border-2 border-blue-300 bg-blue-500/50 transition-opacity duration-300"
-            style={water.coords}
-          />
-        ))}
+      {isLoaded ? (
+        <GoogleMap
+          mapContainerStyle={mapContainerStyle}
+          center={center}
+          zoom={5}
+          mapTypeId="satellite"
+          options={{
+            streetViewControl: false,
+            mapTypeControl: false,
+            fullscreenControl: false,
+          }}
+        >
+          {layers.claims &&
+            claimData.map((claim) => (
+              <Polygon
+                key={claim.id}
+                paths={claim.path}
+                options={{
+                  ...polygonOptions,
+                  ...getStatusOptions(claim.status),
+                }}
+              />
+            ))}
+          {layers.farmlands &&
+            farmlandData.map((farm) => (
+              <Polygon
+                key={farm.id}
+                paths={farm.path}
+                options={{
+                  ...polygonOptions,
+                  fillColor: '#ca8a04',
+                  strokeColor: '#a16207',
+                }}
+              />
+            ))}
+          {layers.waterbodies &&
+            waterbodyData.map((water) => (
+              <Polygon
+                key={water.id}
+                paths={water.path}
+                options={{
+                  ...polygonOptions,
+                  fillColor: '#3b82f6',
+                  strokeColor: '#2563eb',
+                }}
+              />
+            ))}
+        </GoogleMap>
+      ) : (
+        <div className="flex h-full w-full items-center justify-center">
+          <Loader className="h-8 w-8 animate-spin" />
+        </div>
+      )}
 
       {/* Interactive Controls */}
       <Popover>
         <PopoverTrigger asChild>
-          <Button
-            variant="secondary"
-            className="absolute top-4 right-4"
-          >
+          <Button variant="secondary" className="absolute top-4 right-4">
             <Layers className="mr-2 h-4 w-4" />
             Layers
           </Button>
