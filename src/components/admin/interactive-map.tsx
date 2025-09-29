@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -45,22 +46,28 @@ const claimData = [
       { lat: 19.9, lng: 84.8 }, { lat: 19.95, lng: 84.8 }, { lat: 19.95, lng: 84.85 }, { lat: 19.9, lng: 84.85 }
     ]},
     { id: 'claim-11', status: 'Verified', state: 'Odisha', paths: [
-        { lat: 20.5, lng: 84.0 }, { lat: 20.55, lng: 84.0 }, { lat: 20.55, lng: 84.05 }, { lat: 20.5, lng: 84.05 }
+        { lat: 20.45, lng: 84.0 }, { lat: 20.6, lng: 84.0 }, { lat: 20.6, lng: 84.15 }, { lat: 20.45, lng: 84.15 }
+    ]},
+    { id: 'claim-12', status: 'Verified', state: 'Odisha', paths: [
+        { lat: 19.8, lng: 84.2 }, { lat: 19.95, lng: 84.2 }, { lat: 19.95, lng: 84.35 }, { lat: 19.8, lng: 84.35 }
+    ]},
+    { id: 'claim-13', status: 'Verified', state: 'Odisha', paths: [
+        { lat: 21.1, lng: 85.1 }, { lat: 21.25, lng: 85.1 }, { lat: 21.25, lng: 85.25 }, { lat: 21.1, lng: 85.25 }
     ]},
 ];
 
 const farmlandData = [
-  { id: 'farm-1', pos: { lat: 22.5, lng: 78.5 } },
-  { id: 'farm-2', pos: { lat: 19.0, lng: 83.0 } },
-  { id: 'farm-3', pos: { lat: 22.8, lng: 78.9 } },
-  { id: 'farm-4', pos: { lat: 19.3, lng: 83.3 } },
+  { id: 'farm-1', pos: { lat: 20.1, lng: 85.2 } },
+  { id: 'farm-2', pos: { lat: 19.5, lng: 84.5 } },
+  { id: 'farm-3', pos: { lat: 21.0, lng: 84.9 } },
+  { id: 'farm-4', pos: { lat: 19.8, lng: 85.5 } },
 ];
 
 const waterbodyData = [
-  { id: 'water-1', pos: { lat: 21.0, lng: 81.0 } },
-  { id: 'water-2', pos: { lat: 24.5, lng: 92.0 } },
-  { id: 'water-3', pos: { lat: 21.3, lng: 81.3 } },
-  { id: 'water-4', pos: { lat: 24.7, lng: 92.2 } },
+  { id: 'water-1', pos: { lat: 20.0, lng: 85.4 } },
+  { id: 'water-2', pos: { lat: 19.7, lng: 84.3 } },
+  { id: 'water-3', pos: { lat: 21.2, lng: 84.7 } },
+  { id: 'water-4', pos: { lat: 19.9, lng: 85.6 } },
 ];
 
 const getStatusColor = (status: string) => {
