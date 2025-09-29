@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Home,
   Upload,
@@ -120,7 +120,7 @@ export default function UploadClaimPage() {
                 <h1 className="text-xl font-semibold">Upload a New Claim</h1>
               </div>
             </header>
-            <main className="flex flex-1 flex-col items-center justify-center p-4 md:p-8">
+            <main className="flex flex-1 items-center justify-center p-4 md:p-8">
               <Card className="w-full max-w-4xl">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
