@@ -185,8 +185,8 @@ export default function DecisionSupportPage() {
                     <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem disabled className="font-bold">{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem disabled className="font-bold">{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem className="font-bold">{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem className="font-bold">{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
