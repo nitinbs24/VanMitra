@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
   Home,
   Upload,
@@ -42,6 +43,16 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 
 export default function UploadClaimPage() {
+  const [isFileUploaded, setIsFileUploaded] = useState(false);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files.length > 0) {
+      // In a real app, you would process the file here.
+      // For this prototype, we'll just simulate the upload.
+      setIsFileUploaded(true);
+    }
+  };
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -139,94 +150,97 @@ export default function UploadClaimPage() {
                           type="file"
                           className="hidden"
                           accept=".pdf"
+                          onChange={handleFileChange}
                         />
                       </label>
                     </div>
                   </div>
 
                   {/* Step 2 */}
-                  <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold">
-                      Step 2: Review and Confirm Your Details
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      Our system attempts to read your PDF and auto-fill this
-                      form. Please check all the details for accuracy and fill
-                      in any empty fields.
-                    </p>
-                    <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="claimant-name">
-                          Claimant Name(s) or Community Name
-                        </Label>
-                        <Input
-                          id="claimant-name"
-                          placeholder="e.g., Ramu Gond or Van Suraksha Samiti"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="father-name">
-                          Father's / Husband's Name
-                        </Label>
-                        <Input
-                          id="father-name"
-                          placeholder="Only for individual claims"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="claim-type">Claim Type</Label>
-                        <Select>
-                          <SelectTrigger id="claim-type">
-                            <SelectValue placeholder="Select claim type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="ifr">
-                              Individual Forest Right (IFR)
-                            </SelectItem>
-                            <SelectItem value="cfr">
-                              Community Forest Right (CFR)
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="village">Village</Label>
-                        <Input id="village" placeholder="e.g., Konda Gaon" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="district">District</Label>
-                        <Input id="district" placeholder="e.g., Bastar" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="state">State</Label>
-                        <Input id="state" placeholder="e.g., Madhya Pradesh" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="claim-area">
-                          Claim Area (in Hectares)
-                        </Label>
-                        <Input
-                          id="claim-area"
-                          type="number"
-                          placeholder="e.g., 2.5"
-                        />
-                      </div>
-                      <div className="space-y-2 md:col-span-2">
-                        <Label htmlFor="description">
-                          Brief Description or List of Evidence Submitted
-                        </Label>
-                        <Textarea
-                          id="description"
-                          placeholder="e.g., Ancestral land used for cultivation for 3 generations. Documents submitted include voter ID, ration card, and a map drawn by the village elders."
-                          rows={4}
-                        />
-                      </div>
-                    </form>
-                  </div>
-                  
-                  <Button size="lg" className="w-full md:w-auto">
-                    Submit Claim Application
-                  </Button>
+                  {isFileUploaded && (
+                    <div className="space-y-4 animate-in fade-in duration-500">
+                      <h2 className="text-2xl font-semibold">
+                        Step 2: Review and Confirm Your Details
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        Our system attempts to read your PDF and auto-fill this
+                        form. Please check all the details for accuracy and fill
+                        in any empty fields.
+                      </p>
+                      <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div className="space-y-2">
+                          <Label htmlFor="claimant-name">
+                            Claimant Name(s) or Community Name
+                          </Label>
+                          <Input
+                            id="claimant-name"
+                            placeholder="e.g., Ramu Gond or Van Suraksha Samiti"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="father-name">
+                            Father's / Husband's Name
+                          </Label>
+                          <Input
+                            id="father-name"
+                            placeholder="Only for individual claims"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="claim-type">Claim Type</Label>
+                          <Select>
+                            <SelectTrigger id="claim-type">
+                              <SelectValue placeholder="Select claim type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="ifr">
+                                Individual Forest Right (IFR)
+                              </SelectItem>
+                              <SelectItem value="cfr">
+                                Community Forest Right (CFR)
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="village">Village</Label>
+                          <Input id="village" placeholder="e.g., Konda Gaon" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="district">District</Label>
+                          <Input id="district" placeholder="e.g., Bastar" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="state">State</Label>
+                          <Input id="state" placeholder="e.g., Madhya Pradesh" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="claim-area">
+                            Claim Area (in Hectares)
+                          </Label>
+                          <Input
+                            id="claim-area"
+                            type="number"
+                            placeholder="e.g., 2.5"
+                          />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                          <Label htmlFor="description">
+                            Brief Description or List of Evidence Submitted
+                          </Label>
+                          <Textarea
+                            id="description"
+                            placeholder="e.g., Ancestral land used for cultivation for 3 generations. Documents submitted include voter ID, ration card, and a map drawn by the village elders."
+                            rows={4}
+                          />
+                        </div>
+                      </form>
+
+                      <Button size="lg" className="w-full md:w-auto">
+                        Submit Claim Application
+                      </Button>
+                    </div>
+                  )}
 
                 </CardContent>
               </Card>
