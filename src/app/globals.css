@@ -11,6 +11,7 @@
     --popover: 35 40% 94%; /* light beige */
     --popover-foreground: 30 25% 15%; /* dark brown */
     --primary: 140 60% 35%; /* forest green */
+    --primary-hover: 140 60% 30%; /* darker forest green */
     --primary-foreground: 140 20% 95%;
     --secondary: 40 50% 90%; /* light tan */
     --secondary-foreground: 30 25% 15%; /* dark brown */
@@ -46,6 +47,7 @@
     --popover: 30 10% 10%;
     --popover-foreground: 40 10% 85%;
     --primary: 140 60% 40%;
+    --primary-hover: 140 60% 35%;
     --primary-foreground: 140 20% 95%;
     --secondary: 30 10% 20%;
     --secondary-foreground: 40 10% 85%;
