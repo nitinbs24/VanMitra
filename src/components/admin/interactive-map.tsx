@@ -5,6 +5,7 @@ import {
   GoogleMap,
   useJsApiLoader,
   MarkerF,
+  PolygonF,
 } from '@react-google-maps/api';
 import { Layers, Loader, Leaf, Droplet } from 'lucide-react';
 
@@ -29,22 +30,23 @@ const mapContainerStyle = {
 };
 
 const center = {
-  lat: 21.5,
-  lng: 82.5,
+  lat: 20.5,
+  lng: 84.5,
 };
 
-// More detailed claim data with point locations
 const claimData = [
-  { id: 'claim-1', status: 'Verified', state: 'Madhya Pradesh', pos: { lat: 23.5, lng: 79.5 } },
-  { id: 'claim-2', status: 'Pending Review', state: 'Odisha', pos: { lat: 20.2, lng: 85.0 } },
-  { id: 'claim-3', status: 'Rejected', state: 'Telangana', pos: { lat: 18.0, lng: 79.2 } },
-  { id: 'claim-4', status: 'Verified', state: 'Tripura', pos: { lat: 23.8, lng: 91.5 } },
-  { id: 'claim-5', status: 'Verified', state: 'Madhya Pradesh', pos: { lat: 23.7, lng: 79.8 } },
-  { id: 'claim-6', status: 'Pending Review', state: 'Odisha', pos: { lat: 20.8, lng: 85.3 } },
-  { id: 'claim-7', status: 'Rejected', state: 'Telangana', pos: { lat: 18.3, lng: 79.7 } },
-  { id: 'claim-8', status: 'Verified', state: 'Tripura', pos: { lat: 23.9, lng: 91.7 } },
-  { id: 'claim-9', status: 'Pending Review', state: 'Madhya Pradesh', pos: { lat: 24.1, lng: 79.1 } },
-  { id: 'claim-10', status: 'Rejected', state: 'Odisha', pos: { lat: 19.9, lng: 84.8 } },
+    { id: 'claim-2', status: 'Pending Review', state: 'Odisha', paths: [
+      { lat: 20.2, lng: 85.0 }, { lat: 20.25, lng: 85.0 }, { lat: 20.25, lng: 85.05 }, { lat: 20.2, lng: 85.05 }
+    ]},
+    { id: 'claim-6', status: 'Pending Review', state: 'Odisha', paths: [
+      { lat: 20.8, lng: 85.3 }, { lat: 20.85, lng: 85.3 }, { lat: 20.85, lng: 85.35 }, { lat: 20.8, lng: 85.35 }
+    ]},
+    { id: 'claim-10', status: 'Rejected', state: 'Odisha', paths: [
+      { lat: 19.9, lng: 84.8 }, { lat: 19.95, lng: 84.8 }, { lat: 19.95, lng: 84.85 }, { lat: 19.9, lng: 84.85 }
+    ]},
+    { id: 'claim-11', status: 'Verified', state: 'Odisha', paths: [
+        { lat: 20.5, lng: 84.0 }, { lat: 20.55, lng: 84.0 }, { lat: 20.55, lng: 84.05 }, { lat: 20.5, lng: 84.05 }
+    ]},
 ];
 
 const farmlandData = [
@@ -110,16 +112,6 @@ export function InteractiveMap() {
     );
   }
   
-  // Generates SVG for a colored dot
-  const getClaimIcon = (color: string) => {
-    if (!window.google) return null;
-    return {
-      url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${color}" stroke="white" stroke-width="10" /></svg>`,
-      scaledSize: new window.google.maps.Size(12, 12),
-      anchor: new window.google.maps.Point(6, 6),
-    };
-  };
-
   const farmlandsIcon = {
     url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a10 10 0 0 0 10 10zM2 13a10 10 0 0 1 10-10 10 10 0 0 1 10 10h-2a7 7 0 0 0-7-7 7 7 0 0 0-7 7z"/></svg>`,
     scaledSize: isLoaded ? new window.google.maps.Size(24, 24) : undefined,
@@ -138,7 +130,7 @@ export function InteractiveMap() {
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
           center={center}
-          zoom={5}
+          zoom={7}
           mapTypeId="satellite"
           options={{
             streetViewControl: false,
@@ -147,13 +139,18 @@ export function InteractiveMap() {
           }}
         >
           {layers.claims &&
-            claimData.map((claim) => (
-              <MarkerF
-                key={claim.id}
-                position={claim.pos}
-                icon={getClaimIcon(getStatusColor(claim.status)) ?? undefined}
-                title={`Claim ${claim.id}: ${claim.status}`}
-              />
+            claimData.filter(claim => claim.state === 'Odisha').map((claim) => (
+                <PolygonF
+                    key={claim.id}
+                    paths={claim.paths}
+                    options={{
+                        fillColor: getStatusColor(claim.status),
+                        fillOpacity: 0.4,
+                        strokeColor: getStatusColor(claim.status),
+                        strokeOpacity: 1,
+                        strokeWeight: 2,
+                    }}
+                />
             ))}
           {layers.farmlands &&
             farmlandData.map((farm) => (
