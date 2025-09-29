@@ -207,7 +207,7 @@ export default function AdminDashboard() {
                     </TabsList>
                   </Tabs>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="h-[500px] w-full">
                   <InteractiveMap selectedState={selectedState} />
                 </CardContent>
               </Card>

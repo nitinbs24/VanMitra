@@ -172,7 +172,7 @@ export default function ForestWatchdogPage() {
                         </CardContent>
                     </Card>
                     <div className="relative h-full min-h-[400px] w-full rounded-md bg-muted overflow-hidden">
-                        <InteractiveMap selectedState="odisha" onPolygonClick={handlePolygonClick} isClickable={analysisMode === 'select'} />
+                        <InteractiveMap selectedState="odisha" onPolygonClick={handlePolygonClick} isClickable={analysisMode === 'select'} showLayers={{ claims: true, farmlands: false, waterbodies: false, settlements: false }} />
                     </div>
                 </div>
                 <div className="flex h-full flex-col gap-4">
@@ -203,7 +203,7 @@ export default function ForestWatchdogPage() {
                                  <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                                      <AlertTriangle className="h-6 w-6 text-destructive" />
                                      <CardTitle className="text-lg text-destructive">AI Alert</CardTitle>
-                                 </CardHeader>
+                                 </Header>
                                  <CardContent>
                                      <p><strong>Deforestation Detected:</strong> {currentAnalysis.deforestation} Ha</p>
                                      <p className="text-sm text-destructive">{currentAnalysis.alert}</p>
@@ -219,7 +219,7 @@ export default function ForestWatchdogPage() {
                                <CardTitle>Alerts Overview</CardTitle>
                             </div>
                             <CardDescription>High-priority alerts from monitored zones.</CardDescription>
-                        </CardHeader>
+                        </Header>
                         <CardContent className="space-y-4">
                              {alerts.map(alert => (
                                  <Alert key={alert.id} variant={alert.severity === 'High' ? 'destructive' : 'default'}>
