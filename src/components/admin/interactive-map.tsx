@@ -200,7 +200,7 @@ export function InteractiveMap({ selectedState }: InteractiveMapProps) {
           mapTypeId="satellite"
           options={{
             streetViewControl: false,
-            mapTypeControl: false,
+            mapTypeControl: true,
             fullscreenControl: false,
           }}
         >
