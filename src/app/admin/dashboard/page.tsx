@@ -53,7 +53,7 @@ export default function AdminDashboard() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/decision-support">
                   <FileText />
                   Decision Support System
                 </SidebarMenuButton>
