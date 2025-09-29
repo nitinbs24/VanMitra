@@ -8,7 +8,7 @@ import {
   MarkerF,
   PolygonF,
 } from '@react-google-maps/api';
-import { Layers, Loader, Leaf, Droplet } from 'lucide-react';
+import { Layers, Loader, Leaf, Droplet, Building } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -23,6 +23,7 @@ type LayerVisibility = {
   claims: boolean;
   farmlands: boolean;
   waterbodies: boolean;
+  settlements: boolean;
 };
 
 const mapContainerStyle = {
@@ -49,25 +50,37 @@ const claimData = [
         { lat: 20.45, lng: 84.0 }, { lat: 20.6, lng: 84.0 }, { lat: 20.6, lng: 84.15 }, { lat: 20.45, lng: 84.15 }
     ]},
     { id: 'claim-12', status: 'Verified', state: 'Odisha', paths: [
-        { lat: 19.8, lng: 84.2 }, { lat: 19.95, lng: 84.2 }, { lat: 19.95, lng: 84.35 }, { lat: 19.8, lng: 84.35 }
+        { lat: 19.8, lng: 84.2 }, { lat: 19.95, lng: 84.2 }, { lat: 19.95, lng: 84.45 }, { lat: 19.8, lng: 84.45 }
     ]},
     { id: 'claim-13', status: 'Verified', state: 'Odisha', paths: [
-        { lat: 21.1, lng: 85.1 }, { lat: 21.25, lng: 85.1 }, { lat: 21.25, lng: 85.25 }, { lat: 21.1, lng: 85.25 }
+        { lat: 21.1, lng: 85.1 }, { lat: 21.25, lng: 85.1 }, { lat: 21.25, lng: 85.35 }, { lat: 21.1, lng: 85.35 }
+    ]},
+     { id: 'claim-14', status: 'Verified', state: 'Odisha', paths: [
+        { lat: 20.7, lng: 84.4 }, { lat: 20.85, lng: 84.4 }, { lat: 20.85, lng: 84.55 }, { lat: 20.7, lng: 84.55 }
+    ]},
+    { id: 'claim-15', status: 'Verified', state: 'Odisha', paths: [
+        { lat: 20.1, lng: 84.6 }, { lat: 20.25, lng: 84.6 }, { lat: 20.25, lng: 84.75 }, { lat: 20.1, lng: 84.75 }
     ]},
 ];
 
 const farmlandData = [
-  { id: 'farm-1', pos: { lat: 20.1, lng: 85.2 } },
-  { id: 'farm-2', pos: { lat: 19.5, lng: 84.5 } },
-  { id: 'farm-3', pos: { lat: 21.0, lng: 84.9 } },
-  { id: 'farm-4', pos: { lat: 19.8, lng: 85.5 } },
+  { id: 'farm-1', pos: { lat: 20.35, lng: 84.3 } },
+  { id: 'farm-2', pos: { lat: 20.6, lng: 85.0 } },
+  { id: 'farm-3', pos: { lat: 20.9, lng: 84.8 } },
+  { id: 'farm-4', pos: { lat: 20.0, lng: 84.15 } },
 ];
 
 const waterbodyData = [
-  { id: 'water-1', pos: { lat: 20.0, lng: 85.4 } },
-  { id: 'water-2', pos: { lat: 19.7, lng: 84.3 } },
-  { id: 'water-3', pos: { lat: 21.2, lng: 84.7 } },
-  { id: 'water-4', pos: { lat: 19.9, lng: 85.6 } },
+  { id: 'water-1', pos: { lat: 20.7, lng: 84.9 } }, // Near Mahanadi River
+  { id: 'water-2', pos: { lat: 20.28, lng: 84.5 } }, // Smaller river
+  { id: 'water-3', pos: { lat: 21.0, lng: 84.5 } }, // Another part of Mahanadi
+  { id: 'water-4', pos: { lat: 19.9, lng: 84.4 } }, // Near Rushikulya River
+];
+
+const settlementData = [
+    { id: 'settlement-1', pos: { lat: 20.5, lng: 84.85 } },
+    { id: 'settlement-2', pos: { lat: 20.15, lng: 84.25 } },
+    { id: 'settlement-3', pos: { lat: 20.95, lng: 85.2 } },
 ];
 
 const getStatusColor = (status: string) => {
@@ -97,6 +110,7 @@ export function InteractiveMap() {
     claims: true,
     farmlands: true,
     waterbodies: true,
+    settlements: true,
   });
 
   const handleLayerToggle = (layer: keyof LayerVisibility) => {
@@ -127,6 +141,12 @@ export function InteractiveMap() {
 
   const waterbodiesIcon = {
     url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
+    scaledSize: isLoaded ? new window.google.maps.Size(24, 24) : undefined,
+    anchor: isLoaded ? new window.google.maps.Point(12, 12) : undefined,
+  };
+
+  const settlementsIcon = {
+    url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>`,
     scaledSize: isLoaded ? new window.google.maps.Size(24, 24) : undefined,
     anchor: isLoaded ? new window.google.maps.Point(12, 12) : undefined,
   };
@@ -177,6 +197,15 @@ export function InteractiveMap() {
                 title="Waterbody"
               />
             ))}
+           {layers.settlements &&
+            settlementData.map((settlement) => (
+              <MarkerF
+                key={settlement.id}
+                position={settlement.pos}
+                icon={settlementsIcon as any}
+                title="Settlement"
+              />
+            ))}
         </GoogleMap>
       ) : (
         <div className="flex h-full w-full items-center justify-center">
@@ -196,7 +225,10 @@ export function InteractiveMap() {
           <div className="space-y-4">
             <h4 className="font-medium leading-none">Map Layers</h4>
             <div className="flex items-center justify-between">
-              <Label htmlFor="claims-layer">Claim Status</Label>
+              <Label htmlFor="claims-layer" className="flex items-center gap-2">
+                <Layers className="h-4 w-4" />
+                Claim Status
+              </Label>
               <Switch
                 id="claims-layer"
                 checked={layers.claims}
@@ -204,7 +236,10 @@ export function InteractiveMap() {
               />
             </div>
             <div className="flex items-center justify-between">
-              <Label htmlFor="farmlands-layer">Farmlands</Label>
+              <Label htmlFor="farmlands-layer" className="flex items-center gap-2">
+                 <Leaf className="h-4 w-4 text-yellow-600" />
+                Farmlands
+              </Label>
               <Switch
                 id="farmlands-layer"
                 checked={layers.farmlands}
@@ -212,11 +247,25 @@ export function InteractiveMap() {
               />
             </div>
             <div className="flex items-center justify-between">
-              <Label htmlFor="waterbodies-layer">Waterbodies</Label>
+              <Label htmlFor="waterbodies-layer" className="flex items-center gap-2">
+                <Droplet className="h-4 w-4 text-blue-500" />
+                Waterbodies
+              </Label>
               <Switch
                 id="waterbodies-layer"
                 checked={layers.waterbodies}
                 onCheckedChange={() => handleLayerToggle('waterbodies')}
+              />
+            </div>
+             <div className="flex items-center justify-between">
+              <Label htmlFor="settlements-layer" className="flex items-center gap-2">
+                <Building className="h-4 w-4 text-purple-500" />
+                Settlements
+              </Label>
+              <Switch
+                id="settlements-layer"
+                checked={layers.settlements}
+                onCheckedChange={() => handleLayerToggle('settlements')}
               />
             </div>
           </div>
@@ -225,3 +274,5 @@ export function InteractiveMap() {
     </div>
   );
 }
+
+    
