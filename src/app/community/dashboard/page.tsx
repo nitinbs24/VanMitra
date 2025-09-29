@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Home, Upload, Lightbulb, Flag, Binoculars, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VanMitraLogo } from '@/components/ui/logo';
@@ -31,10 +31,24 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-import common from '@/app/locales/en/common.json';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
 
 export default function CommunityDashboard() {
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
+
 
   const stats = useMemo(() => {
     const approved = mockClaims.filter(
@@ -63,11 +77,11 @@ export default function CommunityDashboard() {
     });
 
     return [
-      { name: 'Approved', count: statuses.Approved, fill: 'hsl(var(--chart-1))' },
-      { name: 'Pending', count: statuses.Pending, fill: 'hsl(var(--chart-2))' },
+      { name: t.approved_claims, count: statuses.Approved, fill: 'hsl(var(--chart-1))' },
+      { name: t.pending_claims, count: statuses.Pending, fill: 'hsl(var(--chart-2))' },
       { name: 'Rejected', count: statuses.Rejected, fill: 'hsl(var(--destructive))' },
     ];
-  }, []);
+  }, [t]);
 
   const selectedClaim = useMemo(
     () => mockClaims.find((claim) => claim.claimId === selectedClaimId),
@@ -120,7 +134,7 @@ export default function CommunityDashboard() {
           </SidebarContent>
           <SidebarFooter>
             <Button variant="ghost" href="/">
-              Logout
+              {t.logout}
             </Button>
           </SidebarFooter>
         </Sidebar>
@@ -130,7 +144,7 @@ export default function CommunityDashboard() {
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <h1 className="text-xl font-semibold">
-                  Welcome back, Shankar!
+                  {t.welcome_back}
                 </h1>
               </div>
               <div className="flex items-center gap-2">
@@ -142,26 +156,26 @@ export default function CommunityDashboard() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <ClaimStatsCards stats={stats} translations={common} />
+                <ClaimStatsCards stats={stats} translations={t} />
                 <div className="col-span-1 hidden lg:block" />
-                <ClaimsBarChart data={chartData} translations={common} />
+                <ClaimsBarChart data={chartData} translations={t} />
               </div>
               <div>
                 <h2 className="mb-4 text-2xl font-bold">
-                  {common.my_claims}
+                  {t.my_claims}
                 </h2>
                 <div className="grid gap-6 md:grid-cols-2">
                   {mockClaims.map((claim) => (
@@ -169,7 +183,7 @@ export default function CommunityDashboard() {
                       key={claim.claimId}
                       claim={claim}
                       onViewDetails={() => setSelectedClaimId(claim.claimId)}
-                      translations={common}
+                      translations={t}
                     />
                   ))}
                 </div>
@@ -182,12 +196,10 @@ export default function CommunityDashboard() {
             claim={selectedClaim}
             isOpen={!!selectedClaimId}
             onOpenChange={() => setSelectedClaimId(null)}
-            translations={common}
+            translations={t}
           />
         )}
       </div>
     </SidebarProvider>
   );
 }
-
-    

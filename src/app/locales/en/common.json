@@ -11,5 +11,13 @@
   "timeline": "Timeline",
   "documents": "Documents",
   "upload_new_document": "Upload New Document",
-  "raise_a_dispute": "Raise a Dispute"
+  "raise_a_dispute": "Raise a Dispute",
+  "language": "Language",
+  "english": "English",
+  "hindi": "हिंदी (Hindi)",
+  "odia": "ଓଡ଼ିଆ (Odia)",
+  "bengali": "বাংলা (Bengali)",
+  "tamil": "தமிழ் (Tamil)",
+  "welcome_back": "Welcome back, Shankar!",
+  "logout": "Logout"
 }

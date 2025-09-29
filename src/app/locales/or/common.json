@@ -1,0 +1,23 @@
+
+{
+  "total_submitted_claims": "ମୋଟ ଦାଖଲ ହୋଇଥିବା ଦାବି",
+  "approved_claims": "ଅନୁମୋଦିତ ଦାବି",
+  "pending_claims": "ବିଚାରାଧୀନ ଦାବି",
+  "claim_status_breakdown": "ଦାବି ସ୍ଥିତିର ବିବରଣୀ",
+  "my_claims": "ମୋର ଦାବି",
+  "last_updated": "ଶେଷ ଅଦ୍ୟତନ",
+  "view_details": "ବିବରଣୀ ଦେଖନ୍ତୁ",
+  "claim_details": "ଦାବି ବିବରଣୀ",
+  "timeline": "ସମୟରେଖା",
+  "documents": "ଡକ୍ୟୁମେଣ୍ଟ୍‌",
+  "upload_new_document": "ନୂଆ ଡକ୍ୟୁମେଣ୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
+  "raise_a_dispute": "ଏକ ବିବାଦ ସୃଷ୍ଟି କରନ୍ତୁ",
+  "language": "ଭାଷା",
+  "english": "English",
+  "hindi": "हिंदी (Hindi)",
+  "odia": "ଓଡ଼ିଆ (Odia)",
+  "bengali": "বাংলা (Bengali)",
+  "tamil": "தமிழ் (Tamil)",
+  "welcome_back": "ପୁଣି ସ୍ୱାଗତ, ଶଙ୍କର!",
+  "logout": "ଲଗଆଉଟ୍"
+}

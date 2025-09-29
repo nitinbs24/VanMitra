@@ -1,0 +1,23 @@
+
+{
+  "total_submitted_claims": "कुल प्रस्तुत दावे",
+  "approved_claims": "स्वीकृत दावे",
+  "pending_claims": "लंबित दावे",
+  "claim_status_breakdown": "दावा स्थिति का विवरण",
+  "my_claims": "मेरे दावे",
+  "last_updated": "अंतिम अपडेट",
+  "view_details": "विवरण देखें",
+  "claim_details": "दावे का विवरण",
+  "timeline": "समयरेखा",
+  "documents": "दस्तावेज़",
+  "upload_new_document": "नया दस्तावेज़ अपलोड करें",
+  "raise_a_dispute": "विवाद उठाएँ",
+  "language": "भाषा",
+  "english": "English",
+  "hindi": "हिंदी (Hindi)",
+  "odia": "ଓଡ଼ିଆ (Odia)",
+  "bengali": "বাংলা (Bengali)",
+  "tamil": "தமிழ் (Tamil)",
+  "welcome_back": "वापसी पर स्वागत है, शंकर!",
+  "logout": "लॉग आउट"
+}
