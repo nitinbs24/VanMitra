@@ -120,7 +120,7 @@ export default function DecisionSupportPage() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/claim-management">
                   <Map />
                   Claim Management
                 </SidebarMenuButton>
@@ -212,3 +212,5 @@ export default function DecisionSupportPage() {
     </SidebarProvider>
   );
 }
+
+    

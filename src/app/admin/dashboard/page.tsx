@@ -65,7 +65,7 @@ export default function AdminDashboard() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/claim-management">
                   <Map />
                   Claim Management
                 </SidebarMenuButton>
@@ -203,3 +203,5 @@ export default function AdminDashboard() {
     </SidebarProvider>
   );
 }
+
+    
