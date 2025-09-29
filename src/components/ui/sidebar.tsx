@@ -557,6 +557,7 @@ const SidebarMenuButton = React.forwardRef<
     ref
   ) => {
     const { isMobile, state } = useSidebar()
+    const Comp = asChild ? Slot : "button";
 
     const buttonContent = (
       <Comp
@@ -568,8 +569,6 @@ const SidebarMenuButton = React.forwardRef<
         {...props}
       />
     );
-
-    const Comp = asChild ? Slot : "button";
 
     const button = href ? (
       <Link href={href} passHref legacyBehavior>
