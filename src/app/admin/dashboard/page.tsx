@@ -1,3 +1,4 @@
+
 import { Activity, AlertTriangle, FileText, Gavel, Home, Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -99,7 +100,7 @@ export default function AdminDashboard() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold">1,280</p>
+                    <p className="text-2xl font-bold">78</p>
                   </CardContent>
                 </Card>
                 <Card>
