@@ -11,6 +11,7 @@ import {
   Droplet,
   HeartPulse,
   Users,
+  Globe,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -41,6 +42,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const claims = [
   {
@@ -149,10 +158,29 @@ export default function DecisionSupportPage() {
           <div className="flex h-full flex-col">
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
-                <SidebarTrigger className="md:hidden" />
+                <SidebarTrigger />
                 <h1 className="text-xl font-semibold">
                   Decision Support System
                 </h1>
+              </div>
+              <div className="flex items-center gap-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon">
+                      <Globe className="h-4 w-4" />
+                      <span className="sr-only">Select Language</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>English</DropdownMenuItem>
+                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
+                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
+                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
+                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
@@ -235,3 +263,4 @@ export default function DecisionSupportPage() {
   );
 }
 
+    

@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Home, Upload, Lightbulb, Flag, Binoculars } from 'lucide-react';
+import { Home, Upload, Lightbulb, Flag, Binoculars, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
@@ -22,6 +22,14 @@ import { ClaimStatsCards } from '@/components/community/claim-stats-cards';
 import { ClaimsBarChart } from '@/components/community/claims-bar-chart';
 import { ClaimCard } from '@/components/community/claim-card';
 import { ClaimDetailsSheet } from '@/components/community/claim-details-sheet';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 import common from '@/app/locales/en/common.json';
 
@@ -120,10 +128,29 @@ export default function CommunityDashboard() {
           <div className="flex h-full flex-col">
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
-                <SidebarTrigger className="md:hidden" />
+                <SidebarTrigger />
                 <h1 className="text-xl font-semibold">
                   Welcome back, Shankar!
                 </h1>
+              </div>
+              <div className="flex items-center gap-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon">
+                      <Globe className="h-4 w-4" />
+                      <span className="sr-only">Select Language</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>English</DropdownMenuItem>
+                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
+                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
+                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
+                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
@@ -162,3 +189,5 @@ export default function CommunityDashboard() {
     </SidebarProvider>
   );
 }
+
+    
