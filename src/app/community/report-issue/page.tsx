@@ -5,9 +5,7 @@ import { useState, useEffect } from 'react';
 import {
   Home,
   Upload,
-  Lightbulb,
   Flag,
-  Binoculars,
   UploadCloud,
   CheckCircle,
   Globe,
@@ -104,21 +102,9 @@ export default function ReportIssuePage() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="/community/decision-support">
-                  <Lightbulb />
-                  {t.decision_support}
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
                 <SidebarMenuButton href="/community/report-issue" isActive>
                   <Flag />
                   {t.report_an_issue}
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton href="/community/forest-watchdog">
-                  <Binoculars />
-                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -289,4 +275,6 @@ export default function ReportIssuePage() {
           </div>
         </SidebarInset>
       </div>
-    
+    </SidebarProvider>
+  );
+}

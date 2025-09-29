@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
-import { Home, Upload, Lightbulb, Flag, Binoculars, Globe } from 'lucide-react';
+import { Home, Upload, Flag, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
@@ -113,21 +113,9 @@ export default function CommunityDashboard() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="/community/decision-support">
-                  <Lightbulb />
-                  {t.decision_support}
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
                 <SidebarMenuButton href="/community/report-issue">
                   <Flag />
                   {t.report_an_issue}
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton href="/community/forest-watchdog">
-                  <Binoculars />
-                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
