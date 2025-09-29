@@ -128,10 +128,10 @@ export default function CommunityDashboard() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">
+                <h1 className="text-lg font-semibold md:text-xl">
                   {t.welcome_back}
                 </h1>
               </div>
@@ -155,9 +155,11 @@ export default function CommunityDashboard() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 space-y-8 p-4 md:p-8">
+            <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <ClaimStatsCards stats={stats} translations={t} />
+              </div>
+              <div className="grid gap-4 lg:grid-cols-3">
                 <ClaimsBarChart data={chartData} translations={t} />
               </div>
               <div>

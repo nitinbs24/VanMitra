@@ -117,10 +117,10 @@ export default function ReportIssuePage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">{t.report_an_issue}</h1>
+                <h1 className="text-lg font-semibold md:text-xl">{t.report_an_issue}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
@@ -142,10 +142,10 @@ export default function ReportIssuePage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex flex-1 items-center justify-center p-4 md:p-8">
+            <main className="flex-1 p-4 md:p-8 flex items-center justify-center">
               <Card className="w-full max-w-2xl">
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl">
+                  <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.report_an_issue}
                   </CardTitle>
                   <CardDescription>
@@ -240,7 +240,7 @@ export default function ReportIssuePage() {
                           htmlFor="dropzone-file"
                           className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 hover:bg-muted"
                         >
-                          <div className="flex flex-col items-center justify-center pb-6 pt-5">
+                          <div className="flex flex-col items-center justify-center pb-6 pt-5 text-center">
                             <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
                             <p className="mb-2 text-sm text-muted-foreground">
                               <span className="font-semibold">

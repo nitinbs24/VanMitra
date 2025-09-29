@@ -35,7 +35,7 @@ export const ClaimsBarChart = ({ data, translations }: Props) => (
     </CardHeader>
     <CardContent>
       <ResponsiveContainer width="100%" height={150}>
-        <BarChart data={data} layout="vertical" margin={{ left: 10 }}>
+        <BarChart data={data} layout="vertical" margin={{ left: 10, right: 10 }}>
           <XAxis type="number" hide />
           <YAxis
             type="category"
@@ -43,7 +43,7 @@ export const ClaimsBarChart = ({ data, translations }: Props) => (
             axisLine={false}
             tickLine={false}
             width={100}
-            className="text-sm"
+            className="text-xs sm:text-sm"
           />
           <Tooltip cursor={{ fill: 'hsl(var(--accent))' }} />
           <Bar dataKey="count" radius={[0, 4, 4, 0]}>

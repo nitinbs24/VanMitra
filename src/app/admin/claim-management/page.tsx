@@ -256,10 +256,10 @@ export default function ClaimManagementPage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-          <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+          <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">
+                <h1 className="text-lg font-semibold md:text-xl">
                   {t.claim_management_portal}
                 </h1>
               </div>
@@ -283,22 +283,22 @@ export default function ClaimManagementPage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 space-y-8 p-4 md:p-8">
+            <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
               <Card>
                 <CardHeader>
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                         <div>
-                            <CardTitle className="font-headline text-3xl">
+                            <CardTitle className="font-headline text-2xl md:text-3xl">
                                 {t.claim_management_portal}
                             </CardTitle>
                             <CardDescription>
                                 {t.claim_management_description}
                             </CardDescription>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2">
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="outline">
+                                    <Button variant="outline" className='w-full sm:w-auto'>
                                         <Filter className="mr-2 h-4 w-4" />
                                         {t.status}
                                         {activeStatusFilters.length > 0 && <Badge variant="secondary" className="ml-2">{activeStatusFilters.length}</Badge>}
@@ -321,7 +321,7 @@ export default function ClaimManagementPage() {
 
                              <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="outline">
+                                    <Button variant="outline" className='w-full sm:w-auto'>
                                         <Filter className="mr-2 h-4 w-4" />
                                         {t.ai_confidence}
                                         {activeConfidenceFilters.length > 0 && <Badge variant="secondary" className="ml-2">{activeConfidenceFilters.length}</Badge>}
@@ -345,47 +345,49 @@ export default function ClaimManagementPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>{t.claim_id}</TableHead>
-                        <TableHead>{t.claimant}</TableHead>
-                        <TableHead>{t.location}</TableHead>
-                        <TableHead>{t.submitted}</TableHead>
-                        <TableHead>{t.type}</TableHead>
-                        <TableHead>{t.status}</TableHead>
-                        <TableHead>{t.ai_score}</TableHead>
-                        <TableHead>{t.ai_confidence}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filteredClaims.map((claim) => (
-                        <TableRow
-                          key={claim.id}
-                          onClick={() => handleClaimSelect(claim)}
-                          className="cursor-pointer"
-                        >
-                          <TableCell>{claim.id}</TableCell>
-                          <TableCell>{claim.claimant}</TableCell>
-                          <TableCell>{claim.location}</TableCell>
-                          <TableCell>{claim.submittedDate}</TableCell>
-                          <TableCell>{t[claim.type.toLowerCase() as keyof Translations]}</TableCell>
-                          <TableCell>{getStatusBadge(claim.status, t)}</TableCell>
-                          <TableCell>{claim.aiScore}%</TableCell>
-                          <TableCell>
-                            {getConfidenceBadge(claim.aiConfidence, t)}
-                          </TableCell>
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>{t.claim_id}</TableHead>
+                          <TableHead>{t.claimant}</TableHead>
+                          <TableHead>{t.location}</TableHead>
+                          <TableHead>{t.submitted}</TableHead>
+                          <TableHead>{t.type}</TableHead>
+                          <TableHead>{t.status}</TableHead>
+                          <TableHead>{t.ai_score}</TableHead>
+                          <TableHead>{t.ai_confidence}</TableHead>
                         </TableRow>
-                      ))}
-                       {filteredClaims.length === 0 && (
-                          <TableRow>
-                            <TableCell colSpan={8} className="text-center">
-                              {t.no_claims_match_filters}
+                      </TableHeader>
+                      <TableBody>
+                        {filteredClaims.map((claim) => (
+                          <TableRow
+                            key={claim.id}
+                            onClick={() => handleClaimSelect(claim)}
+                            className="cursor-pointer"
+                          >
+                            <TableCell>{claim.id}</TableCell>
+                            <TableCell>{claim.claimant}</TableCell>
+                            <TableCell>{claim.location}</TableCell>
+                            <TableCell>{claim.submittedDate}</TableCell>
+                            <TableCell>{t[claim.type.toLowerCase() as keyof Translations]}</TableCell>
+                            <TableCell>{getStatusBadge(claim.status, t)}</TableCell>
+                            <TableCell>{claim.aiScore}%</TableCell>
+                            <TableCell>
+                              {getConfidenceBadge(claim.aiConfidence, t)}
                             </TableCell>
                           </TableRow>
-                        )}
-                    </TableBody>
-                  </Table>
+                        ))}
+                         {filteredClaims.length === 0 && (
+                            <TableRow>
+                              <TableCell colSpan={8} className="text-center">
+                                {t.no_claims_match_filters}
+                              </TableCell>
+                            </TableRow>
+                          )}
+                      </TableBody>
+                    </Table>
+                  </div>
                 </CardContent>
               </Card>
             </main>
@@ -393,7 +395,7 @@ export default function ClaimManagementPage() {
         </SidebarInset>
 
         <Sheet open={!!selectedClaim} onOpenChange={(open) => !open && setSelectedClaim(null)}>
-          <SheetContent className="sm:max-w-xl">
+          <SheetContent className="sm:max-w-lg overflow-y-auto">
             {selectedClaim && (
               <>
                 <SheetHeader>
@@ -403,7 +405,7 @@ export default function ClaimManagementPage() {
                   </SheetDescription>
                 </SheetHeader>
                 <div className="grid gap-4 py-4">
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                         <div><strong>{t.claimant}:</strong> {selectedClaim.claimant}</div>
                         <div><strong>{t.location}:</strong> {selectedClaim.location}</div>
                         <div><strong>{t.submitted}:</strong> {selectedClaim.submittedDate}</div>
@@ -415,7 +417,7 @@ export default function ClaimManagementPage() {
                             <CardTitle className="text-lg">{t.ai_assessment}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-2">
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <strong>{t.ai_legitimacy_score}:</strong>
                                 <span>{selectedClaim.aiScore}%</span>
                                 {getConfidenceBadge(selectedClaim.aiConfidence, t)}
@@ -430,15 +432,15 @@ export default function ClaimManagementPage() {
                         </div>
                     )}
                 </div>
-                <SheetFooter>
-                    <div className='flex w-full justify-end space-x-2'>
-                        <Button onClick={handleReject} variant="destructive">
-                            <XCircle className="mr-2 h-4 w-4" />
-                            {isRejecting ? t.confirm_rejection : t.reject_claim}
-                        </Button>
+                <SheetFooter className="mt-auto">
+                    <div className='flex w-full flex-col sm:flex-row-reverse gap-2'>
                         <Button onClick={handleApprove} variant="default" className="bg-green-600 hover:bg-green-700">
                             <CheckCircle className="mr-2 h-4 w-4" />
                             {t.approve_claim}
+                        </Button>
+                        <Button onClick={handleReject} variant="destructive">
+                            <XCircle className="mr-2 h-4 w-4" />
+                            {isRejecting ? t.confirm_rejection : t.reject_claim}
                         </Button>
                     </div>
                 </SheetFooter>

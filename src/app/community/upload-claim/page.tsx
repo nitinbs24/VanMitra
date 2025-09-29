@@ -124,10 +124,10 @@ export default function UploadClaimPage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">{t.upload_a_new_claim}</h1>
+                <h1 className="text-lg font-semibold md:text-xl">{t.upload_a_new_claim}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
@@ -149,10 +149,10 @@ export default function UploadClaimPage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex flex-1 items-center justify-center p-4 md:p-8">
+            <main className="flex-1 p-4 md:p-8 flex items-center justify-center">
               <Card className="w-full max-w-4xl">
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl">
+                  <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.submit_new_claim_title}
                   </CardTitle>
                   <CardDescription>
@@ -206,13 +206,13 @@ export default function UploadClaimPage() {
                     <>
                       {/* Step 1 */}
                       <div className="space-y-4">
-                        <h2 className="text-2xl font-semibold">
+                        <h2 className="text-xl md:text-2xl font-semibold">
                           {t.step_1_title}
                         </h2>
                         <div className="flex w-full items-center justify-center">
                           <label
                             htmlFor="dropzone-file"
-                            className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 hover:bg-muted"
+                            className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 hover:bg-muted text-center"
                           >
                             <div className="flex flex-col items-center justify-center pb-6 pt-5">
                               <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
@@ -239,7 +239,7 @@ export default function UploadClaimPage() {
                       {/* Step 2 */}
                       {isFileUploaded && (
                         <div className="space-y-4 animate-in fade-in duration-500">
-                          <h2 className="text-2xl font-semibold">
+                          <h2 className="text-xl md:text-2xl font-semibold">
                             {t.step_2_title}
                           </h2>
                           <p className="text-sm text-muted-foreground">

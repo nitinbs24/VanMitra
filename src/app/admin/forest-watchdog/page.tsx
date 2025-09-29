@@ -180,10 +180,10 @@ export default function ForestWatchdogPage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">{t.forest_watchdog}</h1>
+                <h1 className="text-lg font-semibold md:text-xl">{t.forest_watchdog}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
@@ -205,12 +205,12 @@ export default function ForestWatchdogPage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 overflow-hidden p-4 md:p-8">
-              <div className="grid h-full grid-cols-1 gap-8 md:grid-cols-3">
-                <div className="md:col-span-2 flex h-full flex-col gap-4">
+            <main className="flex-1 overflow-auto p-4 md:p-8">
+              <div className="grid h-full grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
+                <div className="md:col-span-2 flex h-full min-h-[500px] flex-col gap-4">
                     <Card>
                         <CardHeader>
-                            <CardTitle className="font-headline text-3xl">{t.ai_deforestation_monitoring}</CardTitle>
+                            <CardTitle className="font-headline text-2xl md:text-3xl">{t.ai_deforestation_monitoring}</CardTitle>
                             <CardDescription>
                                 {getAnalysisDescription()}
                             </CardDescription>
@@ -227,11 +227,11 @@ export default function ForestWatchdogPage() {
                              )}
                         </CardContent>
                     </Card>
-                    <div className="relative h-full min-h-[400px] w-full rounded-md bg-muted overflow-hidden">
+                    <div className="relative h-full min-h-[400px] w-full flex-1 rounded-md bg-muted overflow-hidden">
                         <InteractiveMap selectedState="odisha" onPolygonClick={handlePolygonClick} isClickable={analysisMode === 'select'} showLayers={{ claims: true, farmlands: false, waterbodies: false, settlements: false }} />
                     </div>
                 </div>
-                <div className="flex h-full flex-col gap-4">
+                <div className="md:col-span-1 flex h-full flex-col gap-4">
                   {analysisMode === 'analyze' && currentImage && currentAnalysis ? (
                      <Card className="flex-1 animate-in fade-in duration-500">
                         <CardHeader>
@@ -239,7 +239,7 @@ export default function ForestWatchdogPage() {
                             <CardDescription>{t.status}: {selectedClaim?.status}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
+                            <div className="relative aspect-video w-full overflow-hidden rounded-md">
                                 <Image src={currentImage.imageUrl} alt={`${t.deforestation_in} ${year}`} fill className="object-cover" data-ai-hint={currentImage.imageHint} />
                             </div>
                             <div className="space-y-4">

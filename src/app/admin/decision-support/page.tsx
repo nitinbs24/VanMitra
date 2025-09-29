@@ -164,10 +164,10 @@ export default function DecisionSupportPage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">
+                <h1 className="text-lg font-semibold md:text-xl">
                   {t.decision_support_system}
                 </h1>
               </div>
@@ -191,10 +191,10 @@ export default function DecisionSupportPage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 space-y-8 p-4 md:p-8">
+            <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
               <Card>
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl">
+                  <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.scheme_recommendation_engine}
                   </CardTitle>
                   <CardDescription>
@@ -229,7 +229,7 @@ export default function DecisionSupportPage() {
 
               {recommendation && (
                 <div className="space-y-4">
-                  <h2 className="text-2xl font-semibold">
+                  <h2 className="text-xl font-semibold md:text-2xl">
                     {t.recommended_schemes}
                   </h2>
                   <Card>

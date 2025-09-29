@@ -47,6 +47,8 @@ import {
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
+import { useIsMobile } from '@/hooks/use-mobile';
+
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
@@ -122,6 +124,7 @@ export default function DisputeCenterPage() {
   
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     setT(translations[lang]);
@@ -144,6 +147,94 @@ export default function DisputeCenterPage() {
       prevSelected ? { ...prevSelected, status: 'In Process' } : null
     );
   };
+
+  const disputeList = (
+    <div className="flex flex-col border-r h-full">
+      <div className="p-4">
+        <h2 className="text-2xl font-bold tracking-tight">
+          {t.incoming_disputes}
+        </h2>
+      </div>
+      <Separator />
+      <div className="overflow-y-auto">
+        <ul className="divide-y">
+          {disputes.map((dispute) => (
+            <li
+              key={dispute.id}
+              className={cn(
+                'cursor-pointer p-4 hover:bg-muted/50',
+                selectedDispute?.id === dispute.id && 'bg-muted'
+              )}
+              onClick={() => handleSelectDispute(dispute)}
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-semibold">{`${dispute.id} - ${t[dispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</h3>
+                {getStatusBadge(dispute.status, t)}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {dispute.complainant}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {dispute.date}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+
+  const disputeDetails = (
+    <div className="flex flex-col p-4 md:p-6 h-full">
+      {selectedDispute ? (
+        <>
+          <Card className="flex-1">
+            <CardHeader>
+              <CardTitle className="text-xl md:text-2xl">{`${selectedDispute.id} - ${t[selectedDispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</CardTitle>
+              <CardDescription>
+                {t.submitted_by} {selectedDispute.complainant} {t.on}{' '}
+                {selectedDispute.date}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div>
+                <h4 className="font-semibold">{t.full_description}</h4>
+                <p className="mt-2 text-muted-foreground">
+                  {t[selectedDispute.description as keyof Translations]}
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold">{t.attached_documents}</h4>
+                <Link
+                  href="#"
+                  className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
+                >
+                  <File className="size-4" />
+                  {t.view_attached_files}
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          <div className="mt-6 flex justify-end">
+            <Button
+              onClick={handleAcknowledge}
+              disabled={selectedDispute.status === 'In Process'}
+            >
+              {selectedDispute.status === 'In Process'
+                ? t.acknowledged
+                : t.acknowledge_and_mark_in_process}
+            </Button>
+          </div>
+        </>
+      ) : (
+        <div className="flex h-full items-center justify-center text-center">
+          <p className="text-lg text-muted-foreground">
+            {t.select_dispute_to_view}
+          </p>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <SidebarProvider>
@@ -195,10 +286,10 @@ export default function DisputeCenterPage() {
         </Sidebar>
         <SidebarInset>
           <div className="flex h-full flex-col">
-            <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">{t.dispute_center}</h1>
+                <h1 className="text-lg font-semibold md:text-xl">{t.dispute_center}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
@@ -221,93 +312,14 @@ export default function DisputeCenterPage() {
               </div>
             </header>
             <main className="flex-1 overflow-hidden">
-              <div className="grid h-full grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[30%_70%]">
-                {/* Left Panel */}
-                <div className="flex flex-col border-r">
-                  <div className="p-4">
-                    <h2 className="text-2xl font-bold tracking-tight">
-                      {t.incoming_disputes}
-                    </h2>
-                  </div>
-                  <Separator />
-                  <div className="overflow-y-auto">
-                    <ul className="divide-y">
-                      {disputes.map((dispute) => (
-                        <li
-                          key={dispute.id}
-                          className={cn(
-                            'cursor-pointer p-4 hover:bg-muted/50',
-                            selectedDispute?.id === dispute.id && 'bg-muted'
-                          )}
-                          onClick={() => handleSelectDispute(dispute)}
-                        >
-                          <div className="flex items-center justify-between">
-                            <h3 className="font-semibold">{`${dispute.id} - ${t[dispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</h3>
-                            {getStatusBadge(dispute.status, t)}
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            {dispute.complainant}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {dispute.date}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+               {isMobile ? (
+                selectedDispute ? disputeDetails : disputeList
+              ) : (
+                <div className="grid h-full grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[30%_70%]">
+                  {disputeList}
+                  {disputeDetails}
                 </div>
-
-                {/* Right Panel */}
-                <div className="flex flex-col p-6">
-                  {selectedDispute ? (
-                    <>
-                      <Card className="flex-1">
-                        <CardHeader>
-                          <CardTitle className="text-2xl">{`${selectedDispute.id} - ${t[selectedDispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</CardTitle>
-                          <CardDescription>
-                            {t.submitted_by} {selectedDispute.complainant} {t.on}{' '}
-                            {selectedDispute.date}
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                          <div>
-                            <h4 className="font-semibold">{t.full_description}</h4>
-                            <p className="mt-2 text-muted-foreground">
-                              {t[selectedDispute.description as keyof Translations]}
-                            </p>
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">{t.attached_documents}</h4>
-                            <Link
-                              href="#"
-                              className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
-                            >
-                              <File className="size-4" />
-                              {t.view_attached_files}
-                            </Link>
-                          </div>
-                        </CardContent>
-                      </Card>
-                      <div className="mt-6 flex justify-end">
-                        <Button
-                          onClick={handleAcknowledge}
-                          disabled={selectedDispute.status === 'In Process'}
-                        >
-                          {selectedDispute.status === 'In Process'
-                            ? t.acknowledged
-                            : t.acknowledge_and_mark_in_process}
-                        </Button>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-center">
-                      <p className="text-lg text-muted-foreground">
-                        {t.select_dispute_to_view}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
+              )}
             </main>
           </div>
         </SidebarInset>
