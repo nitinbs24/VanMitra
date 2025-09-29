@@ -203,7 +203,7 @@ export default function ForestWatchdogPage() {
                                  <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                                      <AlertTriangle className="h-6 w-6 text-destructive" />
                                      <CardTitle className="text-lg text-destructive">AI Alert</CardTitle>
-                                 </Header>
+                                 </CardHeader>
                                  <CardContent>
                                      <p><strong>Deforestation Detected:</strong> {currentAnalysis.deforestation} Ha</p>
                                      <p className="text-sm text-destructive">{currentAnalysis.alert}</p>
