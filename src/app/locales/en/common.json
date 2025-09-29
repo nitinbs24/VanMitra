@@ -1,0 +1,15 @@
+
+{
+  "total_submitted_claims": "Total Submitted Claims",
+  "approved_claims": "Approved Claims",
+  "pending_claims": "Pending Claims",
+  "claim_status_breakdown": "Claim Status Breakdown",
+  "my_claims": "My Claims",
+  "last_updated": "Last Updated",
+  "view_details": "View Details",
+  "claim_details": "Claim Details",
+  "timeline": "Timeline",
+  "documents": "Documents",
+  "upload_new_document": "Upload New Document",
+  "raise_a_dispute": "Raise a Dispute"
+}

@@ -1,14 +1,8 @@
 
 'use client';
 
-import React from 'react';
-import {
-  Home,
-  Upload,
-  Lightbulb,
-  Flag,
-  Binoculars,
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Home, Upload, Lightbulb, Flag, Binoculars } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
@@ -23,10 +17,57 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
+import { mockClaims } from '@/data/mock-claims';
+import { ClaimStatsCards } from '@/components/community/claim-stats-cards';
+import { ClaimsDonutChart } from '@/components/community/claims-donut-chart';
+import { ClaimCard } from '@/components/community/claim-card';
+import { ClaimDetailsSheet } from '@/components/community/claim-details-sheet';
+
+import common from '@/app/locales/en/common.json';
 
 export default function CommunityDashboard() {
-  const userName = 'Shankar';
-  
+  const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
+
+  const stats = useMemo(() => {
+    const approved = mockClaims.filter(
+      (claim) => claim.status === 'Approved'
+    ).length;
+    const pending = mockClaims.filter(
+      (claim) => claim.status === 'Pending'
+    ).length;
+    return {
+      total: mockClaims.length,
+      approved,
+      pending,
+    };
+  }, []);
+
+  const chartData = useMemo(() => {
+    const statuses = mockClaims.reduce(
+      (acc, claim) => {
+        acc[claim.status] = (acc[claim.status] || 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>
+    );
+
+    return Object.entries(statuses).map(([name, value]) => ({
+      name,
+      value,
+      fill:
+        name === 'Approved'
+          ? 'hsl(var(--primary))'
+          : name === 'Pending'
+            ? 'hsl(var(--secondary))'
+            : 'hsl(var(--destructive))',
+    }));
+  }, []);
+
+  const selectedClaim = useMemo(
+    () => mockClaims.find((claim) => claim.claimId === selectedClaimId),
+    [selectedClaimId]
+  );
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -83,15 +124,42 @@ export default function CommunityDashboard() {
               <div className="flex items-center gap-4">
                 <SidebarTrigger className="md:hidden" />
                 <h1 className="text-xl font-semibold">
-                  Welcome back, {userName}!
+                  Welcome back, Shankar!
                 </h1>
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
-              {/* The main content of the dashboard will go here. */}
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <ClaimStatsCards stats={stats} translations={common} />
+                <div className="col-span-1 hidden lg:block" />
+                <ClaimsDonutChart data={chartData} translations={common} />
+              </div>
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  {common.my_claims}
+                </h2>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {mockClaims.map((claim) => (
+                    <ClaimCard
+                      key={claim.claimId}
+                      claim={claim}
+                      onViewDetails={() => setSelectedClaimId(claim.claimId)}
+                      translations={common}
+                    />
+                  ))}
+                </div>
+              </div>
             </main>
           </div>
         </SidebarInset>
+        {selectedClaim && (
+          <ClaimDetailsSheet
+            claim={selectedClaim}
+            isOpen={!!selectedClaimId}
+            onOpenChange={() => setSelectedClaimId(null)}
+            translations={common}
+          />
+        )}
       </div>
     </SidebarProvider>
   );
