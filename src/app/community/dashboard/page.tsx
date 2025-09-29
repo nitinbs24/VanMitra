@@ -1,7 +1,8 @@
 
 'use client';
 
-import React, { useMemo, useState, useEffect } from 'react';
+import React from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Home, Upload, Flag, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VanMitraLogo } from '@/components/ui/logo';
@@ -127,7 +128,7 @@ export default function CommunityDashboard() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <div className="flex h-full max-h-screen flex-col">
+          <div className="flex h-screen flex-col">
             <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
