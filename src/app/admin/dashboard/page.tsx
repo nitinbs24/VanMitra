@@ -1,11 +1,4 @@
-import {
-  Activity,
-  AlertTriangle,
-  FileText,
-  Gavel,
-  Home,
-  Map,
-} from 'lucide-react';
+import { Activity, AlertTriangle, FileText, Gavel, Home, Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -35,9 +28,9 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import Image from 'next/image';
 import { VanMitraLogo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
+import { InteractiveMap } from '@/components/admin/interactive-map';
 
 export default function AdminDashboard() {
   return (
@@ -146,20 +139,7 @@ export default function AdminDashboard() {
                   <CardTitle>National FRA Claims Atlas</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="relative h-[400px] w-full rounded-md bg-muted">
-                    <Image
-                      src="https://picsum.photos/seed/map/1200/400"
-                      alt="Map placeholder"
-                      fill
-                      className="object-cover"
-                      data-ai-hint="interactive map"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                      <p className="text-lg text-white">
-                        Interactive Map Placeholder
-                      </p>
-                    </div>
-                  </div>
+                  <InteractiveMap />
                 </CardContent>
               </Card>
 
