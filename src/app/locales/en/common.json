@@ -1,3 +1,4 @@
+
 {
   "total_submitted_claims": "Total Submitted Claims",
   "approved_claims": "Approved Claims",
@@ -226,6 +227,9 @@
   "brief_description_placeholder": "e.g., Ancestral land used for cultivation for 3 generations. Documents submitted include voter ID, ration card, and a map drawn by the village elders.",
   "submit_claim_application": "Submit Claim Application",
   "ifr": "IFR",
-  "cfr": "CFR"
+  "cfr": "CFR",
+  "toggle_notifications": "Toggle notifications",
+  "notifications": "Notifications"
 }
+
     

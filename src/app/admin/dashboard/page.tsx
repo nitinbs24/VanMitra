@@ -47,6 +47,7 @@ import {
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
+import { cn } from '@/lib/utils';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
@@ -108,6 +109,7 @@ export default function AdminDashboard() {
   const [selectedState, setSelectedState] = useState<StateId>('odisha');
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
+  const [hasNotifications, setHasNotifications] = useState(true);
 
   useEffect(() => {
     setT(translations[lang]);
@@ -116,6 +118,12 @@ export default function AdminDashboard() {
   const filteredActivities = useMemo(() => {
     return allActivities.filter(activity => activity.state === selectedState);
   }, [selectedState]);
+  
+  const notifications = [
+    { title: 'new_cfr_claim_received', location: 'Gomati, Tripura', time: '1h ago', read: false },
+    { title: 'high_priority_alert', location: 'Dhalai, Tripura', time: '2h ago', read: false },
+    { title: 'dispute_resolved', location: 'Sepahijala, Tripura', time: '1 day ago', read: true },
+  ];
 
   return (
     <SidebarProvider>
@@ -174,10 +182,27 @@ export default function AdminDashboard() {
               </div>
               <div className="flex items-center gap-4">
                 <p className="hidden text-sm text-muted-foreground md:block">{t.welcome_admin}</p>
-                <Button variant="outline" size="icon">
-                  <Bell className="h-4 w-4" />
-                  <span className="sr-only">Toggle notifications</span>
-                </Button>
+                <DropdownMenu onOpenChange={(open) => !open && setHasNotifications(false)}>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon" className="relative">
+                      {hasNotifications && <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500" />}
+                      <Bell className="h-4 w-4" />
+                      <span className="sr-only">{t.toggle_notifications}</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>{t.notifications}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {notifications.map((item, index) => (
+                       <DropdownMenuItem key={index} className={cn(!item.read && "font-bold")}>
+                        <div className='flex flex-col'>
+                         <p>{t[item.title as keyof Translations]}</p>
+                         <p className="text-xs text-muted-foreground">{item.location} - {item.time}</p>
+                        </div>
+                       </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -305,3 +330,5 @@ export default function AdminDashboard() {
     </SidebarProvider>
   );
 }
+
+    
