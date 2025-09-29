@@ -1,15 +1,24 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
   Home,
   Upload,
   Lightbulb,
   Flag,
   Binoculars,
+  UploadCloud,
+  CheckCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
   Sidebar,
@@ -23,8 +32,28 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+
+type IssueType = 'claim' | 'incident' | '';
 
 export default function ReportIssuePage() {
+  const [issueType, setIssueType] = useState<IssueType>('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setIsSubmitted(true);
+  };
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -84,17 +113,125 @@ export default function ReportIssuePage() {
               </div>
             </header>
             <main className="flex flex-1 items-center justify-center p-4 md:p-8">
-              <Card className="w-full max-w-md">
+              <Card className="w-full max-w-2xl">
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl text-center">
-                    Coming Soon
+                  <CardTitle className="font-headline text-3xl">
+                    Report an Issue
                   </CardTitle>
+                  <CardDescription>
+                    Use this form to appeal a claim decision or report a local
+                    incident like illegal encroachment.
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-center text-muted-foreground">
-                    This feature to report new issues is currently under
-                    development.
-                  </p>
+                  {isSubmitted ? (
+                    <div className="flex flex-col items-center justify-center gap-4 rounded-lg bg-background p-8 text-center animate-in fade-in duration-500">
+                      <CheckCircle className="h-12 w-12 text-green-500" />
+                      <h2 className="text-2xl font-semibold">Report Submitted</h2>
+                      <p className="text-muted-foreground">
+                        Thank you. Your report has been submitted and will be
+                        reviewed by an administrator.
+                      </p>
+                      <Button onClick={() => setIsSubmitted(false)}>
+                        Submit Another Report
+                      </Button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="space-y-2">
+                        <Label htmlFor="issue-type">
+                          What is the nature of your issue?
+                        </Label>
+                        <Select
+                          onValueChange={(value) =>
+                            setIssueType(value as IssueType)
+                          }
+                          value={issueType}
+                        >
+                          <SelectTrigger id="issue-type">
+                            <SelectValue placeholder="Select an issue type..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="claim">
+                              An issue with my submitted claim
+                            </SelectItem>
+                            <SelectItem value="incident">
+                              A new incident in my local area (e.g., illegal
+                              encroachment)
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {issueType === 'claim' && (
+                        <div className="space-y-2 animate-in fade-in duration-300">
+                          <Label htmlFor="claim-id">
+                            Please enter your Claim ID (e.g., #FRA005)
+                          </Label>
+                          <Input id="claim-id" placeholder="#FRA005" />
+                        </div>
+                      )}
+
+                      {issueType === 'incident' && (
+                        <div className="space-y-2 animate-in fade-in duration-300">
+                          <Label htmlFor="location">
+                            Please describe the location of the incident
+                          </Label>
+                          <Input
+                            id="location"
+                            placeholder="e.g., 2km north of the village, near the river"
+                          />
+                        </div>
+                      )}
+
+                      <div className="space-y-2">
+                        <Label htmlFor="description">
+                          Please provide a full description of the issue
+                        </Label>
+                        <Textarea
+                          id="description"
+                          placeholder="Please be as detailed as possible..."
+                          rows={6}
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label>
+                          Upload Supporting Documents or Photos (Optional)
+                        </Label>
+                        <label
+                          htmlFor="dropzone-file"
+                          className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 hover:bg-muted"
+                        >
+                          <div className="flex flex-col items-center justify-center pb-6 pt-5">
+                            <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
+                            <p className="mb-2 text-sm text-muted-foreground">
+                              <span className="font-semibold">
+                                Click to upload or drag and drop
+                              </span>
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              PDF, JPG, PNG (MAX. 10MB)
+                            </p>
+                          </div>
+                          <input
+                            id="dropzone-file"
+                            type="file"
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="w-full"
+                        disabled={!issueType}
+                      >
+                        Submit Report
+                      </Button>
+                    </form>
+                  )}
                 </CardContent>
               </Card>
             </main>
