@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/sidebar';
 import { mockClaims } from '@/data/mock-claims';
 import { ClaimStatsCards } from '@/components/community/claim-stats-cards';
-import { ClaimsDonutChart } from '@/components/community/claims-donut-chart';
+import { ClaimsBarChart } from '@/components/community/claims-bar-chart';
 import { ClaimCard } from '@/components/community/claim-card';
 import { ClaimDetailsSheet } from '@/components/community/claim-details-sheet';
 
@@ -43,24 +43,22 @@ export default function CommunityDashboard() {
   }, []);
 
   const chartData = useMemo(() => {
-    const statuses = mockClaims.reduce(
-      (acc, claim) => {
-        acc[claim.status] = (acc[claim.status] || 0) + 1;
-        return acc;
-      },
-      {} as Record<string, number>
-    );
+    const statuses: Record<string, number> = {
+      Approved: 0,
+      Pending: 0,
+      Rejected: 0,
+    };
+    mockClaims.forEach((claim) => {
+      if (claim.status in statuses) {
+        statuses[claim.status]++;
+      }
+    });
 
-    return Object.entries(statuses).map(([name, value]) => ({
-      name,
-      value,
-      fill:
-        name === 'Approved'
-          ? 'hsl(var(--primary))'
-          : name === 'Pending'
-            ? 'hsl(var(--secondary))'
-            : 'hsl(var(--destructive))',
-    }));
+    return [
+      { name: 'Approved', count: statuses.Approved, fill: 'hsl(var(--chart-1))' },
+      { name: 'Pending', count: statuses.Pending, fill: 'hsl(var(--chart-2))' },
+      { name: 'Rejected', count: statuses.Rejected, fill: 'hsl(var(--destructive))' },
+    ];
   }, []);
 
   const selectedClaim = useMemo(
@@ -132,7 +130,7 @@ export default function CommunityDashboard() {
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <ClaimStatsCards stats={stats} translations={common} />
                 <div className="col-span-1 hidden lg:block" />
-                <ClaimsDonutChart data={chartData} translations={common} />
+                <ClaimsBarChart data={chartData} translations={common} />
               </div>
               <div>
                 <h2 className="mb-4 text-2xl font-bold">

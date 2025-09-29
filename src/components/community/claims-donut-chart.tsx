@@ -1,7 +1,15 @@
 
 'use client';
 
-import { PieChart, Pie, Cell, Tooltip, Legend } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+} from 'recharts';
 import {
   Card,
   CardContent,
@@ -12,7 +20,7 @@ import {
 type Props = {
   data: {
     name: string;
-    value: number;
+    count: number;
     fill: string;
   }[];
   translations: {
@@ -20,30 +28,30 @@ type Props = {
   };
 };
 
-export const ClaimsDonutChart = ({ data, translations }: Props) => (
+export const ClaimsBarChart = ({ data, translations }: Props) => (
   <Card>
     <CardHeader>
       <CardTitle>{translations.claim_status_breakdown}</CardTitle>
     </CardHeader>
     <CardContent>
-      <PieChart width={250} height={250}>
-        <Pie
-          data={data}
-          cx={120}
-          cy={100}
-          innerRadius={60}
-          outerRadius={80}
-          fill="#8884d8"
-          paddingAngle={5}
-          dataKey="value"
-        >
-          {data.map((entry, index) => (
-            <Cell key={`cell-${index}`} fill={entry.fill} />
-          ))}
-        </Pie>
-        <Tooltip />
-        <Legend />
-      </PieChart>
+      <ResponsiveContainer width="100%" height={150}>
+        <BarChart data={data} layout="vertical" margin={{ left: 10 }}>
+          <XAxis type="number" hide />
+          <YAxis
+            type="category"
+            dataKey="name"
+            axisLine={false}
+            tickLine={false}
+            width={70}
+          />
+          <Tooltip cursor={{ fill: 'hsl(var(--accent))' }} />
+          <Bar dataKey="count" radius={[0, 4, 4, 0]}>
+            {data.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={entry.fill} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
     </CardContent>
   </Card>
 );
