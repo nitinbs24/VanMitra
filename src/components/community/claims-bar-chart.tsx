@@ -34,19 +34,27 @@ export const ClaimsBarChart = ({ data, translations }: Props) => (
       <CardTitle>{translations.claim_status_breakdown}</CardTitle>
     </CardHeader>
     <CardContent>
-      <ResponsiveContainer width="100%" height={150}>
-        <BarChart data={data} layout="vertical" margin={{ left: 10, right: 10 }}>
-          <XAxis type="number" hide />
-          <YAxis
-            type="category"
+      <ResponsiveContainer width="100%" height={250}>
+        <BarChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+          <XAxis 
             dataKey="name"
-            axisLine={false}
+            stroke="#888888"
+            fontSize={12}
             tickLine={false}
-            width={100}
-            className="text-xs sm:text-sm"
+            axisLine={false}
+            interval={0}
+            angle={-45}
+            textAnchor="end"
+            height={60}
+          />
+          <YAxis 
+            stroke="#888888"
+            fontSize={12}
+            tickLine={false}
+            axisLine={false}
           />
           <Tooltip cursor={{ fill: 'hsl(var(--accent))' }} />
-          <Bar dataKey="count" radius={[0, 4, 4, 0]}>
+          <Bar dataKey="count" radius={[4, 4, 0, 0]}>
             {data.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={entry.fill} />
             ))}
@@ -56,3 +64,5 @@ export const ClaimsBarChart = ({ data, translations }: Props) => (
     </CardContent>
   </Card>
 );
+
+    
