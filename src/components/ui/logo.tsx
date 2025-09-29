@@ -8,19 +8,19 @@ export const VanMitraLogo = ({ className }: { className?: string }) => {
       viewBox="0 0 100 100"
       className={cn('h-8 w-8', className)}
     >
-      <g fill="hsl(var(--primary))">
-        <path d="M50,10 a40,40 0 1,1 0,80 a40,40 0 1,1 0,-80" fillOpacity="0.1" />
+      <g>
+        <circle cx="50" cy="50" r="45" fill="hsl(var(--primary))" fillOpacity="0.1" />
         <path
-          d="M50 25 C 60 25, 65 30, 65 40 L 65 60 C 65 70, 60 75, 50 75 C 40 75, 35 70, 35 60 L 35 40 C 35 30, 40 25, 50 25"
+          d="M50 20 C 70 20, 80 30, 80 50 C 80 70, 70 80, 50 80 C 30 80, 20 70, 20 50 C 20 30, 30 20, 50 20"
           fill="none"
           stroke="hsl(var(--primary))"
-          strokeWidth="5"
+          strokeWidth="8"
         />
         <path
-          d="M50 35 C 55 35, 57 38, 57 43 L 57 57 C 57 62, 55 65, 50 65 C 45 65, 43 62, 43 57 L 43 43 C 43 38, 45 35, 50 35"
-          fill="hsl(var(--accent))"
+          d="M50 35 C 60 35, 65 40, 65 50 C 65 60, 60 65, 50 65 C 40 65, 35 60, 35 50 C 35 40, 40 35, 50 35"
+          fill="hsl(var(--primary))"
         />
-        <circle cx="50" cy="50" r="3" fill="hsl(var(--primary-foreground))" />
+        <circle cx="50" cy="50" r="5" fill="hsl(var(--primary-foreground))" />
       </g>
     </svg>
   );
