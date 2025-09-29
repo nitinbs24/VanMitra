@@ -221,7 +221,7 @@ export default function DisputeCenterPage() {
               </div>
             </header>
             <main className="flex-1 overflow-hidden">
-              <div className="grid h-full grid-cols-1 md:grid-cols-[35%_65%]">
+              <div className="grid h-full grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[30%_70%]">
                 {/* Left Panel */}
                 <div className="flex flex-col border-r">
                   <div className="p-4">
@@ -312,4 +312,6 @@ export default function DisputeCenterPage() {
           </div>
         </SidebarInset>
       </div>
-    </
+    </SidebarProvider>
+  );
+}

@@ -168,9 +168,8 @@ export default function CommunityDashboard() {
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <ClaimStatsCards stats={stats} translations={t} />
-                <div className="col-span-1 hidden lg:block" />
                 <ClaimsBarChart data={chartData} translations={t} />
               </div>
               <div>

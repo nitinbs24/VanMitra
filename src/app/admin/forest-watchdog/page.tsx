@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -205,8 +206,8 @@ export default function ForestWatchdogPage() {
               </div>
             </header>
             <main className="flex-1 overflow-hidden p-4 md:p-8">
-              <div className="grid h-full grid-cols-1 gap-8 md:grid-cols-2">
-                <div className="flex h-full flex-col gap-4">
+              <div className="grid h-full grid-cols-1 gap-8 md:grid-cols-3">
+                <div className="md:col-span-2 flex h-full flex-col gap-4">
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-3xl">{t.ai_deforestation_monitoring}</CardTitle>

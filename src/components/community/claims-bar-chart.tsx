@@ -29,7 +29,7 @@ type Props = {
 };
 
 export const ClaimsBarChart = ({ data, translations }: Props) => (
-  <Card>
+  <Card className="lg:col-span-2">
     <CardHeader>
       <CardTitle>{translations.claim_status_breakdown}</CardTitle>
     </CardHeader>
@@ -42,7 +42,8 @@ export const ClaimsBarChart = ({ data, translations }: Props) => (
             dataKey="name"
             axisLine={false}
             tickLine={false}
-            width={70}
+            width={100}
+            className="text-sm"
           />
           <Tooltip cursor={{ fill: 'hsl(var(--accent))' }} />
           <Bar dataKey="count" radius={[0, 4, 4, 0]}>
