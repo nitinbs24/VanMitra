@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   GoogleMap,
   useJsApiLoader,
@@ -149,9 +149,13 @@ const polygonOptions = {
   zIndex: 1,
 };
 
+type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
+const libraries: Libraries = ['maps'];
+
 export function InteractiveMap() {
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '',
+    libraries,
   });
 
   const [layers, setLayers] = useState<LayerVisibility>({
