@@ -2,7 +2,7 @@
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
-import { Activity, AlertTriangle, FileText, Gavel, Globe, Home, Map } from 'lucide-react';
+import { Activity, AlertTriangle, FileText, Gavel, Globe, Home, Map, Bell } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -174,6 +174,10 @@ export default function AdminDashboard() {
               </div>
               <div className="flex items-center gap-4">
                 <p className="hidden text-sm text-muted-foreground md:block">{t.welcome_admin}</p>
+                <Button variant="outline" size="icon">
+                  <Bell className="h-4 w-4" />
+                  <span className="sr-only">Toggle notifications</span>
+                </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -237,8 +241,8 @@ export default function AdminDashboard() {
                 </Card>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                <Card className="lg:col-span-3">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <Card className="lg:col-span-1">
                   <CardHeader>
                     <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
                     <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
@@ -255,7 +259,7 @@ export default function AdminDashboard() {
                   </CardContent>
                 </Card>
 
-                <Card className="lg:col-span-2 flex flex-col">
+                <Card className="lg:col-span-1 flex flex-col">
                   <CardHeader>
                     <CardTitle>{t.recent_activity}</CardTitle>
                     <CardDescription>
