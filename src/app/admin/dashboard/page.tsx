@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState } from 'react';
 import { Activity, AlertTriangle, FileText, Gavel, Home, Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -32,8 +35,13 @@ import Link from 'next/link';
 import { VanMitraLogo } from '@/components/ui/logo';
 import { Button } from '@/components/ui/button';
 import { InteractiveMap } from '@/components/admin/interactive-map';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+type StateId = 'odisha' | 'madhya-pradesh' | 'telangana' | 'tripura';
 
 export default function AdminDashboard() {
+  const [selectedState, setSelectedState] = useState<StateId>('odisha');
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -138,9 +146,17 @@ export default function AdminDashboard() {
               <Card>
                 <CardHeader>
                   <CardTitle>National FRA Claims Atlas</CardTitle>
+                   <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
+                    <TabsList>
+                      <TabsTrigger value="odisha">Odisha</TabsTrigger>
+                      <TabsTrigger value="madhya-pradesh">Madhya Pradesh</TabsTrigger>
+                      <TabsTrigger value="telangana">Telangana</TabsTrigger>
+                      <TabsTrigger value="tripura">Tripura</TabsTrigger>
+                    </TabsList>
+                  </Tabs>
                 </CardHeader>
                 <CardContent>
-                  <InteractiveMap />
+                  <InteractiveMap selectedState={selectedState} />
                 </CardContent>
               </Card>
 
@@ -203,4 +219,3 @@ export default function AdminDashboard() {
     </SidebarProvider>
   );
 }
-    

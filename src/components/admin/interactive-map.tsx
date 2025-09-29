@@ -26,61 +26,94 @@ type LayerVisibility = {
   settlements: boolean;
 };
 
+type StateId = 'odisha' | 'madhya-pradesh' | 'telangana' | 'tripura';
+
 const mapContainerStyle = {
   height: '500px',
   width: '100%',
 };
 
-const center = {
-  lat: 20.5,
-  lng: 84.5,
+const stateCenters: Record<StateId, { lat: number; lng: number }> = {
+    'odisha': { lat: 20.5, lng: 84.5 },
+    'madhya-pradesh': { lat: 23.5, lng: 78.5 },
+    'telangana': { lat: 18.0, lng: 79.0 },
+    'tripura': { lat: 23.8, lng: 91.5 },
 };
 
 const claimData = [
-    { id: 'claim-2', status: 'Pending Review', state: 'Odisha', paths: [
+    // Odisha
+    { id: 'claim-2', status: 'Pending Review', state: 'odisha', paths: [
       { lat: 20.2, lng: 85.0 }, { lat: 20.25, lng: 85.0 }, { lat: 20.25, lng: 85.05 }, { lat: 20.2, lng: 85.05 }
     ]},
-    { id: 'claim-6', status: 'Pending Review', state: 'Odisha', paths: [
+    { id: 'claim-6', status: 'Pending Review', state: 'odisha', paths: [
       { lat: 20.8, lng: 85.3 }, { lat: 20.85, lng: 85.3 }, { lat: 20.85, lng: 85.35 }, { lat: 20.8, lng: 85.35 }
     ]},
-    { id: 'claim-10', status: 'Rejected', state: 'Odisha', paths: [
+    { id: 'claim-10', status: 'Rejected', state: 'odisha', paths: [
       { lat: 19.9, lng: 84.8 }, { lat: 19.95, lng: 84.8 }, { lat: 19.95, lng: 84.85 }, { lat: 19.9, lng: 84.85 }
     ]},
-    { id: 'claim-11', status: 'Verified', state: 'Odisha', paths: [
+    { id: 'claim-11', status: 'Verified', state: 'odisha', paths: [
         { lat: 20.45, lng: 84.0 }, { lat: 20.6, lng: 84.0 }, { lat: 20.6, lng: 84.15 }, { lat: 20.45, lng: 84.15 }
     ]},
-    { id: 'claim-12', status: 'Verified', state: 'Odisha', paths: [
+    { id: 'claim-12', status: 'Verified', state: 'odisha', paths: [
         { lat: 19.8, lng: 84.2 }, { lat: 19.95, lng: 84.2 }, { lat: 19.95, lng: 84.45 }, { lat: 19.8, lng: 84.45 }
     ]},
-    { id: 'claim-13', status: 'Verified', state: 'Odisha', paths: [
+    { id: 'claim-13', status: 'Verified', state: 'odisha', paths: [
         { lat: 21.1, lng: 85.1 }, { lat: 21.25, lng: 85.1 }, { lat: 21.25, lng: 85.35 }, { lat: 21.1, lng: 85.35 }
     ]},
-     { id: 'claim-14', status: 'Verified', state: 'Odisha', paths: [
+     { id: 'claim-14', status: 'Verified', state: 'odisha', paths: [
         { lat: 20.7, lng: 84.4 }, { lat: 20.85, lng: 84.4 }, { lat: 20.85, lng: 84.55 }, { lat: 20.7, lng: 84.55 }
     ]},
-    { id: 'claim-15', status: 'Verified', state: 'Odisha', paths: [
+    { id: 'claim-15', status: 'Verified', state: 'odisha', paths: [
         { lat: 20.1, lng: 84.6 }, { lat: 20.25, lng: 84.6 }, { lat: 20.25, lng: 84.75 }, { lat: 20.1, lng: 84.75 }
     ]},
+    // Madhya Pradesh
+    { id: 'claim-mp-1', status: 'Verified', state: 'madhya-pradesh', paths: [ { lat: 23.2, lng: 77.4 }, { lat: 23.25, lng: 77.4 }, { lat: 23.25, lng: 77.45 }, { lat: 23.2, lng: 77.45 } ] },
+    { id: 'claim-mp-2', status: 'Pending Review', state: 'madhya-pradesh', paths: [ { lat: 24.0, lng: 79.0 }, { lat: 24.05, lng: 79.0 }, { lat: 24.05, lng: 79.05 }, { lat: 24.0, lng: 79.05 } ] },
+    // Telangana
+    { id: 'claim-ts-1', status: 'Rejected', state: 'telangana', paths: [ { lat: 17.5, lng: 78.5 }, { lat: 17.55, lng: 78.5 }, { lat: 17.55, lng: 78.55 }, { lat: 17.5, lng: 78.55 } ] },
+    // Tripura
+    { id: 'claim-tr-1', status: 'Verified', state: 'tripura', paths: [ { lat: 23.7, lng: 91.3 }, { lat: 23.75, lng: 91.3 }, { lat: 23.75, lng: 91.35 }, { lat: 23.7, lng: 91.35 } ] },
 ];
 
 const farmlandData = [
-  { id: 'farm-1', pos: { lat: 20.35, lng: 84.3 } },
-  { id: 'farm-2', pos: { lat: 20.6, lng: 85.0 } },
-  { id: 'farm-3', pos: { lat: 20.9, lng: 84.8 } },
-  { id: 'farm-4', pos: { lat: 20.0, lng: 84.15 } },
+  // Odisha
+  { id: 'farm-1', state: 'odisha', pos: { lat: 20.35, lng: 84.3 } },
+  { id: 'farm-2', state: 'odisha', pos: { lat: 20.6, lng: 85.0 } },
+  { id: 'farm-3', state: 'odisha', pos: { lat: 20.9, lng: 84.8 } },
+  { id: 'farm-4', state: 'odisha', pos: { lat: 20.0, lng: 84.15 } },
+  // Madhya Pradesh
+  { id: 'farm-mp-1', state: 'madhya-pradesh', pos: { lat: 23.3, lng: 77.5 } },
+  // Telangana
+  { id: 'farm-ts-1', state: 'telangana', pos: { lat: 17.6, lng: 78.6 } },
+  // Tripura
+  { id: 'farm-tr-1', state: 'tripura', pos: { lat: 23.75, lng: 91.4 } },
 ];
 
 const waterbodyData = [
-  { id: 'water-1', pos: { lat: 20.7, lng: 84.9 } }, // Near Mahanadi River
-  { id: 'water-2', pos: { lat: 20.28, lng: 84.5 } }, // Smaller river
-  { id: 'water-3', pos: { lat: 21.0, lng: 84.5 } }, // Another part of Mahanadi
-  { id: 'water-4', pos: { lat: 19.9, lng: 84.4 } }, // Near Rushikulya River
+  // Odisha
+  { id: 'water-1', state: 'odisha', pos: { lat: 20.7, lng: 84.9 } }, // Near Mahanadi River
+  { id: 'water-2', state: 'odisha', pos: { lat: 20.28, lng: 84.5 } }, // Smaller river
+  { id: 'water-3', state: 'odisha', pos: { lat: 21.0, lng: 84.5 } }, // Another part of Mahanadi
+  { id: 'water-4', state: 'odisha', pos: { lat: 19.9, lng: 84.4 } }, // Near Rushikulya River
+  // Madhya Pradesh
+  { id: 'water-mp-1', state: 'madhya-pradesh', pos: { lat: 23.25, lng: 77.3 } }, // Upper Lake, Bhopal
+  // Telangana
+  { id: 'water-ts-1', state: 'telangana', pos: { lat: 17.4, lng: 78.4 } }, // Hussain Sagar, Hyderabad
+  // Tripura
+  { id: 'water-tr-1', state: 'tripura', pos: { lat: 23.8, lng: 91.28 } }, // Dumboor Lake
 ];
 
 const settlementData = [
-    { id: 'settlement-1', pos: { lat: 20.5, lng: 84.85 } },
-    { id: 'settlement-2', pos: { lat: 20.15, lng: 84.25 } },
-    { id: 'settlement-3', pos: { lat: 20.95, lng: 85.2 } },
+    // Odisha
+    { id: 'settlement-1', state: 'odisha', pos: { lat: 20.5, lng: 84.85 } },
+    { id: 'settlement-2', state: 'odisha', pos: { lat: 20.15, lng: 84.25 } },
+    { id: 'settlement-3', state: 'odisha', pos: { lat: 20.95, lng: 85.2 } },
+    // Madhya Pradesh
+    { id: 'settlement-mp-1', state: 'madhya-pradesh', pos: { lat: 23.25, lng: 77.41 } }, // Bhopal
+    // Telangana
+    { id: 'settlement-ts-1', state: 'telangana', pos: { lat: 17.38, lng: 78.48 } }, // Hyderabad
+    // Tripura
+    { id: 'settlement-tr-1', state: 'tripura', pos: { lat: 23.83, lng: 91.27 } }, // Agartala
 ];
 
 const getStatusColor = (status: string) => {
@@ -99,7 +132,11 @@ const getStatusColor = (status: string) => {
 type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
 const libraries: Libraries = ['drawing', 'geometry', 'places'];
 
-export function InteractiveMap() {
+type InteractiveMapProps = {
+  selectedState: StateId;
+};
+
+export function InteractiveMap({ selectedState }: InteractiveMapProps) {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey,
@@ -116,6 +153,8 @@ export function InteractiveMap() {
   const handleLayerToggle = (layer: keyof LayerVisibility) => {
     setLayers((prev) => ({ ...prev, [layer]: !prev[layer] }));
   };
+
+  const center = stateCenters[selectedState];
 
   if (!googleMapsApiKey) {
     return (
@@ -166,7 +205,7 @@ export function InteractiveMap() {
           }}
         >
           {layers.claims &&
-            claimData.filter(claim => claim.state === 'Odisha').map((claim) => (
+            claimData.filter(claim => claim.state === selectedState).map((claim) => (
                 <PolygonF
                     key={claim.id}
                     paths={claim.paths}
@@ -180,7 +219,7 @@ export function InteractiveMap() {
                 />
             ))}
           {layers.farmlands &&
-            farmlandData.map((farm) => (
+            farmlandData.filter(farm => farm.state === selectedState).map((farm) => (
               <MarkerF
                 key={farm.id}
                 position={farm.pos}
@@ -189,7 +228,7 @@ export function InteractiveMap() {
               />
             ))}
           {layers.waterbodies &&
-            waterbodyData.map((water) => (
+            waterbodyData.filter(water => water.state === selectedState).map((water) => (
               <MarkerF
                 key={water.id}
                 position={water.pos}
@@ -198,7 +237,7 @@ export function InteractiveMap() {
               />
             ))}
            {layers.settlements &&
-            settlementData.map((settlement) => (
+            settlementData.filter(settlement => settlement.state === selectedState).map((settlement) => (
               <MarkerF
                 key={settlement.id}
                 position={settlement.pos}
@@ -274,5 +313,3 @@ export function InteractiveMap() {
     </div>
   );
 }
-
-    
