@@ -28,8 +28,15 @@ type LayerVisibility = {
 
 type StateId = 'odisha' | 'madhya-pradesh' | 'telangana' | 'tripura';
 
+type Claim = {
+  id: string;
+  status: string;
+  state: StateId;
+  paths: { lat: number; lng: number }[];
+};
+
 const mapContainerStyle = {
-  height: '500px',
+  height: '100%',
   width: '100%',
 };
 
@@ -40,7 +47,7 @@ const stateCenters: Record<StateId, { lat: number; lng: number }> = {
     'tripura': { lat: 23.8, lng: 91.5 },
 };
 
-const claimData = [
+const claimData: Claim[] = [
     // Odisha
     { id: 'claim-2', status: 'Pending Review', state: 'odisha', paths: [
       { lat: 20.2, lng: 85.0 }, { lat: 20.25, lng: 85.0 }, { lat: 20.25, lng: 85.05 }, { lat: 20.2, lng: 85.05 }
@@ -134,9 +141,11 @@ const libraries: Libraries = ['drawing', 'geometry', 'places'];
 
 type InteractiveMapProps = {
   selectedState: StateId;
+  onPolygonClick?: (claim: Pick<Claim, 'id' | 'status'>) => void;
+  isClickable?: boolean;
 };
 
-export function InteractiveMap({ selectedState }: InteractiveMapProps) {
+export function InteractiveMap({ selectedState, onPolygonClick, isClickable = false }: InteractiveMapProps) {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey,
@@ -191,7 +200,7 @@ export function InteractiveMap({ selectedState }: InteractiveMapProps) {
   };
 
   return (
-    <div className="relative h-[500px] w-full rounded-md bg-muted overflow-hidden">
+    <div className="relative h-full w-full rounded-md bg-muted overflow-hidden">
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
@@ -209,12 +218,14 @@ export function InteractiveMap({ selectedState }: InteractiveMapProps) {
                 <PolygonF
                     key={claim.id}
                     paths={claim.paths}
+                    onClick={() => onPolygonClick?.(claim)}
                     options={{
                         fillColor: getStatusColor(claim.status),
                         fillOpacity: 0.4,
                         strokeColor: getStatusColor(claim.status),
                         strokeOpacity: 1,
                         strokeWeight: 2,
+                        clickable: isClickable,
                     }}
                 />
             ))}
@@ -252,7 +263,6 @@ export function InteractiveMap({ selectedState }: InteractiveMapProps) {
         </div>
       )}
 
-      {/* Interactive Controls */}
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="secondary" className="absolute top-4 right-4">

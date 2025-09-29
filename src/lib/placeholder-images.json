@@ -5,6 +5,42 @@
       "description": "A lush, dense forest, providing a serene and natural background for the Van Mitra landing page.",
       "imageUrl": "https://images.unsplash.com/photo-1693762064172-4527305e48fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bHVzaCUyMGZvcmVzdHxlbnwwfHx8fDE3NTkxMTg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "lush forest"
+    },
+    {
+      "id": "deforestation-2020",
+      "description": "A satellite image from 2020 showing a dense, healthy forest area, serving as the baseline for the Forest Watchdog's time-lapse analysis.",
+      "imageUrl": "https://images.unsplash.com/photo-1476231682828-37e571bc172f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXRlbGxpdGUlMjBmb3Jlc3R8ZW58MHx8fHwxNzU5MTU1MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite forest"
+    },
+    {
+      "id": "deforestation-2021",
+      "description": "A satellite image from 2021 showing early signs of minor deforestation in a forest area.",
+      "imageUrl": "https://images.unsplash.com/photo-1744968777123-e50d3b34e8af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzYXRlbGxpdGUlMjBmb3Jlc3R8ZW58MHx8fHwxNzU5MTU1MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite forest"
+    },
+    {
+      "id": "deforestation-2022",
+      "description": "A satellite image from 2022 showing visible patches of deforestation and land clearing.",
+      "imageUrl": "https://images.unsplash.com/photo-1722082840106-c6508ee966ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXRlbGxpdGUlMjBkZWZvcmVzdGF0aW9ufGVufDB8fHx8MTc1OTE1NTA1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite deforestation"
+    },
+    {
+      "id": "deforestation-2023",
+      "description": "A satellite image from 2023 showing significant deforestation with large areas cleared.",
+      "imageUrl": "https://images.unsplash.com/photo-1661016075474-b7a29d78ab83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzYXRlbGxpdGUlMjBkZWZvcmVzdGF0aW9ufGVufDB8fHx8MTc1OTE1NTA1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite deforestation"
+    },
+    {
+      "id": "deforestation-2024",
+      "description": "A satellite image from 2024 showing extensive deforestation and potential signs of new construction or settlement.",
+      "imageUrl": "https://images.unsplash.com/photo-1722163331639-3e8c72f6e94e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzYXRlbGxpdGUlMjBjb25zdHJ1Y3Rpb258ZW58MHx8fHwxNzU5MTU1MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite construction"
+    },
+    {
+      "id": "deforestation-2025",
+      "description": "A satellite image from 2025 showing severe deforestation, with the forest area significantly reduced.",
+      "imageUrl": "https://images.unsplash.com/photo-1575661453544-ec0996eae110?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYXRlbGxpdGUlMjBjb25zdHJ1Y3Rpb258ZW58MHx8fHwxNzU5MTU1MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "satellite construction"
     }
   ]
 }

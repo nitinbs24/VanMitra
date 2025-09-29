@@ -151,7 +151,7 @@ export default function DisputeCenterPage() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/forest-watchdog">
                   <AlertTriangle />
                   Forest Watchdog
                 </SidebarMenuButton>
