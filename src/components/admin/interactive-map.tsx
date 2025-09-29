@@ -4,9 +4,9 @@ import { useState } from 'react';
 import {
   GoogleMap,
   useJsApiLoader,
-  Polygon,
+  MarkerF,
 } from '@react-google-maps/api';
-import { Layers, Loader } from 'lucide-react';
+import { Layers, Loader, Leaf, Droplet } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -33,120 +33,66 @@ const center = {
   lng: 82.5,
 };
 
+// More detailed claim data with point locations
 const claimData = [
-  {
-    id: 'claim-1',
-    status: 'Verified',
-    state: 'Madhya Pradesh',
-    path: [
-      { lat: 23.5, lng: 79.5 },
-      { lat: 24.0, lng: 80.0 },
-      { lat: 23.0, lng: 80.5 },
-    ],
-  },
-  {
-    id: 'claim-2',
-    status: 'Pending Review',
-    state: 'Odisha',
-    path: [
-      { lat: 20.0, lng: 85.0 },
-      { lat: 20.5, lng: 85.5 },
-      { lat: 19.5, lng: 85.5 },
-    ],
-  },
-  {
-    id: 'claim-3',
-    status: 'Rejected',
-    state: 'Telangana',
-    path: [
-      { lat: 18.0, lng: 79.0 },
-      { lat: 18.5, lng: 79.5 },
-      { lat: 17.5, lng: 79.5 },
-    ],
-  },
-  {
-    id: 'claim-4',
-    status: 'Verified',
-    state: 'Tripura',
-    path: [
-      { lat: 23.8, lng: 91.5 },
-      { lat: 24.0, lng: 91.8 },
-      { lat: 23.6, lng: 91.8 },
-    ],
-  },
+  { id: 'claim-1', status: 'Verified', state: 'Madhya Pradesh', pos: { lat: 23.5, lng: 79.5 } },
+  { id: 'claim-2', status: 'Pending Review', state: 'Odisha', pos: { lat: 20.2, lng: 85.0 } },
+  { id: 'claim-3', status: 'Rejected', state: 'Telangana', pos: { lat: 18.0, lng: 79.2 } },
+  { id: 'claim-4', status: 'Verified', state: 'Tripura', pos: { lat: 23.8, lng: 91.5 } },
+  { id: 'claim-5', status: 'Verified', state: 'Madhya Pradesh', pos: { lat: 23.7, lng: 79.8 } },
+  { id: 'claim-6', status: 'Pending Review', state: 'Odisha', pos: { lat: 20.8, lng: 85.3 } },
+  { id: 'claim-7', status: 'Rejected', state: 'Telangana', pos: { lat: 18.3, lng: 79.7 } },
+  { id: 'claim-8', status: 'Verified', state: 'Tripura', pos: { lat: 23.9, lng: 91.7 } },
+  { id: 'claim-9', status: 'Pending Review', state: 'Madhya Pradesh', pos: { lat: 24.1, lng: 79.1 } },
+  { id: 'claim-10', status: 'Rejected', state: 'Odisha', pos: { lat: 19.9, lng: 84.8 } },
 ];
 
 const farmlandData = [
-  {
-    id: 'farm-1',
-    path: [
-      { lat: 22.5, lng: 78.5 },
-      { lat: 23.0, lng: 79.0 },
-      { lat: 22.0, lng: 79.0 },
-    ],
-  },
-  {
-    id: 'farm-2',
-    path: [
-      { lat: 19.0, lng: 83.0 },
-      { lat: 19.5, lng: 83.5 },
-      { lat: 18.5, lng: 83.5 },
-    ],
-  },
+  { id: 'farm-1', pos: { lat: 22.5, lng: 78.5 } },
+  { id: 'farm-2', pos: { lat: 19.0, lng: 83.0 } },
+  { id: 'farm-3', pos: { lat: 22.8, lng: 78.9 } },
+  { id: 'farm-4', pos: { lat: 19.3, lng: 83.3 } },
 ];
 
 const waterbodyData = [
-  {
-    id: 'water-1',
-    path: [
-      { lat: 21.0, lng: 81.0 },
-      { lat: 21.5, lng: 81.5 },
-      { lat: 20.5, lng: 81.5 },
-    ],
-  },
-  {
-    id: 'water-2',
-    path: [
-      { lat: 24.5, lng: 92.0 },
-      { lat: 24.7, lng: 92.2 },
-      { lat: 24.3, lng: 92.2 },
-    ],
-  },
+  { id: 'water-1', pos: { lat: 21.0, lng: 81.0 } },
+  { id: 'water-2', pos: { lat: 24.5, lng: 92.0 } },
+  { id: 'water-3', pos: { lat: 21.3, lng: 81.3 } },
+  { id: 'water-4', pos: { lat: 24.7, lng: 92.2 } },
 ];
 
-const getStatusOptions = (status: string) => {
+// Generates SVG for a colored dot
+const getClaimIcon = (color: string) => {
+  return {
+    url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${color}" stroke="white" stroke-width="10" /></svg>`,
+    scaledSize: new window.google.maps.Size(12, 12),
+    anchor: new window.google.maps.Point(6, 6),
+  };
+};
+
+const getStatusColor = (status: string) => {
   switch (status) {
     case 'Verified':
-      return {
-        fillColor: '#22c55e',
-        strokeColor: '#16a34a',
-      };
+      return '#22c55e'; // green-500
     case 'Pending Review':
-      return {
-        fillColor: '#f59e0b',
-        strokeColor: '#d97706',
-      };
+      return '#f59e0b'; // amber-500
     case 'Rejected':
-      return {
-        fillColor: '#ef4444',
-        strokeColor: '#dc2626',
-      };
+      return '#ef4444'; // red-500
     default:
-      return {
-        fillColor: '#6b7280',
-        strokeColor: '#4b5563',
-      };
+      return '#6b7280'; // gray-500
   }
 };
 
-const polygonOptions = {
-  fillOpacity: 0.5,
-  strokeWeight: 2,
-  clickable: true,
-  draggable: false,
-  editable: false,
-  geodesic: false,
-  zIndex: 1,
+const farmlandsIcon = {
+  url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a10 10 0 0 0 10 10zM2 13a10 10 0 0 1 10-10 10 10 0 0 1 10 10h-2a7 7 0 0 0-7-7 7 7 0 0 0-7 7z"/></svg>`,
+  scaledSize: new window.google.maps.Size(24, 24),
+  anchor: new window.google.maps.Point(12, 12),
+};
+
+const waterbodiesIcon = {
+  url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
+  scaledSize: new window.google.maps.Size(24, 24),
+  anchor: new window.google.maps.Point(12, 12),
 };
 
 type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
@@ -201,37 +147,29 @@ export function InteractiveMap() {
         >
           {layers.claims &&
             claimData.map((claim) => (
-              <Polygon
+              <MarkerF
                 key={claim.id}
-                paths={claim.path}
-                options={{
-                  ...polygonOptions,
-                  ...getStatusOptions(claim.status),
-                }}
+                position={claim.pos}
+                icon={getClaimIcon(getStatusColor(claim.status))}
+                title={`Claim ${claim.id}: ${claim.status}`}
               />
             ))}
           {layers.farmlands &&
             farmlandData.map((farm) => (
-              <Polygon
+              <MarkerF
                 key={farm.id}
-                paths={farm.path}
-                options={{
-                  ...polygonOptions,
-                  fillColor: '#ca8a04',
-                  strokeColor: '#a16207',
-                }}
+                position={farm.pos}
+                icon={farmlandsIcon}
+                title="Farmland"
               />
             ))}
           {layers.waterbodies &&
             waterbodyData.map((water) => (
-              <Polygon
+              <MarkerF
                 key={water.id}
-                paths={water.path}
-                options={{
-                  ...polygonOptions,
-                  fillColor: '#3b82f6',
-                  strokeColor: '#2563eb',
-                }}
+                position={water.pos}
+                icon={waterbodiesIcon}
+                title="Waterbody"
               />
             ))}
         </GoogleMap>
@@ -282,3 +220,5 @@ export function InteractiveMap() {
     </div>
   );
 }
+
+    
