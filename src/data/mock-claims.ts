@@ -6,8 +6,8 @@ export type Claim = {
 };
 
 export const mockClaims: Claim[] = [
-  { claimId: 'IFR-MP-001', status: 'Approved', lastUpdated: '2023-03-15' },
-  { claimId: 'CFR-OD-002', status: 'Pending', lastUpdated: '2023-04-01' },
-  { claimId: 'IFR-TS-003', status: 'Rejected', lastUpdated: '2023-02-20' },
-  { claimId: 'CFR-TR-004', status: 'Pending', lastUpdated: '2023-04-05' },
+  { claimId: 'IFR-MP-001', status: 'Approved', lastUpdated: '15-03-2025' },
+  { claimId: 'CFR-OD-002', status: 'Pending', lastUpdated: '01-04-2025' },
+  { claimId: 'IFR-TS-003', status: 'Rejected', lastUpdated: '20-02-2025' },
+  { claimId: 'CFR-TR-004', status: 'Pending', lastUpdated: '05-04-2025' },
 ];

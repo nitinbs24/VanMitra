@@ -83,16 +83,16 @@ type Claim = {
 };
 
 const initialClaims: Claim[] = [
-  { id: '#FRA001', claimant: 'Ramu Gond', location: 'Konda Gaon, Bastar, MP', submittedDate: '2023-10-26', type: 'IFR', status: 'Pending', aiScore: 85, aiConfidence: 'High' },
-  { id: '#FRA002', claimant: 'Adivasi Sangam', location: 'Jamuna Para, Sepahijala, TR', submittedDate: '2023-10-27', type: 'CFR', status: 'Pending', aiScore: 92, aiConfidence: 'High' },
-  { id: '#FRA003', claimant: 'Meena Devi', location: 'Patthar Gadi, Koraput, OD', submittedDate: '2023-10-28', type: 'IFR', status: 'Pending', aiScore: 78, aiConfidence: 'Moderate' },
-  { id: '#FRA004', claimant: 'Gram Sabha', location: 'Kothagudem, Khammam, TS', submittedDate: '2023-10-29', type: 'CFR', status: 'AI Verified', aiScore: 95, aiConfidence: 'High' },
-  { id: '#FRA005', claimant: 'Shankar Singh', location: 'Barhi, Umaria, MP', submittedDate: '2023-10-30', type: 'IFR', status: 'Pending', aiScore: 45, aiConfidence: 'Low' },
-  { id: '#FRA006', claimant: 'Van Kalyan Samiti', location: 'Dhalai, Dhalai, TR', submittedDate: '2023-10-31', type: 'CFR', status: 'AI Verified', aiScore: 89, aiConfidence: 'High' },
-  { id: '#FRA007', claimant: 'Lakshmi Bai', location: 'Malkangiri, Malkangiri, OD', submittedDate: '2023-11-01', type: 'IFR', status: 'Pending', aiScore: 62, aiConfidence: 'Moderate' },
-  { id: '#FRA008', claimant: 'P. Rajanna', location: 'Bhadradri, Kothagudem, TS', submittedDate: '2023-11-02', type: 'IFR', status: 'Pending', aiScore: 70, aiConfidence: 'Moderate' },
-  { id: '#FRA009', claimant: 'Forest Dwellers Org.', location: 'Mandla, Mandla, MP', submittedDate: '2023-11-03', type: 'CFR', status: 'AI Verified', aiScore: 98, aiConfidence: 'High' },
-  { id: '#FRA010', claimant: 'Tribal Youth Group', location: 'Gumti, Gomati, TR', submittedDate: '2023-11-04', type: 'IFR', status: 'Pending', aiScore: 58, aiConfidence: 'Low' },
+  { id: '#FRA001', claimant: 'Ramu Gond', location: 'Konda Gaon, Bastar, MP', submittedDate: '26-10-2025', type: 'IFR', status: 'Pending', aiScore: 85, aiConfidence: 'High' },
+  { id: '#FRA002', claimant: 'Adivasi Sangam', location: 'Jamuna Para, Sepahijala, TR', submittedDate: '27-10-2025', type: 'CFR', status: 'Pending', aiScore: 92, aiConfidence: 'High' },
+  { id: '#FRA003', claimant: 'Meena Devi', location: 'Patthar Gadi, Koraput, OD', submittedDate: '28-10-2025', type: 'IFR', status: 'Pending', aiScore: 78, aiConfidence: 'Moderate' },
+  { id: '#FRA004', claimant: 'Gram Sabha', location: 'Kothagudem, Khammam, TS', submittedDate: '29-10-2025', type: 'CFR', status: 'AI Verified', aiScore: 95, aiConfidence: 'High' },
+  { id: '#FRA005', claimant: 'Shankar Singh', location: 'Barhi, Umaria, MP', submittedDate: '30-10-2025', type: 'IFR', status: 'Pending', aiScore: 45, aiConfidence: 'Low' },
+  { id: '#FRA006', claimant: 'Van Kalyan Samiti', location: 'Dhalai, Dhalai, TR', submittedDate: '31-10-2025', type: 'CFR', status: 'AI Verified', aiScore: 89, aiConfidence: 'High' },
+  { id: '#FRA007', claimant: 'Lakshmi Bai', location: 'Malkangiri, Malkangiri, OD', submittedDate: '01-11-2025', type: 'IFR', status: 'Pending', aiScore: 62, aiConfidence: 'Moderate' },
+  { id: '#FRA008', claimant: 'P. Rajanna', location: 'Bhadradri, Kothagudem, TS', submittedDate: '02-11-2025', type: 'IFR', status: 'Pending', aiScore: 70, aiConfidence: 'Moderate' },
+  { id: '#FRA009', claimant: 'Forest Dwellers Org.', location: 'Mandla, Mandla, MP', submittedDate: '03-11-2025', type: 'CFR', status: 'AI Verified', aiScore: 98, aiConfidence: 'High' },
+  { id: '#FRA010', claimant: 'Tribal Youth Group', location: 'Gumti, Gomati, TR', submittedDate: '04-11-2025', type: 'IFR', status: 'Pending', aiScore: 58, aiConfidence: 'Low' },
 ];
 
 const getConfidenceBadge = (confidence: 'High' | 'Moderate' | 'Low', t: Translations) => {
@@ -453,5 +453,3 @@ export default function ClaimManagementPage() {
     </SidebarProvider>
   );
 }
-
-    

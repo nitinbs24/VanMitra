@@ -69,7 +69,7 @@ const initialDisputes: Dispute[] = [
     id: '#D001',
     type: 'Claim Appeal',
     complainant: 'Shankar Singh',
-    date: '2025-09-28',
+    date: '28-09-2025',
     status: 'New',
     description: 'dispute_description_1',
   },
@@ -77,7 +77,7 @@ const initialDisputes: Dispute[] = [
     id: '#D002',
     type: 'Illegal Encroachment',
     complainant: 'Van Kalyan Samiti',
-    date: '2025-09-27',
+    date: '27-09-2025',
     status: 'New',
     description: 'dispute_description_2',
   },
@@ -85,7 +85,7 @@ const initialDisputes: Dispute[] = [
     id: '#D003',
     type: 'Data Correction',
     complainant: 'Gram Sabha, Kothagudem',
-    date: '2025-09-26',
+    date: '26-09-2025',
     status: 'New',
     description: 'dispute_description_3',
   },
@@ -93,7 +93,7 @@ const initialDisputes: Dispute[] = [
     id: '#D004',
     type: 'Illegal Encroachment',
     complainant: 'Tribal Youth Group, Gumti',
-    date: '2025-09-25',
+    date: '25-09-2025',
     status: 'New',
     description: 'dispute_description_4',
   },
@@ -101,7 +101,7 @@ const initialDisputes: Dispute[] = [
     id: '#D005',
     type: 'Claim Appeal',
     complainant: 'Lakshmi Bai',
-    date: '2025-09-24',
+    date: '24-09-2025',
     status: 'New',
     description: 'dispute_description_5',
   },
@@ -327,5 +327,3 @@ export default function DisputeCenterPage() {
     </SidebarProvider>
   );
 }
-
-    
