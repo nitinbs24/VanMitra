@@ -127,7 +127,7 @@ export default function CommunityDashboard() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <div className="flex h-full flex-col">
+          <div className="flex h-full max-h-screen flex-col">
             <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
@@ -155,7 +155,7 @@ export default function CommunityDashboard() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
+            <main className="flex-1 overflow-auto space-y-4 p-4 md:space-y-8 md:p-8">
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <ClaimStatsCards stats={stats} translations={t} />
               </div>
