@@ -161,11 +161,11 @@ export default function CommunityDashboard() {
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <ClaimStatsCards stats={stats} translations={t} />
               </div>
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
-                <div className="lg:col-span-1">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-7 lg:gap-8">
+                <div className="lg:col-span-2">
                    <ClaimsBarChart data={chartData} translations={t} />
                 </div>
-                <div className="lg:col-span-2">
+                <div className="lg:col-span-5">
                   <Card className="h-full">
                     <CardHeader>
                       <CardTitle>{t.my_claims}</CardTitle>
@@ -200,5 +200,3 @@ export default function CommunityDashboard() {
     </SidebarProvider>
   );
 }
-
-    
