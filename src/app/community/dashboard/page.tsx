@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/sidebar';
 import { mockClaims } from '@/data/mock-claims';
 import { ClaimStatsCards } from '@/components/community/claim-stats-cards';
-import { ClaimsBarChart } from '@/components/community/claims-bar-chart';
+import { ClaimsDonutChart } from '@/components/community/claims-donut-chart';
 import { ClaimCard } from '@/components/community/claim-card';
 import { ClaimDetailsSheet } from '@/components/community/claim-details-sheet';
 import {
@@ -163,7 +163,7 @@ export default function CommunityDashboard() {
               </div>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-7 lg:gap-8">
                 <div className="lg:col-span-2">
-                   <ClaimsBarChart data={chartData} translations={t} />
+                   <ClaimsDonutChart data={chartData} translations={t} />
                 </div>
                 <div className="lg:col-span-5">
                   <Card className="h-full">
@@ -200,5 +200,3 @@ export default function CommunityDashboard() {
     </SidebarProvider>
   );
 }
-
-    
