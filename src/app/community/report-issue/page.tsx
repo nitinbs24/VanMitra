@@ -43,10 +43,11 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-type IssueType = 'claim' | 'incident' | '';
+type IssueType = 'claim' | 'incident' | 'other' | '';
 
 export default function ReportIssuePage() {
   const [issueType, setIssueType] = useState<IssueType>('');
+  const [otherIssue, setOtherIssue] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (event: React.FormEvent) => {
@@ -159,6 +160,7 @@ export default function ReportIssuePage() {
                               A new incident in my local area (e.g., illegal
                               encroachment)
                             </SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -181,6 +183,15 @@ export default function ReportIssuePage() {
                             id="location"
                             placeholder="e.g., 2km north of the village, near the river"
                           />
+                        </div>
+                      )}
+
+                      {issueType === 'other' && (
+                        <div className="space-y-2 animate-in fade-in duration-300">
+                          <Label htmlFor="other-issue">
+                            Please specify the issue
+                          </Label>
+                          <Input id="other-issue" value={otherIssue} onChange={(e) => setOtherIssue(e.target.value)} placeholder="Please describe the issue" />
                         </div>
                       )}
 
