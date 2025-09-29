@@ -194,13 +194,13 @@ export default function ForestWatchdogPage() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
+                    <DropdownMenuLabel className="font-bold">{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
-                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled className="font-bold">{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem disabled className="font-bold">{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -296,3 +296,5 @@ export default function ForestWatchdogPage() {
     </SidebarProvider>
   );
 }
+
+    
