@@ -12,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LandingPage() {
   const backgroundImage = PlaceHolderImages.find(
-    (img) => img.id === 'forest-protection'
+    (img) => img.id === 'forest-background'
   );
 
   if (!backgroundImage) {
