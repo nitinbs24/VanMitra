@@ -241,8 +241,8 @@ export default function AdminDashboard() {
                 </Card>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <Card>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <Card className="md:col-span-2">
                   <CardHeader>
                     <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
                     <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
