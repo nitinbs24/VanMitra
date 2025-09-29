@@ -150,11 +150,12 @@ const polygonOptions = {
 };
 
 type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
-const libraries: Libraries = ['maps'];
+const libraries: Libraries = ['drawing', 'geometry', 'places'];
 
 export function InteractiveMap() {
+  const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
   const { isLoaded, loadError } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '',
+    googleMapsApiKey,
     libraries,
   });
 
@@ -168,10 +169,18 @@ export function InteractiveMap() {
     setLayers((prev) => ({ ...prev, [layer]: !prev[layer] }));
   };
 
+  if (!googleMapsApiKey) {
+    return (
+      <div className="flex h-[500px] w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
+        Google Maps API key is missing. Please add it to your environment variables.
+      </div>
+    );
+  }
+
   if (loadError) {
     return (
       <div className="flex h-[500px] w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
-        Error loading map. Please check your API key.
+        Error loading map. Please check your API key and ensure the 'Maps JavaScript API' is enabled in the Google Cloud Console.
       </div>
     );
   }
