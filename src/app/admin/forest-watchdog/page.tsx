@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import {
   AlertTriangle,
@@ -47,6 +46,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
 
 type AnalysisMode = 'inactive' | 'select' | 'analyze';
 type Claim = { id: string; status: string };
@@ -61,18 +68,31 @@ const deforestationImages = {
 };
 
 const analysisData = [
-  { year: 2020, deforestation: 0, alert: 'No significant changes detected. Forest cover is stable.' },
-  { year: 2021, deforestation: 2, alert: 'Minor canopy thinning detected in the northeast quadrant.' },
-  { year: 2022, deforestation: 5, alert: 'Small-scale clearing (5 Ha) detected. Potential for illegal logging.' },
-  { year: 2023, deforestation: 12, alert: 'High Risk: Rapid deforestation detected. 12 Ha lost. Immediate verification required.' },
-  { year: 2024, deforestation: 20, alert: 'Critical Alert: Extensive clearing (20 Ha) and signs of new road construction observed.' },
-  { year: 2025, deforestation: 28, alert: 'Critical Alert: Forest loss continues. Evidence of settlement expansion.' },
+  { year: 2020, deforestation: 0, alert: 'alert_2020' },
+  { year: 2021, deforestation: 2, alert: 'alert_2021' },
+  { year: 2022, deforestation: 5, alert: 'alert_2022' },
+  { year: 2023, deforestation: 12, alert: 'alert_2023' },
+  { year: 2024, deforestation: 20, alert: 'alert_2024' },
+  { year: 2025, deforestation: 28, alert: 'alert_2025' },
+];
+
+const alertsData = [
+    { id: '#A001', location: 'Sundargarh', severity: 'High', details: 'alert_details_A001' },
+    { id: '#A002', location: 'Khammam', severity: 'High', details: 'alert_details_A002' },
+    { id: '#A003', location: 'Dhalai', severity: 'Medium', details: 'alert_details_A003' },
 ];
 
 export default function ForestWatchdogPage() {
   const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('inactive');
   const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
   const [year, setYear] = useState(2022);
+  
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
 
   const currentImage = useMemo(() => deforestationImages[year as keyof typeof deforestationImages], [year]);
   const currentAnalysis = useMemo(() => analysisData.find(d => d.year === year), [year]);
@@ -93,12 +113,21 @@ export default function ForestWatchdogPage() {
     setAnalysisMode('inactive');
     setSelectedClaim(null);
   };
-
-  const alerts = [
-    { id: '#A001', location: 'Sundargarh', severity: 'High', details: 'Rapid deforestation detected near claim #OD-SDG-045.' },
-    { id: '#A002', location: 'Khammam', severity: 'High', details: 'Unauthorized construction activity inside a CFR zone.' },
-    { id: '#A003', location: 'Dhalai', severity: 'Medium', details: 'Unusual nighttime activity detected via satellite.' },
-  ];
+  
+  const getAnalysisDescription = () => {
+    if (analysisMode === 'inactive') return t.watchdog_description_inactive;
+    if (analysisMode === 'select') return t.watchdog_description_select;
+    if (analysisMode === 'analyze' && selectedClaim) return `${t.watchdog_description_analyzing} ${selectedClaim.id}. ${t.watchdog_description_slider}`;
+    return '';
+  }
+  
+  const getSeverityBadge = (severity: string) => {
+    switch (severity) {
+      case 'High': return <Badge variant='destructive'>{t.high_risk}</Badge>;
+      case 'Medium': return <Badge variant='default'>{t.medium_risk}</Badge>;
+      default: return <Badge variant='secondary'>{severity}</Badge>;
+    }
+  };
 
   return (
     <SidebarProvider>
@@ -107,7 +136,7 @@ export default function ForestWatchdogPage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Van Mitra - Admin</h2>
+              <h2 className="text-lg font-semibold">{t.van_mitra_admin}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -115,37 +144,37 @@ export default function ForestWatchdogPage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/decision-support">
                   <FileText />
-                  Decision Support System
+                  {t.decision_support_system}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/forest-watchdog" isActive>
                   <AlertTriangle />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/claim-management">
                   <Map />
-                  Claim Management
+                  {t.claim_management}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
-                  Dispute Center
+                  {t.dispute_center}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">Logout</Button>
+            <Button variant="ghost" href="/">{t.logout}</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -153,24 +182,24 @@ export default function ForestWatchdogPage() {
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">Forest Watchdog</h1>
+                <h1 className="text-xl font-semibold">{t.forest_watchdog}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -180,21 +209,19 @@ export default function ForestWatchdogPage() {
                 <div className="flex h-full flex-col gap-4">
                     <Card>
                         <CardHeader>
-                            <CardTitle className="font-headline text-3xl">AI-Powered Deforestation Monitoring</CardTitle>
+                            <CardTitle className="font-headline text-3xl">{t.ai_deforestation_monitoring}</CardTitle>
                             <CardDescription>
-                                {analysisMode === 'inactive' && 'Click "Start AI Analysis" to begin monitoring a claim area for environmental changes.'}
-                                {analysisMode === 'select' && 'Select a claim polygon on the map to begin analysis.'}
-                                {analysisMode === 'analyze' && `Analyzing claim area ${selectedClaim?.id}. Use the slider to view changes over time.`}
+                                {getAnalysisDescription()}
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
                              {analysisMode === 'inactive' ? (
                                 <Button onClick={handleStartAnalysis}>
-                                    <Search className="mr-2 h-4 w-4" /> Start AI Analysis
+                                    <Search className="mr-2 h-4 w-4" /> {t.start_ai_analysis}
                                 </Button>
                              ) : (
                                 <Button onClick={handleExitAnalysis} variant="outline">
-                                    Exit Analysis Mode
+                                    {t.exit_analysis_mode}
                                 </Button>
                              )}
                         </CardContent>
@@ -207,16 +234,16 @@ export default function ForestWatchdogPage() {
                   {analysisMode === 'analyze' && currentImage && currentAnalysis ? (
                      <Card className="flex-1 animate-in fade-in duration-500">
                         <CardHeader>
-                            <CardTitle>Time-Lapse Analysis: Claim {selectedClaim?.id}</CardTitle>
-                            <CardDescription>Status: {selectedClaim?.status}</CardDescription>
+                            <CardTitle>{t.timelapse_analysis}: {t.claim} {selectedClaim?.id}</CardTitle>
+                            <CardDescription>{t.status}: {selectedClaim?.status}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
-                                <Image src={currentImage.imageUrl} alt={`Deforestation in ${year}`} fill className="object-cover" data-ai-hint={currentImage.imageHint} />
+                                <Image src={currentImage.imageUrl} alt={`${t.deforestation_in} ${year}`} fill className="object-cover" data-ai-hint={currentImage.imageHint} />
                             </div>
                             <div className="space-y-4">
                                 <div className="flex justify-between items-center">
-                                    <label htmlFor="year-slider" className="font-medium">Year: {year}</label>
+                                    <label htmlFor="year-slider" className="font-medium">{t.year}: {year}</label>
                                 </div>
                                 <Slider
                                     id="year-slider"
@@ -230,11 +257,11 @@ export default function ForestWatchdogPage() {
                              <Card className="bg-destructive/10 border-destructive/50">
                                  <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                                      <AlertTriangle className="h-6 w-6 text-destructive" />
-                                     <CardTitle className="text-lg text-destructive">AI Alert</CardTitle>
+                                     <CardTitle className="text-lg text-destructive">{t.ai_alert}</CardTitle>
                                  </CardHeader>
                                  <CardContent>
-                                     <p><strong>Deforestation Detected:</strong> {currentAnalysis.deforestation} Ha</p>
-                                     <p className="text-sm text-destructive">{currentAnalysis.alert}</p>
+                                     <p><strong>{t.deforestation_detected}:</strong> {currentAnalysis.deforestation} Ha</p>
+                                     <p className="text-sm text-destructive">{t[currentAnalysis.alert as keyof Translations]}</p>
                                  </CardContent>
                              </Card>
                         </CardContent>
@@ -244,16 +271,16 @@ export default function ForestWatchdogPage() {
                         <CardHeader>
                             <div className="flex items-center gap-2">
                                <Bell />
-                               <CardTitle>Alerts Overview</CardTitle>
+                               <CardTitle>{t.alerts_overview}</CardTitle>
                             </div>
-                            <CardDescription>High-priority alerts from monitored zones.</CardDescription>
+                            <CardDescription>{t.high_priority_alerts_desc}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                             {alerts.map(alert => (
+                             {alertsData.map(alert => (
                                  <Alert key={alert.id} variant={alert.severity === 'High' ? 'destructive' : 'default'}>
                                      <AlertTriangle className="h-4 w-4" />
-                                     <AlertTitle>{alert.severity} Risk: {alert.location}</AlertTitle>
-                                     <AlertDescription>{alert.details}</AlertDescription>
+                                     <AlertTitle>{getSeverityBadge(alert.severity)}: {alert.location}</AlertTitle>
+                                     <AlertDescription>{t[alert.details as keyof Translations]}</AlertDescription>
                                  </Alert>
                              ))}
                         </CardContent>
@@ -268,5 +295,3 @@ export default function ForestWatchdogPage() {
     </SidebarProvider>
   );
 }
-
-    

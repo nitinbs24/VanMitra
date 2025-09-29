@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState, useEffect } from 'react';
 import {
   Home,
   Upload,
@@ -32,8 +33,24 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
+
 
 export default function ForestWatchdogPage() {
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
+  
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -41,7 +58,7 @@ export default function ForestWatchdogPage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Community Portal</h2>
+              <h2 className="text-lg font-semibold">{t.community_portal}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -49,38 +66,38 @@ export default function ForestWatchdogPage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/upload-claim">
                   <Upload />
-                  Upload Claim
+                  {t.upload_claim}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/decision-support">
                   <Lightbulb />
-                  Decision Support
+                  {t.decision_support}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/report-issue">
                   <Flag />
-                  Report an Issue
+                  {t.report_an_issue}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/forest-watchdog" isActive>
                   <Binoculars />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
             <Button variant="ghost" href="/">
-              Logout
+              {t.logout}
             </Button>
           </SidebarFooter>
         </Sidebar>
@@ -89,24 +106,24 @@ export default function ForestWatchdogPage() {
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">Forest Watchdog</h1>
+                <h1 className="text-xl font-semibold">{t.forest_watchdog}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -115,13 +132,12 @@ export default function ForestWatchdogPage() {
               <Card className="w-full max-w-md">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl text-center">
-                    Coming Soon
+                    {t.coming_soon}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-center text-muted-foreground">
-                    The Forest Watchdog feature is currently under
-                    development.
+                    {t.coming_soon_description_watchdog}
                   </p>
                 </CardContent>
               </Card>
@@ -132,5 +148,3 @@ export default function ForestWatchdogPage() {
     </SidebarProvider>
   );
 }
-
-    

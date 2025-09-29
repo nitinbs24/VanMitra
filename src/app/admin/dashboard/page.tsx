@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Activity, AlertTriangle, FileText, Gavel, Globe, Home, Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -44,6 +43,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
+
 
 type StateId = 'odisha' | 'madhya-pradesh' | 'telangana' | 'tripura';
 
@@ -57,38 +65,38 @@ type ActivityLog = {
 
 const allActivities: ActivityLog[] = [
   // Odisha
-  { activity: 'New dispute raised', state: 'odisha', location: 'Kalahandi', status: 'Pending', date: '2 days ago' },
-  { activity: 'Claim #FRA-OD-012 verified', state: 'odisha', location: 'Mayurbhanj', status: 'Verified', date: '5 days ago' },
-  { activity: 'Illegal mining alert', state: 'odisha', location: 'Sundargarh', status: 'High', date: '1 week ago' },
+  { activity: 'new_dispute_raised', state: 'odisha', location: 'Kalahandi', status: 'Pending', date: '2 days ago' },
+  { activity: 'claim_verified', state: 'odisha', location: 'Mayurbhanj', status: 'Verified', date: '5 days ago' },
+  { activity: 'illegal_mining_alert', state: 'odisha', location: 'Sundargarh', status: 'High', date: '1 week ago' },
 
   // Madhya Pradesh
-  { activity: 'Claim processed', state: 'madhya-pradesh', location: 'Mandla', status: 'Completed', date: '3 days ago' },
-  { activity: 'Community claim submitted', state: 'madhya-pradesh', location: 'Bastar', status: 'Pending', date: '1 week ago' },
-  { activity: 'Encroachment reported', state: 'madhya-pradesh', location: 'Sheopur', status: 'New', date: '2 weeks ago' },
+  { activity: 'claim_processed', state: 'madhya-pradesh', location: 'Mandla', status: 'Completed', date: '3 days ago' },
+  { activity: 'community_claim_submitted', state: 'madhya-pradesh', location: 'Bastar', status: 'Pending', date: '1 week ago' },
+  { activity: 'encroachment_reported', state: 'madhya-pradesh', location: 'Sheopur', status: 'New', date: '2 weeks ago' },
 
   // Telangana
-  { activity: 'Data correction appeal', state: 'telangana', location: 'Adilabad', status: 'Pending', date: '4 days ago' },
-  { activity: 'High-priority alert', state: 'telangana', location: 'Khammam', status: 'High', date: '6 days ago' },
-  { activity: 'Claim #FRA-TS-005 processed', state: 'telangana', location: 'Warangal', status: 'Completed', date: '10 days ago' },
+  { activity: 'data_correction_appeal', state: 'telangana', location: 'Adilabad', status: 'Pending', date: '4 days ago' },
+  { activity: 'high_priority_alert', state: 'telangana', location: 'Khammam', status: 'High', date: '6 days ago' },
+  { activity: 'claim_processed', state: 'telangana', location: 'Warangal', status: 'Completed', date: '10 days ago' },
 
   // Tripura
-  { activity: 'High-priority alert', state: 'tripura', location: 'Dhalai', status: 'High', date: '1 day ago' },
-  { activity: 'New CFR claim received', state: 'tripura', location: 'Gomati', status: 'New', date: '8 days ago' },
-  { activity: 'Dispute resolved', state: 'tripura', location: 'Sepahijala', status: 'Completed', date: '15 days ago' },
+  { activity: 'high_priority_alert', state: 'tripura', location: 'Dhalai', status: 'High', date: '1 day ago' },
+  { activity: 'new_cfr_claim_received', state: 'tripura', location: 'Gomati', status: 'New', date: '8 days ago' },
+  { activity: 'dispute_resolved', state: 'tripura', location: 'Sepahijala', status: 'Completed', date: '15 days ago' },
 ];
 
-const getActivityStatusBadge = (status: ActivityLog['status']) => {
+const getActivityStatusBadge = (status: ActivityLog['status'], t: Translations) => {
   switch (status) {
     case 'Pending':
-      return <Badge variant="outline">Pending</Badge>;
+      return <Badge variant="outline">{t.pending}</Badge>;
     case 'High':
-      return <Badge variant="destructive">High</Badge>;
+      return <Badge variant="destructive">{t.high}</Badge>;
     case 'Completed':
-      return <Badge>Completed</Badge>;
+      return <Badge>{t.completed}</Badge>;
     case 'New':
-      return <Badge variant="secondary">New</Badge>;
+      return <Badge variant="secondary">{t.new}</Badge>;
     case 'Verified':
-        return <Badge className="bg-green-600">Verified</Badge>;
+        return <Badge className="bg-green-600">{t.verified}</Badge>;
     default:
       return <Badge>{status}</Badge>;
   }
@@ -97,6 +105,12 @@ const getActivityStatusBadge = (status: ActivityLog['status']) => {
 
 export default function AdminDashboard() {
   const [selectedState, setSelectedState] = useState<StateId>('odisha');
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
 
   const filteredActivities = useMemo(() => {
     return allActivities.filter(activity => activity.state === selectedState);
@@ -109,7 +123,7 @@ export default function AdminDashboard() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Van Mitra - Admin</h2>
+              <h2 className="text-lg font-semibold">{t.van_mitra_admin}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -117,37 +131,37 @@ export default function AdminDashboard() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dashboard" isActive>
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/decision-support">
                   <FileText />
-                  Decision Support System
+                  {t.decision_support_system}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/forest-watchdog">
                   <AlertTriangle />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/claim-management">
                   <Map />
-                  Claim Management
+                  {t.claim_management}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
-                  Dispute Center
+                  {t.dispute_center}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">Logout</Button>
+            <Button variant="ghost" href="/">{t.logout}</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -155,25 +169,25 @@ export default function AdminDashboard() {
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">Dashboard Overview</h1>
+                <h1 className="text-xl font-semibold">{t.dashboard_overview}</h1>
               </div>
               <div className="flex items-center gap-4">
-                <p className="hidden text-sm text-muted-foreground md:block">Welcome, Admin</p>
+                <p className="hidden text-sm text-muted-foreground md:block">{t.welcome_admin}</p>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -183,7 +197,7 @@ export default function AdminDashboard() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-sm font-medium">
-                      Total Claims Processed
+                      {t.total_claims_processed}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -193,7 +207,7 @@ export default function AdminDashboard() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-sm font-medium">
-                      Active Watchdog Alerts
+                      {t.active_watchdog_alerts}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -203,7 +217,7 @@ export default function AdminDashboard() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-sm font-medium">
-                      Area Under Monitoring
+                      {t.area_under_monitoring}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -213,7 +227,7 @@ export default function AdminDashboard() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-sm font-medium">
-                      Pending Disputes
+                      {t.pending_disputes}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
@@ -224,13 +238,13 @@ export default function AdminDashboard() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>National FRA Claims Atlas</CardTitle>
+                  <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
                    <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
                     <TabsList>
-                      <TabsTrigger value="odisha">Odisha</TabsTrigger>
-                      <TabsTrigger value="madhya-pradesh">Madhya Pradesh</TabsTrigger>
-                      <TabsTrigger value="telangana">Telangana</TabsTrigger>
-                      <TabsTrigger value="tripura">Tripura</TabsTrigger>
+                      <TabsTrigger value="odisha">{t.odisha}</TabsTrigger>
+                      <TabsTrigger value="madhya-pradesh">{t.madhya_pradesh}</TabsTrigger>
+                      <TabsTrigger value="telangana">{t.telangana}</TabsTrigger>
+                      <TabsTrigger value="tripura">{t.tripura}</TabsTrigger>
                     </TabsList>
                   </Tabs>
                 </CardHeader>
@@ -241,35 +255,35 @@ export default function AdminDashboard() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
+                  <CardTitle>{t.recent_activity}</CardTitle>
                   <CardDescription>
-                    Latest actions and alerts for the selected state.
+                    {t.recent_activity_description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Activity</TableHead>
-                        <TableHead>Location</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Date</TableHead>
+                        <TableHead>{t.activity}</TableHead>
+                        <TableHead>{t.location}</TableHead>
+                        <TableHead>{t.status}</TableHead>
+                        <TableHead>{t.date}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                      {filteredActivities.length > 0 ? (
                         filteredActivities.map((item, index) => (
                           <TableRow key={index}>
-                            <TableCell className="font-medium">{item.activity}</TableCell>
+                            <TableCell className="font-medium">{t[item.activity as keyof Translations]}</TableCell>
                             <TableCell>{item.location}</TableCell>
-                            <TableCell>{getActivityStatusBadge(item.status)}</TableCell>
+                            <TableCell>{getActivityStatusBadge(item.status, t)}</TableCell>
                             <TableCell>{item.date}</TableCell>
                           </TableRow>
                         ))
                       ) : (
                         <TableRow>
                           <TableCell colSpan={4} className="text-center">
-                            No recent activity for this state.
+                            {t.no_recent_activity}
                           </TableCell>
                         </TableRow>
                       )}
@@ -284,5 +298,3 @@ export default function AdminDashboard() {
     </SidebarProvider>
   );
 }
-
-    

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   AlertTriangle,
   FileText,
@@ -44,6 +44,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
 
 type Dispute = {
   id: string;
@@ -61,8 +69,7 @@ const initialDisputes: Dispute[] = [
     complainant: 'Shankar Singh',
     date: '2025-09-28',
     status: 'New',
-    description:
-      "My claim (#FRA005) was rejected. The AI score was low, but I have additional historical documents that were not considered. I request a manual re-evaluation of my family's ancestral land rights.",
+    description: 'dispute_description_1',
   },
   {
     id: '#D002',
@@ -70,8 +77,7 @@ const initialDisputes: Dispute[] = [
     complainant: 'Van Kalyan Samiti',
     date: '2025-09-27',
     status: 'New',
-    description:
-      'We are reporting unauthorized clearing of forest land for construction approximately 2km north of our designated community forest area in Dhalai. This activity started last week and is causing significant damage.',
+    description: 'dispute_description_2',
   },
   {
     id: '#D003',
@@ -79,8 +85,7 @@ const initialDisputes: Dispute[] = [
     complainant: 'Gram Sabha, Kothagudem',
     date: '2025-09-26',
     status: 'New',
-    description:
-      'Our approved claim (#FRA004) has an error in the official record. The total area is listed as 150 hectares, but the surveyed and agreed-upon area is 155 hectares. We have attached the survey documents for correction.',
+    description: 'dispute_description_3',
   },
   {
     id: '#D004',
@@ -88,8 +93,7 @@ const initialDisputes: Dispute[] = [
     complainant: 'Tribal Youth Group, Gumti',
     date: '2025-09-25',
     status: 'New',
-    description:
-      'For the past month, we have witnessed illegal sand mining from the riverbed that flows through our community forest. This is destroying the river ecosystem. We request immediate intervention.',
+    description: 'dispute_description_4',
   },
   {
     id: '#D005',
@@ -97,17 +101,16 @@ const initialDisputes: Dispute[] = [
     complainant: 'Lakshmi Bai',
     date: '2025-09-24',
     status: 'New',
-    description:
-      'My IFR claim (#FRA007) is still pending with a moderate confidence score. It has been several months. I would like to know the reason for the delay and if any further information is required from my side.',
+    description: 'dispute_description_5',
   },
 ];
 
-const getStatusBadge = (status: Dispute['status']) => {
+const getStatusBadge = (status: Dispute['status'], t: Translations) => {
   switch (status) {
     case 'New':
-      return <Badge variant="destructive">New</Badge>;
+      return <Badge variant="destructive">{t.new}</Badge>;
     case 'In Process':
-      return <Badge className="bg-blue-600">In Process</Badge>;
+      return <Badge className="bg-blue-600">{t.in_process}</Badge>;
   }
 };
 
@@ -116,6 +119,13 @@ export default function DisputeCenterPage() {
   const [selectedDispute, setSelectedDispute] = useState<Dispute | null>(
     disputes[0]
   );
+  
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
 
   const handleSelectDispute = (dispute: Dispute) => {
     setSelectedDispute(dispute);
@@ -142,7 +152,7 @@ export default function DisputeCenterPage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Van Mitra - Admin</h2>
+              <h2 className="text-lg font-semibold">{t.van_mitra_admin}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -150,37 +160,37 @@ export default function DisputeCenterPage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/decision-support">
                   <FileText />
-                  Decision Support System
+                  {t.decision_support_system}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/forest-watchdog">
                   <AlertTriangle />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/claim-management">
                   <Map />
-                  Claim Management
+                  {t.claim_management}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dispute-center" isActive>
                   <Gavel />
-                  Dispute Center
+                  {t.dispute_center}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">Logout</Button>
+            <Button variant="ghost" href="/">{t.logout}</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -188,24 +198,24 @@ export default function DisputeCenterPage() {
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">Dispute Center</h1>
+                <h1 className="text-xl font-semibold">{t.dispute_center}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -216,7 +226,7 @@ export default function DisputeCenterPage() {
                 <div className="flex flex-col border-r">
                   <div className="p-4">
                     <h2 className="text-2xl font-bold tracking-tight">
-                      Incoming Disputes
+                      {t.incoming_disputes}
                     </h2>
                   </div>
                   <Separator />
@@ -232,8 +242,8 @@ export default function DisputeCenterPage() {
                           onClick={() => handleSelectDispute(dispute)}
                         >
                           <div className="flex items-center justify-between">
-                            <h3 className="font-semibold">{`${dispute.id} - ${dispute.type}`}</h3>
-                            {getStatusBadge(dispute.status)}
+                            <h3 className="font-semibold">{`${dispute.id} - ${t[dispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</h3>
+                            {getStatusBadge(dispute.status, t)}
                           </div>
                           <p className="text-sm text-muted-foreground">
                             {dispute.complainant}
@@ -253,27 +263,27 @@ export default function DisputeCenterPage() {
                     <>
                       <Card className="flex-1">
                         <CardHeader>
-                          <CardTitle className="text-2xl">{`${selectedDispute.id} - ${selectedDispute.type}`}</CardTitle>
+                          <CardTitle className="text-2xl">{`${selectedDispute.id} - ${t[selectedDispute.type.toLowerCase().replace(/ /g, '_') as keyof Translations]}`}</CardTitle>
                           <CardDescription>
-                            Submitted by: {selectedDispute.complainant} on{' '}
+                            {t.submitted_by} {selectedDispute.complainant} {t.on}{' '}
                             {selectedDispute.date}
                           </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                           <div>
-                            <h4 className="font-semibold">Full Description</h4>
+                            <h4 className="font-semibold">{t.full_description}</h4>
                             <p className="mt-2 text-muted-foreground">
-                              {selectedDispute.description}
+                              {t[selectedDispute.description as keyof Translations]}
                             </p>
                           </div>
                           <div>
-                            <h4 className="font-semibold">Attached Documents</h4>
+                            <h4 className="font-semibold">{t.attached_documents}</h4>
                             <Link
                               href="#"
                               className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
                             >
                               <File className="size-4" />
-                              View Attached Files
+                              {t.view_attached_files}
                             </Link>
                           </div>
                         </CardContent>
@@ -284,15 +294,15 @@ export default function DisputeCenterPage() {
                           disabled={selectedDispute.status === 'In Process'}
                         >
                           {selectedDispute.status === 'In Process'
-                            ? 'Acknowledged'
-                            : 'Acknowledge & Mark as In Process'}
+                            ? t.acknowledged
+                            : t.acknowledge_and_mark_in_process}
                         </Button>
                       </div>
                     </>
                   ) : (
                     <div className="flex h-full items-center justify-center text-center">
                       <p className="text-lg text-muted-foreground">
-                        Select a dispute from the left to view details.
+                        {t.select_dispute_to_view}
                       </p>
                     </div>
                   )}
@@ -302,8 +312,4 @@ export default function DisputeCenterPage() {
           </div>
         </SidebarInset>
       </div>
-    </SidebarProvider>
-  );
-}
-
-    
+    </

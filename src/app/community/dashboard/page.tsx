@@ -79,7 +79,7 @@ export default function CommunityDashboard() {
     return [
       { name: t.approved_claims, count: statuses.Approved, fill: 'hsl(var(--chart-1))' },
       { name: t.pending_claims, count: statuses.Pending, fill: 'hsl(var(--chart-2))' },
-      { name: 'Rejected', count: statuses.Rejected, fill: 'hsl(var(--destructive))' },
+      { name: t.rejected_claims, count: statuses.Rejected, fill: 'hsl(var(--destructive))' },
     ];
   }, [t]);
 
@@ -95,7 +95,7 @@ export default function CommunityDashboard() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Community Portal</h2>
+              <h2 className="text-lg font-semibold">{t.community_portal}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -103,31 +103,31 @@ export default function CommunityDashboard() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/dashboard" isActive>
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/upload-claim">
                   <Upload />
-                  Upload Claim
+                  {t.upload_claim}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/decision-support">
                   <Lightbulb />
-                  Decision Support
+                  {t.decision_support}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/report-issue">
                   <Flag />
-                  Report an Issue
+                  {t.report_an_issue}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/forest-watchdog">
                   <Binoculars />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -152,7 +152,7 @@ export default function CommunityDashboard() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
@@ -161,8 +161,8 @@ export default function CommunityDashboard() {
                     <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem disabled>{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem disabled>{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Home,
   Upload,
@@ -51,6 +51,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
 
 type IssueType = 'claim' | 'incident' | 'other' | '';
 
@@ -58,6 +66,13 @@ export default function ReportIssuePage() {
   const [issueType, setIssueType] = useState<IssueType>('');
   const [otherIssue, setOtherIssue] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -71,7 +86,7 @@ export default function ReportIssuePage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Community Portal</h2>
+              <h2 className="text-lg font-semibold">{t.community_portal}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -79,38 +94,38 @@ export default function ReportIssuePage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/upload-claim">
                   <Upload />
-                  Upload Claim
+                  {t.upload_claim}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/decision-support">
                   <Lightbulb />
-                  Decision Support
+                  {t.decision_support}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/report-issue" isActive>
                   <Flag />
-                  Report an Issue
+                  {t.report_an_issue}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/community/forest-watchdog">
                   <Binoculars />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
             <Button variant="ghost" href="/">
-              Logout
+              {t.logout}
             </Button>
           </SidebarFooter>
         </Sidebar>
@@ -119,24 +134,24 @@ export default function ReportIssuePage() {
             <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-xl font-semibold">Report an Issue</h1>
+                <h1 className="text-xl font-semibold">{t.report_an_issue}</h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -145,31 +160,29 @@ export default function ReportIssuePage() {
               <Card className="w-full max-w-2xl">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
-                    Report an Issue
+                    {t.report_an_issue}
                   </CardTitle>
                   <CardDescription>
-                    Use this form to appeal a claim decision or report a local
-                    incident like illegal encroachment.
+                    {t.report_issue_description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   {isSubmitted ? (
                     <div className="flex flex-col items-center justify-center gap-4 rounded-lg bg-background p-8 text-center animate-in fade-in duration-500">
                       <CheckCircle className="h-12 w-12 text-green-500" />
-                      <h2 className="text-2xl font-semibold">Report Submitted</h2>
+                      <h2 className="text-2xl font-semibold">{t.report_submitted}</h2>
                       <p className="text-muted-foreground">
-                        Thank you. Your report has been submitted and will be
-                        reviewed by an administrator.
+                        {t.report_submitted_description}
                       </p>
                       <Button onClick={() => setIsSubmitted(false)}>
-                        Submit Another Report
+                        {t.submit_another_report}
                       </Button>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="space-y-2">
                         <Label htmlFor="issue-type">
-                          What is the nature of your issue?
+                          {t.nature_of_issue_label}
                         </Label>
                         <Select
                           onValueChange={(value) =>
@@ -178,17 +191,16 @@ export default function ReportIssuePage() {
                           value={issueType}
                         >
                           <SelectTrigger id="issue-type">
-                            <SelectValue placeholder="Select an issue type..." />
+                            <SelectValue placeholder={t.select_issue_type_placeholder} />
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="claim">
-                              An issue with my submitted claim
+                              {t.issue_type_claim}
                             </SelectItem>
                             <SelectItem value="incident">
-                              A new incident in my local area (e.g., illegal
-                              encroachment)
+                              {t.issue_type_incident}
                             </SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
+                            <SelectItem value="other">{t.other}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -196,7 +208,7 @@ export default function ReportIssuePage() {
                       {issueType === 'claim' && (
                         <div className="space-y-2 animate-in fade-in duration-300">
                           <Label htmlFor="claim-id">
-                            Please enter your Claim ID (e.g., #FRA005)
+                            {t.enter_claim_id_label}
                           </Label>
                           <Input id="claim-id" placeholder="#FRA005" />
                         </div>
@@ -205,11 +217,11 @@ export default function ReportIssuePage() {
                       {issueType === 'incident' && (
                         <div className="space-y-2 animate-in fade-in duration-300">
                           <Label htmlFor="location">
-                            Please describe the location of the incident
+                            {t.describe_incident_location_label}
                           </Label>
                           <Input
                             id="location"
-                            placeholder="e.g., 2km north of the village, near the river"
+                            placeholder={t.incident_location_placeholder}
                           />
                         </div>
                       )}
@@ -217,26 +229,26 @@ export default function ReportIssuePage() {
                       {issueType === 'other' && (
                         <div className="space-y-2 animate-in fade-in duration-300">
                           <Label htmlFor="other-issue">
-                            Please specify the issue
+                            {t.specify_issue_label}
                           </Label>
-                          <Input id="other-issue" value={otherIssue} onChange={(e) => setOtherIssue(e.target.value)} placeholder="Please describe the issue" />
+                          <Input id="other-issue" value={otherIssue} onChange={(e) => setOtherIssue(e.target.value)} placeholder={t.specify_issue_placeholder} />
                         </div>
                       )}
 
                       <div className="space-y-2">
                         <Label htmlFor="description">
-                          Please provide a full description of the issue
+                          {t.full_description_label}
                         </Label>
                         <Textarea
                           id="description"
-                          placeholder="Please be as detailed as possible..."
+                          placeholder={t.full_description_placeholder}
                           rows={6}
                         />
                       </div>
 
                       <div className="space-y-2">
                         <Label>
-                          Upload Supporting Documents or Photos (Optional)
+                          {t.upload_documents_label}
                         </Label>
                         <label
                           htmlFor="dropzone-file"
@@ -246,11 +258,11 @@ export default function ReportIssuePage() {
                             <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
                             <p className="mb-2 text-sm text-muted-foreground">
                               <span className="font-semibold">
-                                Click to upload or drag and drop
+                                {t.click_to_upload}
                               </span>
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              PDF, JPG, PNG (MAX. 10MB)
+                              {t.file_types_and_size}
                             </p>
                           </div>
                           <input
@@ -267,7 +279,7 @@ export default function ReportIssuePage() {
                         className="w-full"
                         disabled={!issueType}
                       >
-                        Submit Report
+                        {t.submit_report}
                       </Button>
                     </form>
                   )}
@@ -277,8 +289,4 @@ export default function ReportIssuePage() {
           </div>
         </SidebarInset>
       </div>
-    </SidebarProvider>
-  );
-}
-
     

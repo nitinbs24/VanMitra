@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   AlertTriangle,
   FileText,
@@ -47,42 +47,51 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
+
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
+
 
 const claims = [
   {
     id: 'claim-1024',
     summary:
-      'Claim #1024 - Odisha: A landless tribal community of 50 families, primarily dependent on seasonal agricultural labor. The area is drought-prone with limited non-farm employment.',
+      'claim_summary_1024',
     recommendation: {
-      title: 'Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)',
+      title: 'mgnrega',
       description:
-        'Provides a legal guarantee for one hundred days of wage employment in every financial year to adult members of any rural household willing to do public work-related unskilled manual work.',
+        'mgnrega_description',
       reason:
-        "This scheme directly addresses the community's need for employment, especially during the non-agricultural season in a drought-prone area.",
+        "mgnrega_reason",
     },
   },
   {
     id: 'claim-2351',
     summary:
-      'Claim #2351 - Tripura: A remote forest-dwelling community that has secured community rights. Health records show high rates of malnutrition and water-borne diseases.',
+      'claim_summary_2351',
     recommendation: {
-      title: 'Pradhan Mantri Jan Arogya Yojana (PM-JAY / DAJGUA)',
+      title: 'pm_jay',
       description:
-        'Provides health insurance coverage for secondary and tertiary care hospitalization to poor and vulnerable families.',
+        'pm_jay_description',
       reason:
-        'This scheme is critical for addressing the high rates of disease and malnutrition by providing access to necessary healthcare facilities without financial hardship.',
+        'pm_jay_reason',
     },
   },
   {
     id: 'claim-4112',
     summary:
-      'Claim #4112 - Madhya Pradesh: A village of subsistence farmers who have secured rights to a forest area. Their primary challenge is the lack of a reliable irrigation source for their farmlands.',
+      'claim_summary_4112',
     recommendation: {
-      title: 'Jal Jeevan Mission',
+      title: 'jal_jeevan_mission',
       description:
-        'Aims to provide safe and adequate drinking water through individual household tap connections to all households in rural India.',
+        'jal_jeevan_mission_description',
       reason:
-        "This scheme directly solves the community's core problem of lacking a reliable water source for both domestic use and irrigation, enhancing their agricultural productivity.",
+        "jal_jeevan_mission_reason",
     },
   },
 ];
@@ -92,6 +101,13 @@ type Recommendation = (typeof claims)[number]['recommendation'] | null;
 export default function DecisionSupportPage() {
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
   const [recommendation, setRecommendation] = useState<Recommendation>(null);
+  
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
 
   const handleGenerate = () => {
     const claim = claims.find((c) => c.id === selectedClaimId);
@@ -105,7 +121,7 @@ export default function DecisionSupportPage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Van Mitra - Admin</h2>
+              <h2 className="text-lg font-semibold">{t.van_mitra_admin}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -113,37 +129,37 @@ export default function DecisionSupportPage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/decision-support" isActive>
                   <FileText />
-                  Decision Support System
+                  {t.decision_support_system}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/forest-watchdog">
                   <AlertTriangle />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/claim-management">
                   <Map />
-                  Claim Management
+                  {t.claim_management}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
-                  Dispute Center
+                  {t.dispute_center}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">Logout</Button>
+            <Button variant="ghost" href="/">{t.logout}</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -152,7 +168,7 @@ export default function DecisionSupportPage() {
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <h1 className="text-xl font-semibold">
-                  Decision Support System
+                  {t.decision_support_system}
                 </h1>
               </div>
                <div className="flex items-center gap-2">
@@ -160,17 +176,17 @@ export default function DecisionSupportPage() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -179,27 +195,26 @@ export default function DecisionSupportPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
-                    Scheme Recommendation Engine
+                    {t.scheme_recommendation_engine}
                   </CardTitle>
                   <CardDescription>
-                    Select a pre-approved claim to analyze the community's needs
-                    and receive relevant government scheme recommendations.
+                    {t.scheme_recommendation_description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-2">
                     <Label htmlFor="claim-select">
-                      Select an Approved Claim to Analyze
+                      {t.select_approved_claim}
                     </Label>
                     <Select onValueChange={setSelectedClaimId}>
                       <SelectTrigger id="claim-select">
-                        <SelectValue placeholder="Select a claim..." />
+                        <SelectValue placeholder={t.select_claim_placeholder} />
                       </SelectTrigger>
                       <SelectContent>
                         {claims.map((claim) => (
                           <SelectItem key={claim.id} value={claim.id}>
                             <span className="block max-w-lg whitespace-normal">
-                              {claim.summary}
+                              {t[claim.summary as keyof Translations]}
                             </span>
                           </SelectItem>
                         ))}
@@ -207,7 +222,7 @@ export default function DecisionSupportPage() {
                     </Select>
                   </div>
                   <Button onClick={handleGenerate} disabled={!selectedClaimId}>
-                    Generate Recommendations
+                    {t.generate_recommendations}
                   </Button>
                 </CardContent>
               </Card>
@@ -215,19 +230,19 @@ export default function DecisionSupportPage() {
               {recommendation && (
                 <div className="space-y-4">
                   <h2 className="text-2xl font-semibold">
-                    Recommended Schemes
+                    {t.recommended_schemes}
                   </h2>
                   <Card>
                     <CardHeader>
-                      <CardTitle>{recommendation.title}</CardTitle>
+                      <CardTitle>{t[recommendation.title as keyof Translations]}</CardTitle>
                       <CardDescription>
-                        {recommendation.description}
+                        {t[recommendation.description as keyof Translations]}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <p className="font-semibold">Reason for Recommendation:</p>
+                      <p className="font-semibold">{t.reason_for_recommendation}:</p>
                       <p className="text-muted-foreground">
-                        {recommendation.reason}
+                        {t[recommendation.reason as keyof Translations]}
                       </p>
                     </CardContent>
                   </Card>
@@ -239,6 +254,3 @@ export default function DecisionSupportPage() {
       </div>
     </SidebarProvider>
   );
-}
-
-    

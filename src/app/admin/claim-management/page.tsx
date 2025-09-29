@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   AlertTriangle,
   FileText,
@@ -62,7 +61,14 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import en from '@/app/locales/en/common.json';
+import hi from '@/app/locales/hi/common.json';
+import or from '@/app/locales/or/common.json';
 
+type Locale = 'en' | 'hi' | 'or';
+type Translations = typeof en;
+
+const translations: Record<Locale, Translations> = { en, hi, or };
 
 type Claim = {
   id: string;
@@ -88,27 +94,27 @@ const initialClaims: Claim[] = [
   { id: '#FRA010', claimant: 'Tribal Youth Group', location: 'Gumti, Gomati, TR', submittedDate: '2023-11-04', type: 'IFR', status: 'Pending', aiScore: 58, aiConfidence: 'Low' },
 ];
 
-const getConfidenceBadge = (confidence: 'High' | 'Moderate' | 'Low') => {
+const getConfidenceBadge = (confidence: 'High' | 'Moderate' | 'Low', t: Translations) => {
   switch (confidence) {
     case 'High':
-      return <Badge variant="default" className="bg-green-600">High</Badge>;
+      return <Badge variant="default" className="bg-green-600">{t.high}</Badge>;
     case 'Moderate':
-      return <Badge variant="secondary" className="bg-yellow-500">Moderate</Badge>;
+      return <Badge variant="secondary" className="bg-yellow-500">{t.moderate}</Badge>;
     case 'Low':
-      return <Badge variant="destructive">Low</Badge>;
+      return <Badge variant="destructive">{t.low}</Badge>;
   }
 };
 
-const getStatusBadge = (status: Claim['status']) => {
+const getStatusBadge = (status: Claim['status'], t: Translations) => {
     switch (status) {
         case 'Pending':
-            return <Badge variant="outline">Pending</Badge>;
+            return <Badge variant="outline">{t.pending}</Badge>;
         case 'AI Verified':
-            return <Badge variant="default">AI Verified</Badge>;
+            return <Badge variant="default">{t.ai_verified}</Badge>;
         case 'Approved':
-            return <Badge className="bg-green-600">Approved</Badge>;
+            return <Badge className="bg-green-600">{t.approved}</Badge>;
         case 'Rejected':
-            return <Badge variant="destructive">Rejected</Badge>;
+            return <Badge variant="destructive">{t.rejected}</Badge>;
     }
 };
 
@@ -125,6 +131,13 @@ export default function ClaimManagementPage() {
   const [rejectionReason, setRejectionReason] = useState('');
   const [isRejecting, setIsRejecting] = useState(false);
   
+  const [lang, setLang] = useState<Locale>('en');
+  const [t, setT] = useState<Translations>(translations.en);
+
+  useEffect(() => {
+    setT(translations[lang]);
+  }, [lang]);
+
   const [statusFilters, setStatusFilters] = useState<Record<StatusFilter, boolean>>({
     'Pending': false,
     'AI Verified': false,
@@ -184,11 +197,11 @@ export default function ClaimManagementPage() {
 
   const getAIAssessmentText = (score: number) => {
     if (score >= 80) {
-      return 'AI analysis indicates strong historical evidence and geographical consistency. Minimal risk of dispute.';
+      return t.ai_assessment_high_score;
     } else if (score >= 60) {
-      return 'AI analysis suggests potential boundary conflicts or missing documentation. Manual review recommended.';
+      return t.ai_assessment_moderate_score;
     } else {
-      return 'AI analysis reveals significant discrepancies or high potential for conflict. High-priority manual review required.';
+      return t.ai_assessment_low_score;
     }
   };
 
@@ -200,7 +213,7 @@ export default function ClaimManagementPage() {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <VanMitraLogo className="size-8" />
-              <h2 className="text-lg font-semibold">Van Mitra - Admin</h2>
+              <h2 className="text-lg font-semibold">{t.van_mitra_admin}</h2>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -208,37 +221,37 @@ export default function ClaimManagementPage() {
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dashboard">
                   <Home />
-                  Dashboard
+                  {t.dashboard}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/decision-support">
                   <FileText />
-                  Decision Support System
+                  {t.decision_support_system}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/forest-watchdog">
                   <AlertTriangle />
-                  Forest Watchdog
+                  {t.forest_watchdog}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/claim-management" isActive>
                   <Map />
-                  Claim Management
+                  {t.claim_management}
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
-                  Dispute Center
+                  {t.dispute_center}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">Logout</Button>
+            <Button variant="ghost" href="/">{t.logout}</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -247,7 +260,7 @@ export default function ClaimManagementPage() {
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <h1 className="text-xl font-semibold">
-                  Claim Management Portal
+                  {t.claim_management_portal}
                 </h1>
               </div>
               <div className="flex items-center gap-2">
@@ -255,17 +268,17 @@ export default function ClaimManagementPage() {
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
                       <Globe className="h-4 w-4" />
-                      <span className="sr-only">Select Language</span>
+                      <span className="sr-only">{t.select_language}</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel>Language</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>English</DropdownMenuItem>
-                    <DropdownMenuItem>हिंदी (Hindi)</DropdownMenuItem>
-                    <DropdownMenuItem>ଓଡ଼ିଆ (Odia)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>বাংলা (Bengali)</DropdownMenuItem>
-                    <DropdownMenuItem disabled>தமிழ் (Tamil)</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')}>{t.english}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('hi')}>{t.hindi}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('or')}>{t.odia}</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.bengali} ({t.disabled})</DropdownMenuItem>
+                    <DropdownMenuItem disabled>{t.tamil} ({t.disabled})</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -276,10 +289,10 @@ export default function ClaimManagementPage() {
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                         <div>
                             <CardTitle className="font-headline text-3xl">
-                                Claim Management Portal
+                                {t.claim_management_portal}
                             </CardTitle>
                             <CardDescription>
-                                Review, verify, and act on submitted Forest Rights Claims.
+                                {t.claim_management_description}
                             </CardDescription>
                         </div>
                         <div className="flex items-center gap-2">
@@ -287,12 +300,12 @@ export default function ClaimManagementPage() {
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="outline">
                                         <Filter className="mr-2 h-4 w-4" />
-                                        Status
+                                        {t.status}
                                         {activeStatusFilters.length > 0 && <Badge variant="secondary" className="ml-2">{activeStatusFilters.length}</Badge>}
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent>
-                                    <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+                                    <DropdownMenuLabel>{t.filter_by_status}</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     {ALL_STATUSES.map(status => (
                                         <DropdownMenuCheckboxItem
@@ -300,7 +313,7 @@ export default function ClaimManagementPage() {
                                             checked={statusFilters[status]}
                                             onCheckedChange={(checked) => setStatusFilters(prev => ({ ...prev, [status]: checked }))}
                                         >
-                                            {status}
+                                            {t[status.toLowerCase() as keyof Translations]}
                                         </DropdownMenuCheckboxItem>
                                     ))}
                                 </DropdownMenuContent>
@@ -310,12 +323,12 @@ export default function ClaimManagementPage() {
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="outline">
                                         <Filter className="mr-2 h-4 w-4" />
-                                        AI Confidence
+                                        {t.ai_confidence}
                                         {activeConfidenceFilters.length > 0 && <Badge variant="secondary" className="ml-2">{activeConfidenceFilters.length}</Badge>}
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent>
-                                    <DropdownMenuLabel>Filter by AI Confidence</DropdownMenuLabel>
+                                    <DropdownMenuLabel>{t.filter_by_ai_confidence}</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     {ALL_CONFIDENCES.map(confidence => (
                                         <DropdownMenuCheckboxItem
@@ -323,7 +336,7 @@ export default function ClaimManagementPage() {
                                             checked={confidenceFilters[confidence]}
                                             onCheckedChange={(checked) => setConfidenceFilters(prev => ({ ...prev, [confidence]: checked }))}
                                         >
-                                            {confidence}
+                                            {t[confidence.toLowerCase() as keyof Translations]}
                                         </DropdownMenuCheckboxItem>
                                     ))}
                                 </DropdownMenuContent>
@@ -335,14 +348,14 @@ export default function ClaimManagementPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Claim ID</TableHead>
-                        <TableHead>Claimant</TableHead>
-                        <TableHead>Location</TableHead>
-                        <TableHead>Submitted</TableHead>
-                        <TableHead>Type</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>AI Score</TableHead>
-                        <TableHead>AI Confidence</TableHead>
+                        <TableHead>{t.claim_id}</TableHead>
+                        <TableHead>{t.claimant}</TableHead>
+                        <TableHead>{t.location}</TableHead>
+                        <TableHead>{t.submitted}</TableHead>
+                        <TableHead>{t.type}</TableHead>
+                        <TableHead>{t.status}</TableHead>
+                        <TableHead>{t.ai_score}</TableHead>
+                        <TableHead>{t.ai_confidence}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -356,18 +369,18 @@ export default function ClaimManagementPage() {
                           <TableCell>{claim.claimant}</TableCell>
                           <TableCell>{claim.location}</TableCell>
                           <TableCell>{claim.submittedDate}</TableCell>
-                          <TableCell>{claim.type}</TableCell>
-                          <TableCell>{getStatusBadge(claim.status)}</TableCell>
+                          <TableCell>{t[claim.type.toLowerCase() as keyof Translations]}</TableCell>
+                          <TableCell>{getStatusBadge(claim.status, t)}</TableCell>
                           <TableCell>{claim.aiScore}%</TableCell>
                           <TableCell>
-                            {getConfidenceBadge(claim.aiConfidence)}
+                            {getConfidenceBadge(claim.aiConfidence, t)}
                           </TableCell>
                         </TableRow>
                       ))}
                        {filteredClaims.length === 0 && (
                           <TableRow>
                             <TableCell colSpan={8} className="text-center">
-                              No claims match the current filters.
+                              {t.no_claims_match_filters}
                             </TableCell>
                           </TableRow>
                         )}
@@ -384,36 +397,36 @@ export default function ClaimManagementPage() {
             {selectedClaim && (
               <>
                 <SheetHeader>
-                  <SheetTitle>Claim Details: {selectedClaim.id}</SheetTitle>
+                  <SheetTitle>{t.claim_details}: {selectedClaim.id}</SheetTitle>
                   <SheetDescription>
-                    Review the details and AI assessment before taking action.
+                    {t.claim_details_description}
                   </SheetDescription>
                 </SheetHeader>
                 <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-2 gap-2">
-                        <div><strong>Claimant:</strong> {selectedClaim.claimant}</div>
-                        <div><strong>Location:</strong> {selectedClaim.location}</div>
-                        <div><strong>Submitted:</strong> {selectedClaim.submittedDate}</div>
-                        <div><strong>Type:</strong> {selectedClaim.type}</div>
-                        <div><strong>Status:</strong> {getStatusBadge(selectedClaim.status)}</div>
+                        <div><strong>{t.claimant}:</strong> {selectedClaim.claimant}</div>
+                        <div><strong>{t.location}:</strong> {selectedClaim.location}</div>
+                        <div><strong>{t.submitted}:</strong> {selectedClaim.submittedDate}</div>
+                        <div><strong>{t.type}:</strong> {t[selectedClaim.type.toLowerCase() as keyof Translations]}</div>
+                        <div><strong>{t.status}:</strong> {getStatusBadge(selectedClaim.status, t)}</div>
                     </div>
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-lg">AI Assessment</CardTitle>
+                            <CardTitle className="text-lg">{t.ai_assessment}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <div className="flex items-center gap-2">
-                                <strong>AI Legitimacy Score:</strong>
+                                <strong>{t.ai_legitimacy_score}:</strong>
                                 <span>{selectedClaim.aiScore}%</span>
-                                {getConfidenceBadge(selectedClaim.aiConfidence)}
+                                {getConfidenceBadge(selectedClaim.aiConfidence, t)}
                             </div>
                             <p className="text-sm text-muted-foreground">{getAIAssessmentText(selectedClaim.aiScore)}</p>
                         </CardContent>
                     </Card>
                     {isRejecting && (
                         <div className="space-y-2">
-                            <Label htmlFor="rejection-reason">Reason for Rejection (Required if rejecting)</Label>
-                            <Textarea id="rejection-reason" value={rejectionReason} onChange={(e) => setRejectionReason(e.target.value)} placeholder="Provide a detailed reason..." />
+                            <Label htmlFor="rejection-reason">{t.rejection_reason_label}</Label>
+                            <Textarea id="rejection-reason" value={rejectionReason} onChange={(e) => setRejectionReason(e.target.value)} placeholder={t.rejection_reason_placeholder} />
                         </div>
                     )}
                 </div>
@@ -421,11 +434,11 @@ export default function ClaimManagementPage() {
                     <div className='flex w-full justify-end space-x-2'>
                         <Button onClick={handleReject} variant="destructive">
                             <XCircle className="mr-2 h-4 w-4" />
-                            {isRejecting ? 'Confirm Rejection' : 'Reject Claim'}
+                            {isRejecting ? t.confirm_rejection : t.reject_claim}
                         </Button>
                         <Button onClick={handleApprove} variant="default" className="bg-green-600 hover:bg-green-700">
                             <CheckCircle className="mr-2 h-4 w-4" />
-                            Approve Claim
+                            {t.approve_claim}
                         </Button>
                     </div>
                 </SheetFooter>
@@ -437,6 +450,3 @@ export default function ClaimManagementPage() {
     </SidebarProvider>
   );
 }
-    
-
-    
