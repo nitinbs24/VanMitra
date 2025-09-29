@@ -8,7 +8,12 @@ import {
   Lightbulb,
   Flag,
   Binoculars,
-  ChevronRight,
+  Check,
+  Dot,
+  FileText,
+  AlertTriangle,
+  Gift,
+  CircleHelp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -32,12 +37,35 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
 
 export default function CommunityDashboard() {
-  const userName = 'Shankar Singh';
+  const userName = 'Shankar';
   const steps = ['Claim Submitted', 'Under Review', 'AI Verified', 'Approved'];
   const currentStep = 2; // "Under Review" is active
+
+  const recentActivity = [
+    {
+      icon: <AlertTriangle className="text-destructive" />,
+      text: 'The Forest Watchdog flagged a potential issue 5km from your claim area.',
+      time: '1 day ago',
+    },
+    {
+      icon: <FileText className="text-blue-500" />,
+      text: 'A new Community Forest Right claim was submitted from your district in Umaria.',
+      time: '2 days ago',
+    },
+    {
+      icon: <CircleHelp className="text-foreground" />,
+      text: 'An official from the District Welfare office has been assigned to review your claim.',
+      time: '4 days ago',
+    },
+    {
+      icon: <Check className="text-green-500" />,
+      text: "A 'Data Correction' dispute was successfully resolved for a neighboring village.",
+      time: '1 week ago',
+    },
+  ];
 
   return (
     <SidebarProvider>
@@ -100,34 +128,73 @@ export default function CommunityDashboard() {
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
+              <div>
+                <h1 className="text-3xl font-bold font-headline">Welcome back, {userName}!</h1>
+                <p className="text-muted-foreground">Here is the latest status of your claims and helpful resources for your community.</p>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium">My Active Claims</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-3xl font-bold">2</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium">Current Claim Status</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-3xl font-bold">Under Review</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium">Alerts in Your Area</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-3xl font-bold">3</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm font-medium">Recommended Schemes</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-3xl font-bold">4</p>
+                  </CardContent>
+                </Card>
+              </div>
+
               <Card className="w-full">
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl">
-                    Status of Your Claim (#FRA005)
+                  <CardTitle className="font-headline text-2xl">
+                    Your Claim Progress (#FRA005)
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {/* Stepper */}
                   <div className="flex items-center">
                     {steps.map((step, index) => (
                       <React.Fragment key={step}>
-                        <div className="flex flex-col items-center">
+                        <div className="flex flex-col items-center text-center">
                           <div
                             className={cn(
-                              'flex h-10 w-10 items-center justify-center rounded-full border-2',
-                              index < currentStep
+                              'flex h-12 w-12 items-center justify-center rounded-full border-2 text-xl',
+                              index < currentStep -1
                                 ? 'border-green-500 bg-green-500 text-white'
-                                : index === currentStep
+                                : index === currentStep - 1
                                 ? 'border-primary bg-primary text-primary-foreground'
                                 : 'border-border bg-muted text-muted-foreground'
                             )}
                           >
-                            {index < currentStep ? '✓' : index + 1}
+                            {index < currentStep - 1 ? <Check/> : index + 1}
                           </div>
                           <p
                             className={cn(
-                              'mt-2 text-center text-sm',
-                              index <= currentStep
+                              'mt-2 w-24 text-sm',
+                              index <= currentStep - 1
                                 ? 'font-semibold text-foreground'
                                 : 'text-muted-foreground'
                             )}
@@ -139,7 +206,7 @@ export default function CommunityDashboard() {
                           <div
                             className={cn(
                               'h-1 flex-1',
-                              index < currentStep - 1
+                              index < currentStep - 2
                                 ? 'bg-green-500'
                                 : 'bg-border'
                             )}
@@ -151,72 +218,56 @@ export default function CommunityDashboard() {
                 </CardContent>
               </Card>
 
-              <div className="space-y-4">
-                <h2 className="text-2xl font-semibold">Helpful Analytics</h2>
-                <div className="grid gap-4 md:grid-cols-3">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">
-                        Community Benefits Unlocked
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-3xl font-bold text-primary">3</p>
-                      <p className="text-sm text-muted-foreground">
-                        Schemes Recommended
-                      </p>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">
-                        Local Area Alerts
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-3xl font-bold text-primary">2</p>
-                      <p className="text-sm text-muted-foreground">
-                        New alerts this month
-                      </p>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">
-                        Claims Approved in Your District
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-3xl font-bold text-primary">150+</p>
-                      <p className="text-sm text-muted-foreground">
-                        Claims like yours approved
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Schemes Relevant to Your Claim</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                     <div className="flex items-start gap-4">
+                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
+                        <div>
+                            <h4 className="font-semibold">MGNREGA</h4>
+                            <p className="text-sm text-muted-foreground">Recommended based on your community's request for employment support.</p>
+                        </div>
+                     </div>
+                     <div className="flex items-start gap-4">
+                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
+                        <div>
+                            <h4 className="font-semibold">Jal Jeevan Mission</h4>
+                            <p className="text-sm text-muted-foreground">Recommended to address water access issues noted in your claim.</p>
+                        </div>
+                     </div>
+                      <div className="flex items-start gap-4">
+                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
+                        <div>
+                            <h4 className="font-semibold">Pradhan Mantri Awas Yojana</h4>
+                            <p className="text-sm text-muted-foreground">Potential housing support for your community.</p>
+                        </div>
+                     </div>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Recent Local Activity</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {recentActivity.map((activity, index) => (
+                      <React.Fragment key={index}>
+                        <div className="flex items-start gap-4">
+                          <div className="h-8 w-8 shrink-0">{activity.icon}</div>
+                           <div>
+                              <p className="text-sm">{activity.text}</p>
+                              <p className="text-xs text-muted-foreground">{activity.time}</p>
+                           </div>
+                        </div>
+                        {index < recentActivity.length -1 && <Separator />}
+                      </React.Fragment>
+                    ))}
+                  </CardContent>
+                </Card>
               </div>
 
-              <div className="space-y-4">
-                <h2 className="text-2xl font-semibold">Quick Actions</h2>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full sm:w-auto"
-                    asChild
-                  >
-                    <Link href="/community/report-issue">
-                      Report a New Issue <ChevronRight className="ml-2" />
-                    </Link>
-                  </Button>
-                  <Button size="lg" className="w-full sm:w-auto" asChild>
-                    <Link href="/community/decision-support">
-                      View Recommended Schemes{' '}
-                      <ChevronRight className="ml-2" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
             </main>
           </div>
         </SidebarInset>
