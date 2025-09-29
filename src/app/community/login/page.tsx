@@ -60,13 +60,13 @@ export default function CommunityLoginPage() {
           <CardContent>
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="claim-id">
-                  Enter Your Registered Phone Number or Claim ID
+                <Label htmlFor="phone-number">
+                  Enter Your Registered Phone Number
                 </Label>
                 <Input
-                  id="claim-id"
+                  id="phone-number"
                   type="text"
-                  placeholder="e.g., 9876543210 or #FRA001"
+                  placeholder="e.g., 9876543210"
                   required
                   className="bg-transparent text-primary-foreground"
                 />
