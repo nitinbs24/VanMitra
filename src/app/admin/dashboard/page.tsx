@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Activity, AlertTriangle, FileText, Gavel, Home, Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -39,8 +39,60 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type StateId = 'odisha' | 'madhya-pradesh' | 'telangana' | 'tripura';
 
+type ActivityLog = {
+  activity: string;
+  state: StateId;
+  location: string;
+  status: 'Pending' | 'High' | 'Completed' | 'New' | 'Verified';
+  date: string;
+};
+
+const allActivities: ActivityLog[] = [
+  // Odisha
+  { activity: 'New dispute raised', state: 'odisha', location: 'Kalahandi', status: 'Pending', date: '2 days ago' },
+  { activity: 'Claim #FRA-OD-012 verified', state: 'odisha', location: 'Mayurbhanj', status: 'Verified', date: '5 days ago' },
+  { activity: 'Illegal mining alert', state: 'odisha', location: 'Sundargarh', status: 'High', date: '1 week ago' },
+
+  // Madhya Pradesh
+  { activity: 'Claim processed', state: 'madhya-pradesh', location: 'Mandla', status: 'Completed', date: '3 days ago' },
+  { activity: 'Community claim submitted', state: 'madhya-pradesh', location: 'Bastar', status: 'Pending', date: '1 week ago' },
+  { activity: 'Encroachment reported', state: 'madhya-pradesh', location: 'Sheopur', status: 'New', date: '2 weeks ago' },
+
+  // Telangana
+  { activity: 'Data correction appeal', state: 'telangana', location: 'Adilabad', status: 'Pending', date: '4 days ago' },
+  { activity: 'High-priority alert', state: 'telangana', location: 'Khammam', status: 'High', date: '6 days ago' },
+  { activity: 'Claim #FRA-TS-005 processed', state: 'telangana', location: 'Warangal', status: 'Completed', date: '10 days ago' },
+
+  // Tripura
+  { activity: 'High-priority alert', state: 'tripura', location: 'Dhalai', status: 'High', date: '1 day ago' },
+  { activity: 'New CFR claim received', state: 'tripura', location: 'Gomati', status: 'New', date: '8 days ago' },
+  { activity: 'Dispute resolved', state: 'tripura', location: 'Sepahijala', status: 'Completed', date: '15 days ago' },
+];
+
+const getActivityStatusBadge = (status: ActivityLog['status']) => {
+  switch (status) {
+    case 'Pending':
+      return <Badge variant="outline">Pending</Badge>;
+    case 'High':
+      return <Badge variant="destructive">High</Badge>;
+    case 'Completed':
+      return <Badge>Completed</Badge>;
+    case 'New':
+      return <Badge variant="secondary">New</Badge>;
+    case 'Verified':
+        return <Badge className="bg-green-600">Verified</Badge>;
+    default:
+      return <Badge>{status}</Badge>;
+  }
+};
+
+
 export default function AdminDashboard() {
   const [selectedState, setSelectedState] = useState<StateId>('odisha');
+
+  const filteredActivities = useMemo(() => {
+    return allActivities.filter(activity => activity.state === selectedState);
+  }, [selectedState]);
 
   return (
     <SidebarProvider>
@@ -164,7 +216,7 @@ export default function AdminDashboard() {
                 <CardHeader>
                   <CardTitle>Recent Activity</CardTitle>
                   <CardDescription>
-                    Latest actions and alerts on the platform.
+                    Latest actions and alerts for the selected state.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -178,36 +230,22 @@ export default function AdminDashboard() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      <TableRow>
-                        <TableCell className="font-medium">
-                          New dispute raised
-                        </TableCell>
-                        <TableCell>Odisha</TableCell>
-                        <TableCell>
-                          <Badge variant="outline">Pending</Badge>
-                        </TableCell>
-                        <TableCell>2 days ago</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="font-medium">
-                          High-priority alert
-                        </TableCell>
-                        <TableCell>Tripura</TableCell>
-                        <TableCell>
-                          <Badge variant="destructive">High</Badge>
-                        </TableCell>
-                        <TableCell>1 day ago</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="font-medium">
-                          Claim processed
-                        </TableCell>
-                        <TableCell>Madhya Pradesh</TableCell>
-                        <TableCell>
-                          <Badge>Completed</Badge>
-                        </TableCell>
-                        <TableCell>3 days ago</TableCell>
-                      </TableRow>
+                     {filteredActivities.length > 0 ? (
+                        filteredActivities.map((item, index) => (
+                          <TableRow key={index}>
+                            <TableCell className="font-medium">{item.activity}</TableCell>
+                            <TableCell>{item.location}</TableCell>
+                            <TableCell>{getActivityStatusBadge(item.status)}</TableCell>
+                            <TableCell>{item.date}</TableCell>
+                          </TableRow>
+                        ))
+                      ) : (
+                        <TableRow>
+                          <TableCell colSpan={4} className="text-center">
+                            No recent activity for this state.
+                          </TableCell>
+                        </TableRow>
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
