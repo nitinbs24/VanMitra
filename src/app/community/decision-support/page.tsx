@@ -1,15 +1,25 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
   Home,
   Upload,
   Lightbulb,
   Flag,
   Binoculars,
+  Droplet,
+  HeartPulse,
+  Users,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
   Sidebar,
@@ -23,8 +33,68 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+
+const claims = [
+  {
+    id: 'A789',
+    label: 'Claim #A789 - Community Forest Resource in Mandla, Madhya Pradesh',
+  },
+  {
+    id: 'B456',
+    label: 'Claim #B456 - Individual Forest Rights in Dhalai, Tripura',
+  },
+];
+
+const recommendations = {
+  A789: [
+    {
+      title: 'Jal Jeevan Mission & MGNREGA',
+      improvement:
+        'Construct Water Harvesting Structures (Check Dams, Ponds)',
+      reason:
+        "Your claim details indicate a dry, arid region. Using MGNREGA for labor to build check dams and farm ponds, supported by the Jal Jeevan Mission for infrastructure, will solve water scarcity, boost crop yields, and provide local employment.",
+      icon: Droplet,
+    },
+  ],
+  B456: [
+    {
+      title: 'National Rural Livelihoods Mission (NRLM)',
+      improvement:
+        'Start a Non-Timber Forest Produce Cooperative (e.g., bamboo crafts)',
+      reason:
+        'Your hilly region is rich in bamboo. The NRLM provides financial aid and training to Self-Help Groups (SHGs), allowing your community to create a sustainable business from local resources and generate non-farm income.',
+      icon: Users,
+    },
+    {
+      title: 'Pradhan Mantri Jan Arogya Yojana (PM-JAY)',
+      improvement: 'Secure Health Coverage for All Families',
+      reason:
+        'For remote communities, unexpected medical costs can be devastating. PM-JAY provides free health insurance, ensuring every family has access to quality healthcare without financial burden.',
+      icon: HeartPulse,
+    },
+  ],
+};
+
+type Recommendation = (typeof recommendations)['A789'][0];
 
 export default function DecisionSupportPage() {
+  const [selectedClaimId, setSelectedClaimId] = useState<keyof typeof recommendations | null>(null);
+  const [results, setResults] = useState<Recommendation[]>([]);
+
+  const handleFindSchemes = () => {
+    if (selectedClaimId) {
+      setResults(recommendations[selectedClaimId]);
+    }
+  };
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -85,20 +155,78 @@ export default function DecisionSupportPage() {
                 </h1>
               </div>
             </header>
-            <main className="flex flex-1 items-center justify-center p-4 md:p-8">
-              <Card className="w-full max-w-md">
+            <main className="flex-1 space-y-8 p-4 md:p-8">
+              <Card>
                 <CardHeader>
-                  <CardTitle className="font-headline text-3xl text-center">
-                    Coming Soon
+                  <CardTitle className="font-headline text-3xl">
+                    Unlock Your Community's Potential
                   </CardTitle>
+                  <CardDescription>
+                    Now that your claim is approved, select your claim area
+                    below to discover government schemes that can help you
+                    improve your livelihood and local infrastructure.
+                  </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-center text-muted-foreground">
-                    This Decision Support System is currently under
-                    development.
-                  </p>
+                <CardContent className="space-y-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="claim-select">
+                      Select Your Approved Claim Area
+                    </Label>
+                    <Select onValueChange={(value) => setSelectedClaimId(value as keyof typeof recommendations)}>
+                      <SelectTrigger id="claim-select">
+                        <SelectValue placeholder="Select a claim area..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {claims.map((claim) => (
+                          <SelectItem key={claim.id} value={claim.id}>
+                            {claim.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button onClick={handleFindSchemes} disabled={!selectedClaimId}>
+                    Find Relevant Schemes
+                  </Button>
                 </CardContent>
               </Card>
+
+              {results.length > 0 && (
+                <div className="space-y-4">
+                  <h2 className="text-2xl font-bold tracking-tight">
+                    Our Recommendations
+                  </h2>
+                  <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+                    {results.map((rec) => (
+                      <Card key={rec.title} className="flex flex-col">
+                        <CardHeader>
+                          <div className="flex items-start gap-4">
+                            <div className="rounded-lg bg-primary/10 p-3 text-primary">
+                              <rec.icon className="size-6" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground">
+                                Recommended Yojna
+                              </p>
+                              <CardTitle>{rec.title}</CardTitle>
+                            </div>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="flex-1 space-y-4">
+                           <div>
+                              <p className="font-semibold">Improvement:</p>
+                              <p className="text-muted-foreground">{rec.improvement}</p>
+                           </div>
+                           <div>
+                              <p className="font-semibold">Reason for Recommendation:</p>
+                              <p className="text-muted-foreground">{rec.reason}</p>
+                           </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
             </main>
           </div>
         </SidebarInset>
@@ -106,3 +234,4 @@ export default function DecisionSupportPage() {
     </SidebarProvider>
   );
 }
+
