@@ -35,6 +35,7 @@ import {
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
@@ -128,7 +129,7 @@ export default function CommunityDashboard() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <div className="flex h-screen flex-col">
+          <div className="flex h-full flex-col">
             <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
@@ -156,26 +157,32 @@ export default function CommunityDashboard() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 overflow-auto space-y-4 p-4 md:space-y-8 md:p-8">
+            <main className="flex-1 space-y-4 overflow-auto p-4 md:space-y-8 md:p-8">
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <ClaimStatsCards stats={stats} translations={t} />
               </div>
-              <div className="grid gap-4 lg:grid-cols-3">
-                <ClaimsBarChart data={chartData} translations={t} />
-              </div>
-              <div>
-                <h2 className="mb-4 text-2xl font-bold">
-                  {t.my_claims}
-                </h2>
-                <div className="grid gap-6 md:grid-cols-2">
-                  {mockClaims.map((claim) => (
-                    <ClaimCard
-                      key={claim.claimId}
-                      claim={claim}
-                      onViewDetails={() => setSelectedClaimId(claim.claimId)}
-                      translations={t}
-                    />
-                  ))}
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+                <div className="lg:col-span-1">
+                   <ClaimsBarChart data={chartData} translations={t} />
+                </div>
+                <div className="lg:col-span-2">
+                  <Card className="h-full">
+                    <CardHeader>
+                      <CardTitle>{t.my_claims}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-6 md:grid-cols-2">
+                        {mockClaims.map((claim) => (
+                          <ClaimCard
+                            key={claim.claimId}
+                            claim={claim}
+                            onViewDetails={() => setSelectedClaimId(claim.claimId)}
+                            translations={t}
+                          />
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
             </main>

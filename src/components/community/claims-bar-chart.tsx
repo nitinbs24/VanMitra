@@ -29,7 +29,7 @@ type Props = {
 };
 
 export const ClaimsBarChart = ({ data, translations }: Props) => (
-  <Card className="lg:col-span-2">
+  <Card>
     <CardHeader>
       <CardTitle>{translations.claim_status_breakdown}</CardTitle>
     </CardHeader>
