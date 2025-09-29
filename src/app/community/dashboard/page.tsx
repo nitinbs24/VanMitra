@@ -41,32 +41,7 @@ import { Separator } from '@/components/ui/separator';
 
 export default function CommunityDashboard() {
   const userName = 'Shankar';
-  const steps = ['Claim Submitted', 'Under Review', 'AI Verified', 'Approved'];
-  const currentStep = 2; // "Under Review" is active
-
-  const recentActivity = [
-    {
-      icon: <AlertTriangle className="text-destructive" />,
-      text: 'The Forest Watchdog flagged a potential issue 5km from your claim area.',
-      time: '1 day ago',
-    },
-    {
-      icon: <FileText className="text-blue-500" />,
-      text: 'A new Community Forest Right claim was submitted from your district in Umaria.',
-      time: '2 days ago',
-    },
-    {
-      icon: <CircleHelp className="text-foreground" />,
-      text: 'An official from the District Welfare office has been assigned to review your claim.',
-      time: '4 days ago',
-    },
-    {
-      icon: <Check className="text-green-500" />,
-      text: "A 'Data Correction' dispute was successfully resolved for a neighboring village.",
-      time: '1 week ago',
-    },
-  ];
-
+  
   return (
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
@@ -167,107 +142,6 @@ export default function CommunityDashboard() {
                   </CardContent>
                 </Card>
               </div>
-
-              <Card className="w-full">
-                <CardHeader>
-                  <CardTitle className="font-headline text-2xl">
-                    Your Claim Progress (#FRA005)
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center">
-                    {steps.map((step, index) => (
-                      <React.Fragment key={step}>
-                        <div className="flex flex-col items-center text-center">
-                          <div
-                            className={cn(
-                              'flex h-12 w-12 items-center justify-center rounded-full border-2 text-xl',
-                              index < currentStep -1
-                                ? 'border-green-500 bg-green-500 text-white'
-                                : index === currentStep - 1
-                                ? 'border-primary bg-primary text-primary-foreground'
-                                : 'border-border bg-muted text-muted-foreground'
-                            )}
-                          >
-                            {index < currentStep - 1 ? <Check/> : index + 1}
-                          </div>
-                          <p
-                            className={cn(
-                              'mt-2 w-24 text-sm',
-                              index <= currentStep - 1
-                                ? 'font-semibold text-foreground'
-                                : 'text-muted-foreground'
-                            )}
-                          >
-                            {step}
-                          </p>
-                        </div>
-                        {index < steps.length - 1 && (
-                          <div
-                            className={cn(
-                              'h-1 flex-1',
-                              index < currentStep - 2
-                                ? 'bg-green-500'
-                                : 'bg-border'
-                            )}
-                          />
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Schemes Relevant to Your Claim</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                     <div className="flex items-start gap-4">
-                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
-                        <div>
-                            <h4 className="font-semibold">MGNREGA</h4>
-                            <p className="text-sm text-muted-foreground">Recommended based on your community's request for employment support.</p>
-                        </div>
-                     </div>
-                     <div className="flex items-start gap-4">
-                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
-                        <div>
-                            <h4 className="font-semibold">Jal Jeevan Mission</h4>
-                            <p className="text-sm text-muted-foreground">Recommended to address water access issues noted in your claim.</p>
-                        </div>
-                     </div>
-                      <div className="flex items-start gap-4">
-                        <Gift className="mt-1 h-5 w-5 shrink-0 text-primary"/>
-                        <div>
-                            <h4 className="font-semibold">Pradhan Mantri Awas Yojana</h4>
-                            <p className="text-sm text-muted-foreground">Potential housing support for your community.</p>
-                        </div>
-                     </div>
-                  </CardContent>
-                </Card>
-                 <Card>
-                  <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Recent Local Activity</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {recentActivity.map((activity, index) => (
-                      <React.Fragment key={index}>
-                        <div className="flex items-start gap-4">
-                          <div className="h-8 w-8 shrink-0">{activity.icon}</div>
-                           <div>
-                              <p className="text-sm">{activity.text}</p>
-                              <p className="text-xs text-muted-foreground">{activity.time}</p>
-                           </div>
-                        </div>
-                        {index < recentActivity.length -1 && <Separator />}
-                      </React.Fragment>
-                    ))}
-                  </CardContent>
-                </Card>
-              </div>
-
             </main>
           </div>
         </SidebarInset>
