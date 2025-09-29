@@ -228,7 +228,7 @@ export default function ClaimManagementPage() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
                   Dispute Center
                 </SidebarMenuButton>

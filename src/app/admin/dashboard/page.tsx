@@ -71,7 +71,7 @@ export default function AdminDashboard() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton href="#">
+                <SidebarMenuButton href="/admin/dispute-center">
                   <Gavel />
                   Dispute Center
                 </SidebarMenuButton>
