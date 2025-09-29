@@ -170,7 +170,7 @@ export default function DecisionSupportPage() {
                       <SelectContent>
                         {claims.map((claim) => (
                           <SelectItem key={claim.id} value={claim.id}>
-                            <span className="block max-w-lg truncate whitespace-normal">
+                            <span className="block max-w-lg whitespace-normal">
                               {claim.summary}
                             </span>
                           </SelectItem>
