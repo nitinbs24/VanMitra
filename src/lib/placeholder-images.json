@@ -7,6 +7,12 @@
       "imageHint": "lush forest"
     },
     {
+      "id": "forest-protection",
+      "description": "Hands holding a young sapling, symbolizing forest protection and conservation.",
+      "imageUrl": "https://images.unsplash.com/photo-1512428207936-b333a75815b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm90ZWN0aW5nJTIwZm9yZXN0fGVufDB8fHx8MTc1OTMwMDI3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest protection"
+    },
+    {
       "id": "deforestation-2020",
       "description": "A satellite image from 2020 showing a dense, healthy forest area, serving as the baseline for the Forest Watchdog's time-lapse analysis.",
       "imageUrl": "https://images.unsplash.com/photo-1476231682828-37e571bc172f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXRlbGxpdGUlMjBmb3Jlc3R8ZW58MHx8fHwxNzU5MTU1MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080",

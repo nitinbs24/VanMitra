@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LandingPage() {
   const backgroundImage = PlaceHolderImages.find(
-    (img) => img.id === 'forest-background'
+    (img) => img.id === 'forest-protection'
   );
 
   if (!backgroundImage) {
@@ -19,7 +20,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden">
+    <div className="relative min-h-screen w-full overflow-x-hidden">
       <Image
         src={backgroundImage.imageUrl}
         alt={backgroundImage.description}
