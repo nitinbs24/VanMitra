@@ -8,21 +8,8 @@ import {
   Lightbulb,
   Flag,
   Binoculars,
-  Check,
-  Dot,
-  FileText,
-  AlertTriangle,
-  Gift,
-  CircleHelp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { VanMitraLogo } from '@/components/ui/logo';
 import {
   Sidebar,
@@ -36,8 +23,6 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { cn } from '@/lib/utils';
-import { Separator } from '@/components/ui/separator';
 
 export default function CommunityDashboard() {
   const userName = 'Shankar';
@@ -103,45 +88,7 @@ export default function CommunityDashboard() {
               </div>
             </header>
             <main className="flex-1 space-y-8 p-4 md:p-8">
-              <div>
-                <h1 className="text-3xl font-bold font-headline">Welcome back, {userName}!</h1>
-                <p className="text-muted-foreground">Here is the latest status of your claims and helpful resources for your community.</p>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm font-medium">My Active Claims</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-3xl font-bold">2</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm font-medium">Current Claim Status</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-3xl font-bold">Under Review</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm font-medium">Alerts in Your Area</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-3xl font-bold">3</p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-sm font-medium">Recommended Schemes</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-3xl font-bold">4</p>
-                  </CardContent>
-                </Card>
-              </div>
+              {/* The main content of the dashboard will go here. */}
             </main>
           </div>
         </SidebarInset>
