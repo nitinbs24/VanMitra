@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import {
   AlertTriangle,
@@ -65,8 +65,8 @@ export default function ForestWatchdogPage() {
   const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
   const [year, setYear] = useState(2022);
 
-  const currentImage = deforestationImages[year as keyof typeof deforestationImages];
-  const currentAnalysis = analysisData.find(d => d.year === year);
+  const currentImage = useMemo(() => deforestationImages[year as keyof typeof deforestationImages], [year]);
+  const currentAnalysis = useMemo(() => analysisData.find(d => d.year === year), [year]);
 
   const handlePolygonClick = (claim: Claim) => {
     if (analysisMode === 'select') {
@@ -219,7 +219,7 @@ export default function ForestWatchdogPage() {
                                <CardTitle>Alerts Overview</CardTitle>
                             </div>
                             <CardDescription>High-priority alerts from monitored zones.</CardDescription>
-                        </Header>
+                        </CardHeader>
                         <CardContent className="space-y-4">
                              {alerts.map(alert => (
                                  <Alert key={alert.id} variant={alert.severity === 'High' ? 'destructive' : 'default'}>
