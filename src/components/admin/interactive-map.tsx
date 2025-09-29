@@ -61,15 +61,6 @@ const waterbodyData = [
   { id: 'water-4', pos: { lat: 24.7, lng: 92.2 } },
 ];
 
-// Generates SVG for a colored dot
-const getClaimIcon = (color: string) => {
-  return {
-    url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${color}" stroke="white" stroke-width="10" /></svg>`,
-    scaledSize: new window.google.maps.Size(12, 12),
-    anchor: new window.google.maps.Point(6, 6),
-  };
-};
-
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'Verified':
@@ -81,18 +72,6 @@ const getStatusColor = (status: string) => {
     default:
       return '#6b7280'; // gray-500
   }
-};
-
-const farmlandsIcon = {
-  url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a10 10 0 0 0 10 10zM2 13a10 10 0 0 1 10-10 10 10 0 0 1 10 10h-2a7 7 0 0 0-7-7 7 7 0 0 0-7 7z"/></svg>`,
-  scaledSize: new window.google.maps.Size(24, 24),
-  anchor: new window.google.maps.Point(12, 12),
-};
-
-const waterbodiesIcon = {
-  url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
-  scaledSize: new window.google.maps.Size(24, 24),
-  anchor: new window.google.maps.Point(12, 12),
 };
 
 type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
@@ -130,6 +109,28 @@ export function InteractiveMap() {
       </div>
     );
   }
+  
+  // Generates SVG for a colored dot
+  const getClaimIcon = (color: string) => {
+    if (!window.google) return null;
+    return {
+      url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${color}" stroke="white" stroke-width="10" /></svg>`,
+      scaledSize: new window.google.maps.Size(12, 12),
+      anchor: new window.google.maps.Point(6, 6),
+    };
+  };
+
+  const farmlandsIcon = {
+    url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a10 10 0 0 0 10 10zM2 13a10 10 0 0 1 10-10 10 10 0 0 1 10 10h-2a7 7 0 0 0-7-7 7 7 0 0 0-7 7z"/></svg>`,
+    scaledSize: isLoaded ? new window.google.maps.Size(24, 24) : undefined,
+    anchor: isLoaded ? new window.google.maps.Point(12, 12) : undefined,
+  };
+
+  const waterbodiesIcon = {
+    url: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
+    scaledSize: isLoaded ? new window.google.maps.Size(24, 24) : undefined,
+    anchor: isLoaded ? new window.google.maps.Point(12, 12) : undefined,
+  };
 
   return (
     <div className="relative h-[500px] w-full rounded-md bg-muted overflow-hidden">
@@ -150,7 +151,7 @@ export function InteractiveMap() {
               <MarkerF
                 key={claim.id}
                 position={claim.pos}
-                icon={getClaimIcon(getStatusColor(claim.status))}
+                icon={getClaimIcon(getStatusColor(claim.status)) ?? undefined}
                 title={`Claim ${claim.id}: ${claim.status}`}
               />
             ))}
@@ -159,7 +160,7 @@ export function InteractiveMap() {
               <MarkerF
                 key={farm.id}
                 position={farm.pos}
-                icon={farmlandsIcon}
+                icon={farmlandsIcon as any}
                 title="Farmland"
               />
             ))}
@@ -168,7 +169,7 @@ export function InteractiveMap() {
               <MarkerF
                 key={water.id}
                 position={water.pos}
-                icon={waterbodiesIcon}
+                icon={waterbodiesIcon as any}
                 title="Waterbody"
               />
             ))}
@@ -220,5 +221,3 @@ export function InteractiveMap() {
     </div>
   );
 }
-
-    
