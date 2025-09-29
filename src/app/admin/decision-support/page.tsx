@@ -134,7 +134,7 @@ export default function DecisionSupportPage() {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
-            <Button variant="ghost">Logout</Button>
+            <Button variant="ghost" href="/admin/login">Logout</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -212,5 +212,3 @@ export default function DecisionSupportPage() {
     </SidebarProvider>
   );
 }
-
-    

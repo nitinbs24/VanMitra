@@ -79,7 +79,7 @@ export default function AdminDashboard() {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
-            <Button variant="ghost">Logout</Button>
+            <Button variant="ghost" href="/admin/login">Logout</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>

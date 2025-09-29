@@ -236,7 +236,7 @@ export default function ClaimManagementPage() {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
-            <Button variant="ghost">Logout</Button>
+            <Button variant="ghost" href="/admin/login">Logout</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
