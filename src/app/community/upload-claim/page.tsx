@@ -111,8 +111,8 @@ export default function UploadClaimPage() {
                 <h1 className="text-xl font-semibold">Upload a New Claim</h1>
               </div>
             </header>
-            <main className="flex-1 space-y-8 p-4 md:p-8">
-              <Card>
+            <main className="flex flex-1 flex-col items-center justify-center p-4 md:p-8">
+              <Card className="w-full max-w-4xl">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
                     Submit a New Forest Rights Claim
