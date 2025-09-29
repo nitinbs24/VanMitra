@@ -104,7 +104,9 @@ const getStatusBadge = (status: Dispute['status']) => {
 
 export default function DisputeCenterPage() {
   const [disputes, setDisputes] = useState<Dispute[]>(initialDisputes);
-  const [selectedDispute, setSelectedDispute] = useState<Dispute | null>(null);
+  const [selectedDispute, setSelectedDispute] = useState<Dispute | null>(
+    disputes[0]
+  );
 
   const handleSelectDispute = (dispute: Dispute) => {
     setSelectedDispute(dispute);
@@ -168,8 +170,8 @@ export default function DisputeCenterPage() {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
-          <SidebarFooter>
-            <Button variant="ghost" href="/admin/login">Logout</Button>
+          <SidebarFooter className="items-center">
+            <Button variant="ghost" href="/">Logout</Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
