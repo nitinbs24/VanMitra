@@ -253,7 +253,7 @@ export default function DisputeCenterPage() {
                           onClick={handleAcknowledge}
                           disabled={selectedDispute.status === 'In Process'}
                         >
-                          {selectedDisute.status === 'In Process'
+                          {selectedDispute.status === 'In Process'
                             ? 'Acknowledged'
                             : 'Acknowledge & Mark as In Process'}
                         </Button>
