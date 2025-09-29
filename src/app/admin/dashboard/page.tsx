@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
@@ -236,61 +237,63 @@ export default function AdminDashboard() {
                 </Card>
               </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
-                   <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
-                    <TabsList>
-                      <TabsTrigger value="odisha">{t.odisha}</TabsTrigger>
-                      <TabsTrigger value="madhya-pradesh">{t.madhya_pradesh}</TabsTrigger>
-                      <TabsTrigger value="telangana">{t.telangana}</TabsTrigger>
-                      <TabsTrigger value="tripura">{t.tripura}</TabsTrigger>
-                    </TabsList>
-                  </Tabs>
-                </CardHeader>
-                <CardContent className="h-[500px] w-full">
-                  <InteractiveMap selectedState={selectedState} />
-                </CardContent>
-              </Card>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <Card className="lg:col-span-1">
+                  <CardHeader>
+                    <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
+                    <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
+                      <TabsList>
+                        <TabsTrigger value="odisha">{t.odisha}</TabsTrigger>
+                        <TabsTrigger value="madhya-pradesh">{t.madhya_pradesh}</TabsTrigger>
+                        <TabsTrigger value="telangana">{t.telangana}</TabsTrigger>
+                        <TabsTrigger value="tripura">{t.tripura}</TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  </CardHeader>
+                  <CardContent className="h-[500px] w-full">
+                    <InteractiveMap selectedState={selectedState} />
+                  </CardContent>
+                </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t.recent_activity}</CardTitle>
-                  <CardDescription>
-                    {t.recent_activity_description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>{t.activity}</TableHead>
-                        <TableHead>{t.location}</TableHead>
-                        <TableHead>{t.status}</TableHead>
-                        <TableHead>{t.date}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                     {filteredActivities.length > 0 ? (
-                        filteredActivities.map((item, index) => (
-                          <TableRow key={index}>
-                            <TableCell className="font-medium">{t[item.activity as keyof Translations]}</TableCell>
-                            <TableCell>{item.location}</TableCell>
-                            <TableCell>{getActivityStatusBadge(item.status, t)}</TableCell>
-                            <TableCell>{item.date}</TableCell>
-                          </TableRow>
-                        ))
-                      ) : (
+                <Card className="lg:col-span-1 flex flex-col">
+                  <CardHeader>
+                    <CardTitle>{t.recent_activity}</CardTitle>
+                    <CardDescription>
+                      {t.recent_activity_description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-1 overflow-y-auto">
+                    <Table>
+                      <TableHeader>
                         <TableRow>
-                          <TableCell colSpan={4} className="text-center">
-                            {t.no_recent_activity}
-                          </TableCell>
+                          <TableHead>{t.activity}</TableHead>
+                          <TableHead>{t.location}</TableHead>
+                          <TableHead>{t.status}</TableHead>
+                          <TableHead>{t.date}</TableHead>
                         </TableRow>
-                      )}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
+                      </TableHeader>
+                      <TableBody>
+                      {filteredActivities.length > 0 ? (
+                          filteredActivities.map((item, index) => (
+                            <TableRow key={index}>
+                              <TableCell className="font-medium">{t[item.activity as keyof Translations]}</TableCell>
+                              <TableCell>{item.location}</TableCell>
+                              <TableCell>{getActivityStatusBadge(item.status, t)}</TableCell>
+                              <TableCell>{item.date}</TableCell>
+                            </TableRow>
+                          ))
+                        ) : (
+                          <TableRow>
+                            <TableCell colSpan={4} className="text-center">
+                              {t.no_recent_activity}
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </TableBody>
+                    </Table>
+                  </CardContent>
+                </Card>
+              </div>
             </main>
           </div>
         </SidebarInset>
@@ -298,3 +301,5 @@ export default function AdminDashboard() {
     </SidebarProvider>
   );
 }
+
+    
