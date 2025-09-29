@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "forest-background",
-      "description": "An image of the Chipko movement, symbolizing grassroots forest conservation efforts and community protection of trees.",
-      "imageUrl": "https://i0.wp.com/vikalpsangam.org/wp-content/uploads/migrate/Environment%20Ecology%202/odishachipko.jpg?resize=640%2C417&ssl=1",
-      "imageHint": "forest protest"
+      "description": "A high-resolution image of a lush, green forest with sunlight filtering through the trees, creating a serene and natural atmosphere.",
+      "imageUrl": "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "lush forest"
     },
     {
       "id": "forest-protection",
