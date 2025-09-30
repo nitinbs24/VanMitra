@@ -308,7 +308,10 @@ export default function DecisionSupportPage() {
                         </Card>
                         <Card>
                             <CardHeader>
-                                <CardTitle>Recommended Central Sector Schemes</CardTitle>
+                                <CardTitle className="flex items-center gap-2">
+                                  <IndianRupee />
+                                  Recommended Central Sector Schemes
+                                </CardTitle>
                                 <CardDescription>AI-matched schemes based on eligibility criteria and potential impact</CardDescription>
                             </CardHeader>
                             <CardContent className='space-y-6'>
