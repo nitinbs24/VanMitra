@@ -127,7 +127,7 @@ export default function UploadClaimPage() {
           setUploadStatus('processing');
           
           // Simulate AI processing delay
-          await new Promise(resolve => setTimeout(resolve, 1500));
+          await new Promise(resolve => setTimeout(resolve, 5000));
 
           const mockData: ExtractClaimDetailsOutput = {
             claimantName: 'Ramu Gond & Others',
