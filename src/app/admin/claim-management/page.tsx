@@ -83,6 +83,7 @@ type Claim = {
 };
 
 const initialClaims: Claim[] = [
+  { id: '#FRA-XX-51408', claimant: 'Ramu Gond', location: 'Konda Gaon, Bastar, Madhya Pradesh', submittedDate: '05-04-2025', type: 'IFR', status: 'Pending', aiScore: 75, aiConfidence: 'Moderate' },
   { id: '#FRA001', claimant: 'Ramu Gond', location: 'Konda Gaon, Bastar, MP', submittedDate: '26-10-2025', type: 'IFR', status: 'Pending', aiScore: 85, aiConfidence: 'High' },
   { id: '#FRA002', claimant: 'Adivasi Sangam', location: 'Jamuna Para, Sepahijala, TR', submittedDate: '27-10-2025', type: 'CFR', status: 'Pending', aiScore: 92, aiConfidence: 'High' },
   { id: '#FRA003', claimant: 'Meena Devi', location: 'Patthar Gadi, Koraput, OD', submittedDate: '28-10-2025', type: 'IFR', status: 'Pending', aiScore: 78, aiConfidence: 'Moderate' },
@@ -453,3 +454,5 @@ export default function ClaimManagementPage() {
     </SidebarProvider>
   );
 }
+
+    
