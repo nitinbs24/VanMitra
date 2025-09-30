@@ -31,6 +31,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Chatbot } from '@/components/community/chatbot';
 
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
@@ -151,8 +152,8 @@ export default function CommunityDashboard() {
                     <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -196,6 +197,7 @@ export default function CommunityDashboard() {
             translations={t}
           />
         )}
+        <Chatbot />
       </div>
     </SidebarProvider>
   );

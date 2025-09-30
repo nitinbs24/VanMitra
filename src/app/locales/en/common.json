@@ -232,5 +232,6 @@
   "notifications": "Notifications",
   "claims_overview": "Claims Overview",
   "claims_overview_description": "A summary of all claims by their current status.",
-  "total": "Total"
+  "total": "Total",
+  "chatbot_greeting": "Hi! I'm Van Mitra, your AI assistant. How can I help you today?"
 }
