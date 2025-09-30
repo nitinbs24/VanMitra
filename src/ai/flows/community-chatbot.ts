@@ -78,8 +78,12 @@ const communityChatbotFlow = ai.defineFlow(
       {role: 'user' as const, content: [{text: input.query}]},
     ];
 
+    if (history.length === 1) {
+       throw new Error("Cannot generate a response for an empty message history.");
+    }
+
     const {output} = await ai.generate({
-      model: ai.model,
+      model: 'googleai/gemini-1.5-flash',
       history: history,
       output: {
         schema: CommunityChatbotOutputSchema,

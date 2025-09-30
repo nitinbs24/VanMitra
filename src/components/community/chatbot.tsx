@@ -17,6 +17,8 @@ import {
   CommunityChatbotInput,
 } from '@/ai/flows/community-chatbot';
 import {ScrollArea} from '../ui/scroll-area';
+import en from '@/app/locales/en/common.json';
+
 
 type Message = {
   role: 'user' | 'model';
@@ -29,6 +31,17 @@ export function Chatbot() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      setMessages([
+        {
+          role: 'model',
+          content: en.chatbot_greeting,
+        },
+      ]);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -45,12 +58,13 @@ export function Chatbot() {
 
     const userMessage: Message = {role: 'user', content: input};
     setMessages(prev => [...prev, userMessage]);
+    const currentInput = input;
     setInput('');
     setIsLoading(true);
 
     try {
       const chatInput: CommunityChatbotInput = {
-        query: input,
+        query: currentInput,
         history: messages,
       };
       const result = await communityChatbot(chatInput);
