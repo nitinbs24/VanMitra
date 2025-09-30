@@ -70,12 +70,12 @@ const communityChatbotFlow = ai.defineFlow(
   },
   async input => {
     const history = [
-        { role: 'system' as const, content: [{ text: systemPrompt }] },
-        ...(input.history || []).map(msg => ({
-            role: msg.role as 'user' | 'model',
-            content: [{text: msg.content}],
-        })),
-        { role: 'user' as const, content: [{ text: input.query }] }
+      {role: 'system' as const, content: [{text: systemPrompt}]},
+      ...(input.history || []).map(msg => ({
+        role: msg.role as 'user' | 'model',
+        content: [{text: msg.content}],
+      })),
+      {role: 'user' as const, content: [{text: input.query}]},
     ];
 
     const {output} = await ai.generate({
@@ -83,7 +83,7 @@ const communityChatbotFlow = ai.defineFlow(
       history: history,
       output: {
         schema: CommunityChatbotOutputSchema,
-      }
+      },
     });
 
     return output!;
