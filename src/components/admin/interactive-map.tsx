@@ -137,7 +137,7 @@ const getStatusColor = (status: string) => {
 };
 
 type Libraries = ('drawing' | 'geometry' | 'localContext' | 'places' | 'visualization')[];
-const libraries: Libraries = ['drawing', 'geometry', 'places'];
+const libraries: Libraries = ['drawing', 'geometry', 'places', 'visualization'];
 
 type InteractiveMapProps = {
   selectedState: StateId;
@@ -212,6 +212,9 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
             streetViewControl: false,
             mapTypeControl: true,
             fullscreenControl: true,
+            fullscreenControlOptions: {
+                position: isLoaded ? window.google.maps.ControlPosition.BOTTOM_RIGHT : undefined,
+            },
           }}
         >
           {layers.claims &&
