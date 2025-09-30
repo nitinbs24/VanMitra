@@ -305,14 +305,14 @@ export default function DisputeCenterPage() {
                     <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
             </header>
             <main className="flex-1 overflow-hidden">
-               {isMobile ? (
+               {isMobile === undefined ? null : isMobile ? (
                 selectedDispute ? disputeDetails : disputeList
               ) : (
                 <div className="grid h-full grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[30%_70%]">
