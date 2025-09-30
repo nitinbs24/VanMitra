@@ -142,8 +142,8 @@ export default function ReportIssuePage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 p-4 md:p-8 flex items-center justify-center">
-              <Card className="w-full max-w-2xl">
+            <main className="flex-1 p-4 md:p-8">
+              <Card className="w-full">
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.report_an_issue}

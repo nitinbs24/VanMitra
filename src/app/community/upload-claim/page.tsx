@@ -202,7 +202,7 @@ export default function UploadClaimPage() {
               </div>
             </header>
             <main className="flex-1 p-4 md:p-8">
-              <Card>
+              <Card className="w-full">
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.submit_new_claim_title}
