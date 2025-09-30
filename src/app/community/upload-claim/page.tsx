@@ -201,8 +201,8 @@ export default function UploadClaimPage() {
                 </DropdownMenu>
               </div>
             </header>
-            <main className="flex-1 p-4 md:p-8 flex items-center justify-center">
-              <Card className="w-full max-w-4xl">
+            <main className="flex-1 p-4 md:p-8">
+              <Card>
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl md:text-3xl">
                     {t.submit_new_claim_title}
@@ -420,5 +420,3 @@ export default function UploadClaimPage() {
     </SidebarProvider>
   );
 }
-
-    
