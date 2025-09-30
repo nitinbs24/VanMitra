@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import {
   GoogleMap,
   useJsApiLoader,
@@ -18,6 +18,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type LayerVisibility = {
   claims: boolean;
@@ -158,6 +159,9 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
     libraries,
   });
 
+  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const [mapTypeId, setMapTypeId] = useState<string>('satellite');
+
   const [layers, setLayers] = useState<LayerVisibility>({
     claims: initialShowLayers?.claims ?? true,
     farmlands: initialShowLayers?.farmlands ?? true,
@@ -212,10 +216,11 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
           mapContainerStyle={mapContainerStyle}
           center={center}
           zoom={7}
-          mapTypeId="satellite"
+          mapTypeId={mapTypeId}
+          onLoad={setMap}
           options={{
             streetViewControl: false,
-            mapTypeControl: true,
+            mapTypeControl: false,
             fullscreenControl: true,
             fullscreenControlOptions: {
                 position: isLoaded ? window.google.maps.ControlPosition.BOTTOM_RIGHT : undefined,
@@ -279,53 +284,62 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
             Layers
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-64 p-4" align="end">
-          <div className="space-y-4">
-            <h4 className="font-medium leading-none">Map Layers</h4>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="claims-layer" className="flex items-center gap-2">
-                <Layers className="h-4 w-4" />
-                Claim Status
-              </Label>
-              <Switch
-                id="claims-layer"
-                checked={layers.claims}
-                onCheckedChange={() => handleLayerToggle('claims')}
-              />
+        <PopoverContent className="w-64 p-4 space-y-4" align="end">
+            <div className="space-y-2">
+                <h4 className="font-medium leading-none">Map Type</h4>
+                 <Tabs value={mapTypeId} onValueChange={setMapTypeId} className="w-full">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="roadmap">Map</TabsTrigger>
+                    <TabsTrigger value="satellite">Satellite</TabsTrigger>
+                  </TabsList>
+                </Tabs>
             </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="farmlands-layer" className="flex items-center gap-2">
-                 <Leaf className="h-4 w-4 text-yellow-600" />
-                Farmlands
-              </Label>
-              <Switch
-                id="farmlands-layer"
-                checked={layers.farmlands}
-                onCheckedChange={() => handleLayerToggle('farmlands')}
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="waterbodies-layer" className="flex items-center gap-2">
-                <Droplet className="h-4 w-4 text-blue-500" />
-                Waterbodies
-              </Label>
-              <Switch
-                id="waterbodies-layer"
-                checked={layers.waterbodies}
-                onCheckedChange={() => handleLayerToggle('waterbodies')}
-              />
-            </div>
-             <div className="flex items-center justify-between">
-              <Label htmlFor="settlements-layer" className="flex items-center gap-2">
-                <Building className="h-4 w-4 text-purple-500" />
-                Settlements
-              </Label>
-              <Switch
-                id="settlements-layer"
-                checked={layers.settlements}
-                onCheckedChange={() => handleLayerToggle('settlements')}
-              />
-            </div>
+            <div className="space-y-2">
+                <h4 className="font-medium leading-none">Map Layers</h4>
+                <div className="flex items-center justify-between">
+                <Label htmlFor="claims-layer" className="flex items-center gap-2">
+                    <Layers className="h-4 w-4" />
+                    Claim Status
+                </Label>
+                <Switch
+                    id="claims-layer"
+                    checked={layers.claims}
+                    onCheckedChange={() => handleLayerToggle('claims')}
+                />
+                </div>
+                <div className="flex items-center justify-between">
+                <Label htmlFor="farmlands-layer" className="flex items-center gap-2">
+                    <Leaf className="h-4 w-4 text-yellow-600" />
+                    Farmlands
+                </Label>
+                <Switch
+                    id="farmlands-layer"
+                    checked={layers.farmlands}
+                    onCheckedChange={() => handleLayerToggle('farmlands')}
+                />
+                </div>
+                <div className="flex items-center justify-between">
+                <Label htmlFor="waterbodies-layer" className="flex items-center gap-2">
+                    <Droplet className="h-4 w-4 text-blue-500" />
+                    Waterbodies
+                </Label>
+                <Switch
+                    id="waterbodies-layer"
+                    checked={layers.waterbodies}
+                    onCheckedChange={() => handleLayerToggle('waterbodies')}
+                />
+                </div>
+                <div className="flex items-center justify-between">
+                <Label htmlFor="settlements-layer" className="flex items-center gap-2">
+                    <Building className="h-4 w-4 text-purple-500" />
+                    Settlements
+                </Label>
+                <Switch
+                    id="settlements-layer"
+                    checked={layers.settlements}
+                    onCheckedChange={() => handleLayerToggle('settlements')}
+                />
+                </div>
           </div>
         </PopoverContent>
       </Popover>
@@ -333,4 +347,3 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
   );
 }
 
-    
