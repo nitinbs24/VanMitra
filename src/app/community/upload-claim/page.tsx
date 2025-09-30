@@ -70,6 +70,7 @@ export default function UploadClaimPage() {
   const [isFileUploaded, setIsFileUploaded] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [claimId, setClaimId] = useState('');
   const [formData, setFormData] = useState<Partial<ExtractClaimDetailsOutput>>(
     {}
   );
@@ -127,6 +128,9 @@ export default function UploadClaimPage() {
 
   const handleSubmit = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
+    // Generate a random claim ID
+    const randomId = `#FRA-${formData.state?.toUpperCase() || 'XX'}-${Math.floor(10000 + Math.random() * 90000)}`;
+    setClaimId(randomId);
     setIsSubmitted(true);
   };
 
@@ -213,6 +217,10 @@ export default function UploadClaimPage() {
                        <h2 className="text-2xl font-semibold">
                         {t.claim_submitted_successfully}
                       </h2>
+                      <div className='p-4 bg-muted rounded-md'>
+                        <p className="text-sm text-muted-foreground">{t.your_claim_id}</p>
+                        <p className="text-2xl font-bold tracking-wider">{claimId}</p>
+                      </div>
                        <div className="flex items-center justify-center gap-2 md:gap-4">
                           {progressSteps.map((step, index) => (
                             <React.Fragment key={step}>

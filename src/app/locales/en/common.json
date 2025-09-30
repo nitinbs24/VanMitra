@@ -197,6 +197,7 @@
   "submit_new_claim_title": "Submit a New Forest Rights Claim",
   "submit_new_claim_description": "Please upload your completed claim document, then review the details before submitting.",
   "claim_submitted_successfully": "Thank You! Your Claim Has Been Submitted.",
+  "your_claim_id": "Your Claim ID is:",
   "claim_submitted_success_desc": "You can now track the progress of this application on your main dashboard. We will notify you if any further action is needed.",
   "claim_submitted_step": "Claim Submitted",
   "under_review_step": "Under Review",
