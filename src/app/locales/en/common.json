@@ -223,6 +223,7 @@
   "brief_description_label": "Brief Description or List of Evidence Submitted",
   "brief_description_placeholder": "e.g., Ancestral land used for cultivation for 3 generations. Documents submitted include voter ID, ration card, and a map drawn by the village elders.",
   "submit_claim_application": "Submit Claim Application",
+  "processing": "Processing...",
   "ifr": "IFR",
   "cfr": "CFR",
   "toggle_notifications": "Toggle notifications",

@@ -10,6 +10,7 @@ import {
   CheckCircle,
   Circle,
   Globe,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -54,6 +55,11 @@ import {
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
+import {
+  extractClaimDetails,
+  ExtractClaimDetailsOutput,
+} from '@/ai/flows/extract-claim-details';
+import { useToast } from '@/hooks/use-toast';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
@@ -63,18 +69,60 @@ const translations: Record<Locale, Translations> = { en, hi, or };
 export default function UploadClaimPage() {
   const [isFileUploaded, setIsFileUploaded] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [formData, setFormData] = useState<Partial<ExtractClaimDetailsOutput>>(
+    {}
+  );
   
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
+  const { toast } = useToast();
 
   useEffect(() => {
     setT(translations[lang]);
   }, [lang]);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files.length > 0) {
-      setIsFileUploaded(true);
-    }
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    
+    setIsFileUploaded(true);
+    setIsProcessing(true);
+    setFormData({});
+
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = async () => {
+      const dataUri = reader.result as string;
+      try {
+        const result = await extractClaimDetails({ documentDataUri: dataUri });
+        setFormData(result);
+        toast({
+          title: 'Details Extracted',
+          description: 'Please review the auto-filled form for accuracy.',
+        });
+      } catch (error) {
+        console.error("OCR failed:", error);
+        toast({
+          variant: 'destructive',
+          title: 'OCR Failed',
+          description: 'Could not extract details from the document. Please fill the form manually.',
+        });
+      } finally {
+        setIsProcessing(false);
+      }
+    };
+  };
+
+  const handleFormChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSelectChange = (id: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [id]: value }));
   };
 
   const handleSubmit = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -222,59 +270,71 @@ export default function UploadClaimPage() {
                                 </span>
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                PDF (MAX. 10MB)
+                                PDF, PNG, JPG (MAX. 10MB)
                               </p>
                             </div>
                             <input
                               id="dropzone-file"
                               type="file"
                               className="hidden"
-                              accept=".pdf"
+                              accept=".pdf,.png,.jpg,.jpeg"
                               onChange={handleFileChange}
+                              disabled={isProcessing}
                             />
                           </label>
                         </div>
                       </div>
 
                       {/* Step 2 */}
-                      {isFileUploaded && (
+                      {(isFileUploaded) && (
                         <div className="space-y-4 animate-in fade-in duration-500">
-                          <h2 className="text-xl md:text-2xl font-semibold">
+                          <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-2">
                             {t.step_2_title}
+                            {isProcessing && <Loader2 className="h-5 w-5 animate-spin" />}
                           </h2>
                           <p className="text-sm text-muted-foreground">
                             {t.step_2_description}
                           </p>
                           <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div className="space-y-2">
-                              <Label htmlFor="claimant-name">
+                              <Label htmlFor="claimantName">
                                 {t.claimant_name_label}
                               </Label>
                               <Input
-                                id="claimant-name"
+                                id="claimantName"
                                 placeholder={t.claimant_name_placeholder}
+                                value={formData.claimantName || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="father-name">
+                              <Label htmlFor="fatherOrHusbandName">
                                 {t.father_husband_name_label}
                               </Label>
                               <Input
-                                id="father-name"
+                                id="fatherOrHusbandName"
                                 placeholder={t.father_husband_name_placeholder}
+                                value={formData.fatherOrHusbandName || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="claim-type">{t.claim_type_label}</Label>
-                              <Select>
-                                <SelectTrigger id="claim-type">
+                              <Label htmlFor="claimType">{t.claim_type_label}</Label>
+                              <Select
+                                value={formData.claimType || ''}
+                                onValueChange={(value) => handleSelectChange('claimType', value)}
+                                disabled={isProcessing}
+                              >
+                                <SelectTrigger id="claimType">
                                   <SelectValue placeholder={t.select_claim_type_placeholder} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="ifr">
+                                  <SelectItem value="IFR">
                                     {t.ifr_long}
                                   </SelectItem>
-                                  <SelectItem value="cfr">
+                                  <SelectItem value="CFR">
                                     {t.cfr_long}
                                   </SelectItem>
                                 </SelectContent>
@@ -282,39 +342,62 @@ export default function UploadClaimPage() {
                             </div>
                             <div className="space-y-2">
                               <Label htmlFor="village">{t.village_label}</Label>
-                              <Input id="village" placeholder={t.village_placeholder} />
+                              <Input
+                                id="village"
+                                placeholder={t.village_placeholder}
+                                value={formData.village || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
+                              />
                             </div>
                             <div className="space-y-2">
                               <Label htmlFor="district">{t.district_label}</Label>
-                              <Input id="district" placeholder={t.district_placeholder} />
+                              <Input
+                                id="district"
+                                placeholder={t.district_placeholder}
+                                value={formData.district || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
+                              />
                             </div>
                             <div className="space-y-2">
                               <Label htmlFor="state">{t.state_label}</Label>
-                              <Input id="state" placeholder={t.state_placeholder} />
+                              <Input
+                                id="state"
+                                placeholder={t.state_placeholder}
+                                value={formData.state || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
+                              />
                             </div>
                             <div className="space-y-2">
-                              <Label htmlFor="claim-area">
+                              <Label htmlFor="claimArea">
                                 {t.claim_area_label}
                               </Label>
                               <Input
-                                id="claim-area"
-                                type="number"
+                                id="claimArea"
                                 placeholder="e.g., 2.5"
+                                value={formData.claimArea || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
                               />
                             </div>
                             <div className="space-y-2 md:col-span-2">
-                              <Label htmlFor="description">
+                              <Label htmlFor="briefDescription">
                                 {t.brief_description_label}
                               </Label>
                               <Textarea
-                                id="description"
+                                id="briefDescription"
                                 placeholder={t.brief_description_placeholder}
                                 rows={4}
+                                value={formData.briefDescription || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing}
                               />
                             </div>
                           </form>
-                          <Button size="lg" className="w-full md:w-auto" onClick={handleSubmit}>
-                            {t.submit_claim_application}
+                          <Button size="lg" className="w-full md:w-auto" onClick={handleSubmit} disabled={isProcessing}>
+                             {isProcessing ? t.processing : t.submit_claim_application}
                           </Button>
                         </div>
                       )}
