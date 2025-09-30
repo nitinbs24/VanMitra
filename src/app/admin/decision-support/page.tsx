@@ -9,6 +9,10 @@ import {
   Globe,
   Home,
   Map,
+  Users,
+  AreaChart,
+  Target,
+  IndianRupee,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -47,6 +51,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Badge } from '@/components/ui/badge';
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
@@ -56,52 +62,68 @@ type Translations = typeof en;
 
 const translations: Record<Locale, Translations> = { en, hi, or };
 
-
 const claims = [
   {
     id: 'claim-1024',
-    summary:
-      'claim_summary_1024',
-    recommendation: {
-      title: 'mgnrega',
-      description:
-        'mgnrega_description',
-      reason:
-        "mgnrega_reason",
+    claimant: 'Shri Somaru Mandavi',
+    location: 'Jagdalpur, Bastar',
+    summary: 'claim_summary_1024',
+    landArea: '4.2 hectares',
+    familySize: 6,
+    annualIncome: '₹1,20,000',
+    primaryAssets: {
+      agri: '2.8 ha',
+      forest: '1.4 ha',
+      water: '1 pond'
     },
+    recommendations: [
+       {
+        title: 'PM-KISAN (Kisan Samman Nidhi)',
+        ministry: 'Ministry of Agriculture',
+        description: 'Direct income support to small and marginal farmers.',
+        match: 95,
+        benefit: '₹6,000/year',
+      },
+      {
+        title: 'mgnrega',
+        description: 'mgnrega_description',
+        reason: 'mgnrega_reason',
+        match: 85,
+        benefit: '100 days of work',
+      },
+    ],
   },
   {
     id: 'claim-2351',
-    summary:
-      'claim_summary_2351',
-    recommendation: {
-      title: 'pm_jay',
-      description:
-        'pm_jay_description',
-      reason:
-        'pm_jay_reason',
+    claimant: 'Smt. Budhni Majhi',
+    location: 'Sepahijala, Tripura',
+    summary: 'claim_summary_2351',
+    landArea: '1.5 hectares',
+    familySize: 4,
+    annualIncome: '₹80,000',
+     primaryAssets: {
+      agri: '1.0 ha',
+      forest: '0.5 ha',
+      water: 'None'
     },
-  },
-  {
-    id: 'claim-4112',
-    summary:
-      'claim_summary_4112',
-    recommendation: {
-      title: 'jal_jeevan_mission',
-      description:
-        'jal_jeevan_mission_description',
-      reason:
-        "jal_jeevan_mission_reason",
-    },
+    recommendations: [
+      {
+        title: 'pm_jay',
+        description: 'pm_jay_description',
+        reason: 'pm_jay_reason',
+        match: 98,
+        benefit: 'Up to ₹5 Lakh/family',
+      },
+    ],
   },
 ];
 
-type Recommendation = (typeof claims)[number]['recommendation'] | null;
+type ClaimData = typeof claims[number] | null;
 
 export default function DecisionSupportPage() {
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
-  const [recommendation, setRecommendation] = useState<Recommendation>(null);
-  
+  const [selectedClaim, setSelectedClaim] = useState<ClaimData>(null);
+
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
 
@@ -111,8 +133,17 @@ export default function DecisionSupportPage() {
 
   const handleGenerate = () => {
     const claim = claims.find((c) => c.id === selectedClaimId);
-    setRecommendation(claim ? claim.recommendation : null);
+    setSelectedClaim(claim || null);
   };
+  
+  const getMatchBadge = (match: number) => {
+    if (match > 90) {
+      return <Badge className="bg-green-600">{match}% Match</Badge>
+    } else if (match > 80) {
+      return <Badge className="bg-yellow-500">{match}% Match</Badge>
+    }
+    return <Badge variant="secondary">{match}% Match</Badge>
+  }
 
   return (
     <SidebarProvider>
@@ -171,7 +202,7 @@ export default function DecisionSupportPage() {
                   {t.decision_support_system}
                 </h1>
               </div>
-               <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -194,15 +225,23 @@ export default function DecisionSupportPage() {
             <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
               <Card>
                 <CardHeader>
-                  <CardTitle className="font-headline text-2xl md:text-3xl">
-                    {t.scheme_recommendation_engine}
-                  </CardTitle>
-                  <CardDescription>
-                    {t.scheme_recommendation_description}
-                  </CardDescription>
+                  <div className="flex flex-col sm:flex-row justify-between sm:items-start gap-4">
+                      <div>
+                          <CardTitle className="font-headline text-2xl md:text-3xl">
+                            AI-Powered Recommendations
+                          </CardTitle>
+                          <CardDescription>
+                            Intelligent scheme matching and intervention prioritization
+                          </CardDescription>
+                      </div>
+                      <Button onClick={handleGenerate} disabled={!selectedClaimId}>
+                        <Target className="mr-2" />
+                        {t.generate_recommendations}
+                      </Button>
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="space-y-2">
+                  <div className="space-y-2 max-w-lg">
                     <Label htmlFor="claim-select">
                       {t.select_approved_claim}
                     </Label>
@@ -214,39 +253,89 @@ export default function DecisionSupportPage() {
                         {claims.map((claim) => (
                           <SelectItem key={claim.id} value={claim.id}>
                             <span className="block max-w-lg whitespace-normal">
-                              {t[claim.summary as keyof Translations]}
+                              {claim.id} - {claim.claimant}, {claim.location}
                             </span>
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button onClick={handleGenerate} disabled={!selectedClaimId}>
-                    {t.generate_recommendations}
-                  </Button>
                 </CardContent>
               </Card>
 
-              {recommendation && (
-                <div className="space-y-4">
-                  <h2 className="text-xl font-semibold md:text-2xl">
-                    {t.recommended_schemes}
-                  </h2>
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>{t[recommendation.title as keyof Translations]}</CardTitle>
-                      <CardDescription>
-                        {t[recommendation.description as keyof Translations]}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="font-semibold">{t.reason_for_recommendation}:</p>
-                      <p className="text-muted-foreground">
-                        {t[recommendation.reason as keyof Translations]}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
+              {selectedClaim && (
+                 <Tabs defaultValue="recommendations">
+                    <TabsList>
+                      <TabsTrigger value="recommendations">Scheme Recommendations</TabsTrigger>
+                      <TabsTrigger value="priority" disabled>Intervention Priority</TabsTrigger>
+                      <TabsTrigger value="analytics" disabled>Predictive Analytics</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="recommendations" className="space-y-4">
+                        <Card>
+                          <CardHeader>
+                              <CardTitle className='flex items-center gap-2'><Users/>Current Beneficiary Profile</CardTitle>
+                              <CardDescription>AI analysis based on land assets and socio-economic profile</CardDescription>
+                          </CardHeader>
+                          <CardContent className='space-y-6'>
+                             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center'>
+                                <div className='p-4 rounded-lg bg-muted/50'>
+                                  <p className='text-sm text-muted-foreground'>Claimant</p>
+                                  <p className='text-lg font-semibold'>{selectedClaim.claimant}</p>
+                                  <p className='text-xs text-muted-foreground'>{selectedClaim.location}</p>
+                                </div>
+                                <div className='p-4 rounded-lg bg-muted/50'>
+                                  <p className='text-sm text-muted-foreground'>Land Area</p>
+                                  <p className='text-lg font-semibold'>{selectedClaim.landArea}</p>
+                                </div>
+                                <div className='p-4 rounded-lg bg-muted/50'>
+                                  <p className='text-sm text-muted-foreground'>Family Size</p>
+                                  <p className='text-lg font-semibold'>{selectedClaim.familySize}</p>
+                                </div>
+                                <div className='p-4 rounded-lg bg-muted/50'>
+                                  <p className='text-sm text-muted-foreground'>Annual Income</p>
+                                  <p className='text-lg font-semibold'>{selectedClaim.annualIncome}</p>
+                                </div>
+                             </div>
+                             <div>
+                                <h4 className='text-sm font-semibold mb-2'>Primary Assets:</h4>
+                                <div className='flex flex-wrap gap-4 text-sm'>
+                                  <p><strong>Agricultural land:</strong> {selectedClaim.primaryAssets.agri}</p>
+                                  <p><strong>Forest land:</strong> {selectedClaim.primaryAssets.forest}</p>
+                                  <p><strong>Water body:</strong> {selectedClaim.primaryAssets.water}</p>
+                                </div>
+                             </div>
+                          </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Recommended Central Sector Schemes</CardTitle>
+                                <CardDescription>AI-matched schemes based on eligibility criteria and potential impact</CardDescription>
+                            </CardHeader>
+                            <CardContent className='space-y-6'>
+                               {selectedClaim.recommendations.map(rec => (
+                                <Card key={rec.title} className="bg-background">
+                                    <CardContent className='p-6 grid grid-cols-1 md:grid-cols-4 gap-6 items-center'>
+                                      <div className='md:col-span-3 space-y-2'>
+                                        <CardTitle className="text-xl">{t[rec.title.toLowerCase().replace(/\s/g, '_') as keyof Translations] || rec.title}</CardTitle>
+                                        <CardDescription>{t[rec.description.toLowerCase() as keyof Translations] || rec.description}</CardDescription>
+                                        {rec.reason && (
+                                            <p className="text-sm text-muted-foreground pt-2">
+                                              <strong>Reason:</strong> {t[rec.reason.toLowerCase() as keyof Translations] || rec.reason}
+                                            </p>
+                                        )}
+                                      </div>
+                                      <div className='flex flex-col items-start md:items-end gap-2 text-left md:text-right'>
+                                          {getMatchBadge(rec.match)}
+                                          <p className='text-xl font-bold text-primary'>{rec.benefit}</p>
+                                          <p className='text-xs text-muted-foreground'>Potential Benefit</p>
+                                      </div>
+                                    </CardContent>
+                                </Card>
+                               ))}
+                            </CardContent>
+                        </Card>
+                    </TabsContent>
+                 </Tabs>
               )}
             </main>
           </div>
@@ -254,3 +343,4 @@ export default function DecisionSupportPage() {
       </div>
     </SidebarProvider>
   );
+}
