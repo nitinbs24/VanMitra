@@ -46,6 +46,7 @@ const prompt = ai.definePrompt({
   name: 'extractClaimDetailsPrompt',
   input: {schema: ExtractClaimDetailsInputSchema},
   output: {schema: ExtractClaimDetailsOutputSchema},
+  model: 'googleai/gemini-1.5-pro-preview-0514',
   prompt: `You are an expert at processing Forest Rights Act (FRA) claim forms. Your task is to extract key information from the provided document using OCR and return it in a structured JSON format.
 
 Analyze the document provided and extract the following fields:
