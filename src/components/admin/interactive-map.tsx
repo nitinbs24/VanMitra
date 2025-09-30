@@ -211,7 +211,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
           options={{
             streetViewControl: false,
             mapTypeControl: true,
-            fullscreenControl: false,
+            fullscreenControl: true,
           }}
         >
           {layers.claims &&
