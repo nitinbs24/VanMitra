@@ -94,61 +94,35 @@ export default function UploadClaimPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    setUploadStatus('uploading');
-    setUploadProgress(0);
+    setUploadStatus('processing');
     setFileName(file.name);
     setFormData({});
 
-    const storageRef = ref(storage, `claims/${file.name}`);
-    const uploadTask = uploadBytesResumable(storageRef, file);
+    toast({
+      title: 'File Selected',
+      description: 'Simulating document analysis...',
+    });
 
-    uploadTask.on('state_changed', 
-      (snapshot) => {
-        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setUploadProgress(progress);
-      }, 
-      (error) => {
-        console.error("Upload failed:", error);
-        setUploadStatus('error');
-        toast({
-          variant: 'destructive',
-          title: 'Upload Failed',
-          description: 'There was an error uploading your file. Please try again.',
-        });
-      }, 
-      () => {
-        setUploadStatus('success');
-        toast({
-          title: 'File Uploaded Successfully!',
-          description: 'Now populating the form with extracted details.',
-        });
-
-        getDownloadURL(uploadTask.snapshot.ref).then(async (downloadURL) => {
-          setUploadStatus('processing');
-          
-          // Simulate AI processing delay
-          await new Promise(resolve => setTimeout(resolve, 5000));
-
-          const mockData: ExtractClaimDetailsOutput = {
-            claimantName: 'Ramu Gond & Others',
-            fatherOrHusbandName: 'N/A',
-            claimType: 'CFR',
-            village: 'Konda Gaon',
-            district: 'Bastar',
-            state: 'Madhya Pradesh',
-            claimArea: '55.2 Hectares',
-            briefDescription: 'Community claim for ancestral forest land used for collecting minor forest produce and for cultural purposes. Evidence includes traditional boundary map and testimonies from village elders.',
-          };
-          
-          setFormData(mockData);
-          toast({
-            title: 'Details Extracted',
-            description: 'Please review the auto-filled form for accuracy.',
-          });
-          setUploadStatus('idle'); // Back to idle after processing
-        });
-      }
-    );
+    // Simulate AI processing delay
+    setTimeout(() => {
+      const mockData: ExtractClaimDetailsOutput = {
+        claimantName: 'Ramu Gond & Others',
+        fatherOrHusbandName: 'N/A',
+        claimType: 'CFR',
+        village: 'Konda Gaon',
+        district: 'Bastar',
+        state: 'Madhya Pradesh',
+        claimArea: '55.2 Hectares',
+        briefDescription: 'Community claim for ancestral forest land used for collecting minor forest produce and for cultural purposes. Evidence includes traditional boundary map and testimonies from village elders.',
+      };
+      
+      setFormData(mockData);
+      toast({
+        title: 'Details Extracted',
+        description: 'Please review the auto-filled form for accuracy.',
+      });
+      setUploadStatus('idle'); // Back to idle after processing
+    }, 5000);
   };
 
 
@@ -315,7 +289,7 @@ export default function UploadClaimPage() {
                           )}
                         >
                           <div className="flex flex-col items-center justify-center pb-6 pt-5">
-                            {uploadStatus === 'success' || isOCRSuccess ? (
+                            {uploadStatus === 'success' || isOCRSuccess || fileName ? (
                                 <FileCheck className="mb-4 h-12 w-12 text-green-500" />
                             ) : (
                                 <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
@@ -323,7 +297,7 @@ export default function UploadClaimPage() {
                             
                             <p className="mb-2 text-sm text-muted-foreground">
                               <span className="font-semibold">
-                                {t.drag_and_drop_claim}
+                                {fileName || t.drag_and_drop_claim}
                               </span>
                             </p>
                             <p className="text-xs text-muted-foreground">
