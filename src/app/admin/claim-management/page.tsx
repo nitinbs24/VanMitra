@@ -92,7 +92,7 @@ const initialClaims: Claim[] = [
   { id: '#FRA006', claimant: 'Van Kalyan Samiti', location: 'Dhalai, Dhalai, TR', submittedDate: '31-10-2025', type: 'CFR', status: 'AI Verified', aiScore: 89, aiConfidence: 'High' },
   { id: '#FRA007', claimant: 'Lakshmi Bai', location: 'Malkangiri, Malkangiri, OD', submittedDate: '01-11-2025', type: 'IFR', status: 'Pending', aiScore: 62, aiConfidence: 'Moderate' },
   { id: '#FRA008', claimant: 'P. Rajanna', location: 'Bhadradri, Kothagudem, TS', submittedDate: '02-11-2025', type: 'IFR', status: 'Pending', aiScore: 70, aiConfidence: 'Moderate' },
-  { id: '#FRA009', claimant: 'Forest Dwellers Org.', location: 'Mandla, Mandla, MP', submittedDate: '03-11-2025', type: 'CFR', status: 'AI Verified', aiScore: 98, aiConfidence: 'High' },
+  { id: '#FRA009 claimant: 'Forest Dwellers Org.', location: 'Mandla, Mandla, MP', submittedDate: '03-11-2025', type: 'CFR', status: 'AI Verified', aiScore: 98, aiConfidence: 'High' },
   { id: '#FRA010', claimant: 'Tribal Youth Group', location: 'Gumti, Gomati, TR', submittedDate: '04-11-2025', type: 'IFR', status: 'Pending', aiScore: 58, aiConfidence: 'Low' },
 ];
 
@@ -455,4 +455,5 @@ export default function ClaimManagementPage() {
   );
 }
 
+    
     

@@ -55,6 +55,9 @@ const claimData: Claim[] = [
     { id: 'claim-6', status: 'Pending Review', state: 'odisha', paths: [
       { lat: 20.8, lng: 85.3 }, { lat: 20.85, lng: 85.3 }, { lat: 20.85, lng: 85.35 }, { lat: 20.8, lng: 85.35 }
     ]},
+    { id: '#FRA-XX-51408', status: 'Pending', state: 'odisha', paths: [
+      { lat: 20.1, lng: 85.2 }, { lat: 20.15, lng: 85.2 }, { lat: 20.15, lng: 85.25 }, { lat: 20.1, lng: 85.25 }
+    ]},
     { id: 'claim-10', status: 'Rejected', state: 'odisha', paths: [
       { lat: 19.9, lng: 84.8 }, { lat: 19.95, lng: 84.8 }, { lat: 19.95, lng: 84.85 }, { lat: 19.9, lng: 84.85 }
     ]},
@@ -126,8 +129,10 @@ const settlementData = [
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'Verified':
+    case 'Approved':
       return '#22c55e'; // green-500
     case 'Pending Review':
+    case 'Pending':
       return '#f59e0b'; // amber-500
     case 'Rejected':
       return '#ef4444'; // red-500
@@ -146,7 +151,7 @@ type InteractiveMapProps = {
   showLayers?: Partial<LayerVisibility>;
 };
 
-export function InteractiveMap({ selectedState, onPolygonClick, isClickable = false, showLayers = { claims: true, farmlands: true, waterbodies: true, settlements: true } }: InteractiveMapProps) {
+export function InteractiveMap({ selectedState, onPolygonClick, isClickable = false, showLayers: initialShowLayers = { claims: true, farmlands: true, waterbodies: true, settlements: true } }: InteractiveMapProps) {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey,
@@ -154,10 +159,10 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
   });
 
   const [layers, setLayers] = useState<LayerVisibility>({
-    claims: showLayers.claims ?? true,
-    farmlands: showLayers.farmlands ?? true,
-    waterbodies: showLayers.waterbodies ?? true,
-    settlements: showLayers.settlements ?? true,
+    claims: initialShowLayers.claims ?? true,
+    farmlands: initialShowLayers.farmlands ?? true,
+    waterbodies: initialShowLayers.waterbodies ?? true,
+    settlements: initialShowLayers.settlements ?? true,
   });
 
   const handleLayerToggle = (layer: keyof LayerVisibility) => {
@@ -277,7 +282,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
         <PopoverContent className="w-64 p-4" align="end">
           <div className="space-y-4">
             <h4 className="font-medium leading-none">Map Layers</h4>
-            {showLayers.claims && (<div className="flex items-center justify-between">
+            <div className="flex items-center justify-between">
               <Label htmlFor="claims-layer" className="flex items-center gap-2">
                 <Layers className="h-4 w-4" />
                 Claim Status
@@ -287,8 +292,8 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
                 checked={layers.claims}
                 onCheckedChange={() => handleLayerToggle('claims')}
               />
-            </div>)}
-            {showLayers.farmlands && (<div className="flex items-center justify-between">
+            </div>
+            <div className="flex items-center justify-between">
               <Label htmlFor="farmlands-layer" className="flex items-center gap-2">
                  <Leaf className="h-4 w-4 text-yellow-600" />
                 Farmlands
@@ -298,8 +303,8 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
                 checked={layers.farmlands}
                 onCheckedChange={() => handleLayerToggle('farmlands')}
               />
-            </div>)}
-            {showLayers.waterbodies && (<div className="flex items-center justify-between">
+            </div>
+            <div className="flex items-center justify-between">
               <Label htmlFor="waterbodies-layer" className="flex items-center gap-2">
                 <Droplet className="h-4 w-4 text-blue-500" />
                 Waterbodies
@@ -309,8 +314,8 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
                 checked={layers.waterbodies}
                 onCheckedChange={() => handleLayerToggle('waterbodies')}
               />
-            </div>)}
-             {showLayers.settlements && (<div className="flex items-center justify-between">
+            </div>
+             <div className="flex items-center justify-between">
               <Label htmlFor="settlements-layer" className="flex items-center gap-2">
                 <Building className="h-4 w-4 text-purple-500" />
                 Settlements
@@ -320,10 +325,12 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
                 checked={layers.settlements}
                 onCheckedChange={() => handleLayerToggle('settlements')}
               />
-            </div>)}
+            </div>
           </div>
         </PopoverContent>
       </Popover>
     </div>
   );
 }
+
+    
