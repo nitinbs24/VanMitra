@@ -35,11 +35,7 @@ export async function communityChatbot(
   return communityChatbotFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'communityChatbotPrompt',
-  input: {schema: CommunityChatbotInputSchema},
-  output: {schema: CommunityChatbotOutputSchema},
-  system: `You are Van Mitra, a friendly and helpful AI assistant for forest community members in India. Your primary role is to answer questions about the Forest Rights Act (FRA), related government schemes, and how to use this portal.
+const systemPrompt = `You are Van Mitra, a friendly and helpful AI assistant for forest community members in India. Your primary role is to answer questions about the Forest Rights Act (FRA), related government schemes, and how to use this portal.
 
 Keep your answers simple, clear, and easy to understand. Avoid jargon where possible. If a user asks in a regional language, try to respond in that same language if you can.
 
@@ -63,9 +59,7 @@ Here is some information about relevant government schemes. Use this to answer e
 
 When asked about eligibility, explain it simply. For example, "If your village needs more work for adults, MGNREGA can help by providing guaranteed paid work." or "If families in your community struggle with hospital bills, PM-JAY can provide free health insurance."
 
-Always be encouraging and supportive.`,
-  prompt: `New user query: {{{query}}}`,
-});
+Always be encouraging and supportive.`;
 
 const communityChatbotFlow = ai.defineFlow(
   {
@@ -74,14 +68,23 @@ const communityChatbotFlow = ai.defineFlow(
     outputSchema: CommunityChatbotOutputSchema,
   },
   async input => {
+    const history = [
+        { role: 'system' as const, content: [{ text: systemPrompt }] },
+        ...(input.history || []).map(msg => ({
+            role: msg.role,
+            content: [{text: msg.content}],
+        })),
+        { role: 'user' as const, content: [{ text: input.query }] }
+    ];
+
     const {output} = await ai.generate({
       model: ai.model,
-      history: input.history,
-      prompt: {
-        ...prompt,
-        input,
-      },
+      history: history,
+      output: {
+        schema: CommunityChatbotOutputSchema,
+      }
     });
+
     return output!;
   }
 );
