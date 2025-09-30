@@ -13,6 +13,8 @@ import {
   AreaChart,
   Target,
   IndianRupee,
+  Briefcase,
+  Calendar,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -267,7 +269,7 @@ export default function DecisionSupportPage() {
                  <Tabs defaultValue="recommendations">
                     <TabsList>
                       <TabsTrigger value="recommendations">Scheme Recommendations</TabsTrigger>
-                      <TabsTrigger value="priority" disabled>Intervention Priority</TabsTrigger>
+                      <TabsTrigger value="priority">Intervention Priority</TabsTrigger>
                       <TabsTrigger value="analytics" disabled>Predictive Analytics</TabsTrigger>
                     </TabsList>
                     <TabsContent value="recommendations" className="space-y-4">
@@ -337,6 +339,78 @@ export default function DecisionSupportPage() {
                                ))}
                             </CardContent>
                         </Card>
+                    </TabsContent>
+                    <TabsContent value="priority" className="space-y-4">
+                      <Card>
+                          <CardHeader>
+                              <CardTitle className='flex items-center gap-2'><Target/> Priority Interventions</CardTitle>
+                              <CardDescription>AI-ranked interventions based on impact potential and feasibility</CardDescription>
+                          </CardHeader>
+                          <CardContent className='space-y-6'>
+                              <Card className='bg-muted/30'>
+                                <CardHeader>
+                                  <div className='flex justify-between items-start'>
+                                    <div>
+                                      <CardTitle className='flex items-center gap-2 text-xl'>Borewell Installation Program <Badge variant='destructive'>HIGH PRIORITY</Badge></CardTitle>
+                                      <CardDescription className='mt-2'>Target Villages: Jagdalpur, Kondagaon, Narayanpur</CardDescription>
+                                      <p className='text-sm mt-1'>Water access for 450 households</p>
+                                    </div>
+                                    <Button variant='outline'>Plan Intervention</Button>
+                                  </div>
+                                </CardHeader>
+                                <CardContent>
+                                  <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 text-center'>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <IndianRupee className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>₹15,00,000</p>
+                                        <p className='text-xs text-muted-foreground'>Est. Cost</p>
+                                      </div>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <Users className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>450</p>
+                                        <p className='text-xs text-muted-foreground'>Beneficiaries</p>
+                                      </div>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <Calendar className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>6 months</p>
+                                        <p className='text-xs text-muted-foreground'>Timeline</p>
+                                      </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                              <Card className='bg-muted/30'>
+                                <CardHeader>
+                                  <div className='flex justify-between items-start'>
+                                    <div>
+                                      <CardTitle className='flex items-center gap-2 text-xl'>NTFP Processing Unit Setup <Badge variant='destructive'>HIGH PRIORITY</Badge></CardTitle>
+                                      <CardDescription className='mt-2'>Target Villages: Bastar, Dantewada</CardDescription>
+                                      <p className='text-sm mt-1'>Income increase by 40% for 200 families</p>
+                                    </div>
+                                     <Button variant='outline'>Plan Intervention</Button>
+                                  </div>
+                                </CardHeader>
+                                <CardContent>
+                                     <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 text-center'>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <IndianRupee className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>₹25,00,000</p>
+                                        <p className='text-xs text-muted-foreground'>Est. Cost</p>
+                                      </div>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <Users className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>200</p>
+                                        <p className='text-xs text-muted-foreground'>Beneficiaries</p>
+                                      </div>
+                                      <div className='p-4 rounded-lg bg-background'>
+                                        <Calendar className='mx-auto mb-2 h-6 w-6 text-primary' />
+                                        <p className='text-lg font-semibold'>9 months</p>
+                                        <p className='text-xs text-muted-foreground'>Timeline</p>
+                                      </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                          </CardContent>
+                      </Card>
                     </TabsContent>
                  </Tabs>
               )}
