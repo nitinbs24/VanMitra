@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A chatbot flow for the community portal.
@@ -71,7 +72,7 @@ const communityChatbotFlow = ai.defineFlow(
     const history = [
         { role: 'system' as const, content: [{ text: systemPrompt }] },
         ...(input.history || []).map(msg => ({
-            role: msg.role,
+            role: msg.role as 'user' | 'model',
             content: [{text: msg.content}],
         })),
         { role: 'user' as const, content: [{ text: input.query }] }
