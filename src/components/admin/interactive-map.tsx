@@ -219,7 +219,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
           mapTypeId={mapTypeId}
           onLoad={setMap}
           options={{
-            streetViewControl: false,
+            streetViewControl: true,
             mapTypeControl: false,
             fullscreenControl: true,
             fullscreenControlOptions: {
@@ -347,3 +347,6 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
   );
 }
 
+
+
+    
