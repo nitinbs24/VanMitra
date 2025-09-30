@@ -77,9 +77,9 @@ const communityChatbotFlow = ai.defineFlow(
     const {output} = await ai.generate({
       model: ai.model,
       history: input.history,
-      prompt: prompt.render({input: input}),
-      output: {
-        schema: CommunityChatbotOutputSchema,
+      prompt: {
+        ...prompt,
+        input,
       },
     });
     return output!;
