@@ -11,7 +11,7 @@ import {
   Home,
   Map,
   Search,
-  Bell,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -50,13 +50,19 @@ import {
 import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
+import {
+  analyzeLandParcel,
+  AnalyzeLandParcelOutput,
+} from '@/ai/flows/analyze-land-parcels';
+import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
 
 const translations: Record<Locale, Translations> = { en, hi, or };
 
-type AnalysisMode = 'inactive' | 'select' | 'analyze';
+type AnalysisMode = 'inactive' | 'select' | 'analyzing' | 'results';
 type Claim = { id: string; status: string };
 
 const deforestationImages = {
@@ -77,58 +83,197 @@ const analysisData = [
   { year: 2025, deforestation: 28, alert: 'alert_2025' },
 ];
 
-const alertsData = [
-    { id: '#A001', location: 'Sundargarh', severity: 'High', details: 'alert_details_A001' },
-    { id: '#A002', location: 'Khammam', severity: 'High', details: 'alert_details_A002' },
-    { id: '#A003', location: 'Dhalai', severity: 'Medium', details: 'alert_details_A003' },
-];
-
 export default function ForestWatchdogPage() {
   const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('inactive');
   const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
   const [year, setYear] = useState(2022);
-  
+  const [analysisResult, setAnalysisResult] =
+    useState<AnalyzeLandParcelOutput | null>(null);
+
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
+  const { toast } = useToast();
 
   useEffect(() => {
     setT(translations[lang]);
   }, [lang]);
 
-  const currentImage = useMemo(() => deforestationImages[year as keyof typeof deforestationImages], [year]);
-  const currentAnalysis = useMemo(() => analysisData.find(d => d.year === year), [year]);
+  const currentImage = useMemo(
+    () => deforestationImages[year as keyof typeof deforestationImages],
+    [year]
+  );
+  const currentAnalysis = useMemo(
+    () => analysisData.find((d) => d.year === year),
+    [year]
+  );
 
-  const handlePolygonClick = (claim: Claim) => {
+  const handlePolygonClick = async (claim: Claim) => {
     if (analysisMode === 'select') {
       setSelectedClaim(claim);
-      setAnalysisMode('analyze');
+      setAnalysisMode('analyzing');
+      setAnalysisResult(null);
+
+      // This is a mock data URI. In a real app, you would generate this from the map.
+      const mockSatelliteImage =
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
+      try {
+        const result = await analyzeLandParcel({
+          satelliteImageDataUri: mockSatelliteImage,
+          parcelDescription: `Analysis for claim ${claim.id}, Status: ${claim.status}`,
+        });
+        setAnalysisResult(result);
+        setAnalysisMode('results');
+      } catch (error) {
+        console.error('Analysis failed:', error);
+        toast({
+          variant: 'destructive',
+          title: 'AI Analysis Failed',
+          description:
+            'There was an error while analyzing the land parcel. Please try again.',
+        });
+        setAnalysisMode('select');
+      }
     }
   };
 
   const handleStartAnalysis = () => {
     setAnalysisMode('select');
     setSelectedClaim(null);
+    setAnalysisResult(null);
   };
-  
+
   const handleExitAnalysis = () => {
     setAnalysisMode('inactive');
     setSelectedClaim(null);
+    setAnalysisResult(null);
   };
-  
+
   const getAnalysisDescription = () => {
     if (analysisMode === 'inactive') return t.watchdog_description_inactive;
     if (analysisMode === 'select') return t.watchdog_description_select;
-    if (analysisMode === 'analyze' && selectedClaim) return `${t.watchdog_description_analyzing} ${selectedClaim.id}. ${t.watchdog_description_slider}`;
+    if (analysisMode === 'analyzing' && selectedClaim)
+      return `${t.watchdog_description_analyzing} ${selectedClaim.id}...`;
+    if (analysisMode === 'results' && selectedClaim)
+      return `${t.watchdog_description_results_for} ${selectedClaim.id}. ${t.watchdog_description_slider}`;
     return '';
-  }
-  
-  const getSeverityBadge = (severity: string) => {
-    switch (severity) {
-      case 'High': return <Badge variant='destructive'>{t.high_risk}</Badge>;
-      case 'Medium': return <Badge variant='default'>{t.medium_risk}</Badge>;
-      default: return <Badge variant='secondary'>{severity}</Badge>;
-    }
   };
+
+  const AnalysisResults = () => (
+    <Card className="flex-1 animate-in fade-in duration-500">
+      <CardHeader>
+        <CardTitle>
+          {t.analysis_report}: {selectedClaim?.id}
+        </CardTitle>
+        <CardDescription>
+          {t.status}: {selectedClaim?.status}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {analysisMode === 'analyzing' ? (
+          <div className="space-y-4">
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-4 w-1/3" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        ) : (
+          analysisResult && (
+            <div className="space-y-4 text-sm">
+              <div>
+                <h4 className="font-semibold">{t.key_features}</h4>
+                <ul className="list-disc pl-5 text-muted-foreground">
+                  {analysisResult.keyFeatures.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold">{t.usage_patterns}</h4>
+                <ul className="list-disc pl-5 text-muted-foreground">
+                  {analysisResult.usagePatterns.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold">{t.fra_compliance_risks}</h4>
+                <ul className="list-disc pl-5 text-muted-foreground">
+                  {analysisResult.fraComplianceRisks.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold">{t.land_dispute_potential}</h4>
+                <p className="text-muted-foreground">
+                  {analysisResult.landDisputePotential}
+                </p>
+              </div>
+            </div>
+          )
+        )}
+      </CardContent>
+    </Card>
+  );
+
+  const TimeLapseAnalysis = () =>
+    currentImage &&
+    currentAnalysis && (
+      <Card className="flex-1 animate-in fade-in duration-500">
+        <CardHeader>
+          <CardTitle>
+            {t.timelapse_analysis}: {t.claim} {selectedClaim?.id}
+          </CardTitle>
+          <CardDescription>
+            {t.status}: {selectedClaim?.status}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="relative aspect-video w-full overflow-hidden rounded-md">
+            <Image
+              src={currentImage.imageUrl}
+              alt={`${t.deforestation_in} ${year}`}
+              fill
+              className="object-cover"
+              data-ai-hint={currentImage.imageHint}
+            />
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <label htmlFor="year-slider" className="font-medium">
+                {t.year}: {year}
+              </label>
+            </div>
+            <Slider
+              id="year-slider"
+              min={2020}
+              max={2025}
+              step={1}
+              value={[year]}
+              onValueChange={(value) => setYear(value[0])}
+            />
+          </div>
+          <Card className="bg-destructive/10 border-destructive/50">
+            <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
+              <AlertTriangle className="h-6 w-6 text-destructive" />
+              <CardTitle className="text-lg text-destructive">
+                {t.ai_alert}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>
+                <strong>{t.deforestation_detected}:</strong>{' '}
+                {currentAnalysis.deforestation} Ha
+              </p>
+              <p className="text-sm text-destructive">
+                {t[currentAnalysis.alert as keyof Translations]}
+              </p>
+            </CardContent>
+          </Card>
+        </CardContent>
+      </Card>
+    );
 
   return (
     <SidebarProvider>
@@ -175,7 +320,9 @@ export default function ForestWatchdogPage() {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter className="items-center">
-            <Button variant="ghost" href="/">{t.logout}</Button>
+            <Button variant="ghost" href="/">
+              {t.logout}
+            </Button>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>
@@ -183,7 +330,9 @@ export default function ForestWatchdogPage() {
             <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <h1 className="text-lg font-semibold md:text-xl">{t.forest_watchdog}</h1>
+                <h1 className="text-lg font-semibold md:text-xl">
+                  {t.forest_interactive_atlas}
+                </h1>
               </div>
               <div className="flex items-center gap-2">
                 <DropdownMenu>
@@ -194,13 +343,34 @@ export default function ForestWatchdogPage() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuLabel className="font-bold">{t.language}</DropdownMenuLabel>
+                    <DropdownMenuLabel className="font-bold">
+                      {t.language}
+                    </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem
+                      onSelect={() => setLang('en')}
+                      className="font-bold"
+                    >
+                      {t.english}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onSelect={() => setLang('hi')}
+                      className="font-bold"
+                    >
+                      {t.hindi}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onSelect={() => setLang('or')}
+                      className="font-bold"
+                    >
+                      {t.odia}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="font-bold">
+                      {t.bengali}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="font-bold">
+                      {t.tamil}
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -208,84 +378,80 @@ export default function ForestWatchdogPage() {
             <main className="flex-1 overflow-auto p-4 md:p-8">
               <div className="grid h-full grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
                 <div className="md:col-span-2 flex h-full min-h-[500px] flex-col gap-4">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl md:text-3xl">{t.ai_deforestation_monitoring}</CardTitle>
-                            <CardDescription>
-                                {getAnalysisDescription()}
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             {analysisMode === 'inactive' ? (
-                                <Button onClick={handleStartAnalysis}>
-                                    <Search className="mr-2 h-4 w-4" /> {t.start_ai_analysis}
-                                </Button>
-                             ) : (
-                                <Button onClick={handleExitAnalysis} variant="outline">
-                                    {t.exit_analysis_mode}
-                                </Button>
-                             )}
-                        </CardContent>
-                    </Card>
-                    <div className="relative h-full min-h-[400px] w-full flex-1 rounded-md bg-muted overflow-hidden">
-                        <InteractiveMap selectedState="odisha" onPolygonClick={handlePolygonClick} isClickable={analysisMode === 'select'} showLayers={{ claims: true, farmlands: false, waterbodies: false, settlements: false }} />
-                    </div>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="font-headline text-2xl md:text-3xl">
+                        {t.ai_deforestation_monitoring}
+                      </CardTitle>
+                      <CardDescription>
+                        {getAnalysisDescription()}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex items-center gap-4">
+                      {analysisMode === 'inactive' ? (
+                        <Button onClick={handleStartAnalysis}>
+                          <Search className="mr-2 h-4 w-4" />{' '}
+                          {t.start_ai_analysis}
+                        </Button>
+                      ) : (
+                        <Button onClick={handleExitAnalysis} variant="outline">
+                          {t.exit_analysis_mode}
+                        </Button>
+                      )}
+                      {analysisMode === 'analyzing' && (
+                        <div className="flex items-center gap-2 text-muted-foreground">
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          <span>{t.running_ai_analysis}</span>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                  <div className="relative h-full min-h-[400px] w-full flex-1 rounded-md bg-muted overflow-hidden">
+                    <InteractiveMap
+                      selectedState="odisha"
+                      onPolygonClick={handlePolygonClick}
+                      isClickable={analysisMode === 'select'}
+                      showLayers={{
+                        claims: true,
+                        farmlands: false,
+                        waterbodies: false,
+                        settlements: false,
+                      }}
+                    />
+                  </div>
                 </div>
-                <div className="md:col-span-1 flex h-full flex-col gap-4">
-                  {analysisMode === 'analyze' && currentImage && currentAnalysis ? (
-                     <Card className="flex-1 animate-in fade-in duration-500">
-                        <CardHeader>
-                            <CardTitle>{t.timelapse_analysis}: {t.claim} {selectedClaim?.id}</CardTitle>
-                            <CardDescription>{t.status}: {selectedClaim?.status}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="relative aspect-video w-full overflow-hidden rounded-md">
-                                <Image src={currentImage.imageUrl} alt={`${t.deforestation_in} ${year}`} fill className="object-cover" data-ai-hint={currentImage.imageHint} />
-                            </div>
-                            <div className="space-y-4">
-                                <div className="flex justify-between items-center">
-                                    <label htmlFor="year-slider" className="font-medium">{t.year}: {year}</label>
-                                </div>
-                                <Slider
-                                    id="year-slider"
-                                    min={2020}
-                                    max={2025}
-                                    step={1}
-                                    value={[year]}
-                                    onValueChange={(value) => setYear(value[0])}
-                                />
-                            </div>
-                             <Card className="bg-destructive/10 border-destructive/50">
-                                 <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-                                     <AlertTriangle className="h-6 w-6 text-destructive" />
-                                     <CardTitle className="text-lg text-destructive">{t.ai_alert}</CardTitle>
-                                 </CardHeader>
-                                 <CardContent>
-                                     <p><strong>{t.deforestation_detected}:</strong> {currentAnalysis.deforestation} Ha</p>
-                                     <p className="text-sm text-destructive">{t[currentAnalysis.alert as keyof Translations]}</p>
-                                 </CardContent>
-                             </Card>
-                        </CardContent>
-                     </Card>
+                <div className="md:col-span-1 flex h-full min-h-[600px] flex-col gap-4">
+                  {analysisMode === 'results' ||
+                  analysisMode === 'analyzing' ? (
+                    <>
+                      <AnalysisResults />
+                      <TimeLapseAnalysis />
+                    </>
                   ) : (
-                     <Card className="flex-1">
-                        <CardHeader>
-                            <div className="flex items-center gap-2">
-                               <Bell />
-                               <CardTitle>{t.alerts_overview}</CardTitle>
-                            </div>
-                            <CardDescription>{t.high_priority_alerts_desc}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                             {alertsData.map(alert => (
-                                 <Alert key={alert.id} variant={alert.severity === 'High' ? 'destructive' : 'default'}>
-                                     <AlertTriangle className="h-4 w-4" />
-                                     <AlertTitle>{getSeverityBadge(alert.severity)}: {alert.location}</AlertTitle>
-                                     <AlertDescription>{t[alert.details as keyof Translations]}</AlertDescription>
-                                 </Alert>
-                             ))}
-                        </CardContent>
-                     </Card>
+                    <Card className="flex-1">
+                      <CardHeader>
+                        <CardTitle>
+                          {t.forest_interactive_atlas}
+                        </CardTitle>
+                        <CardDescription>
+                          {t.getting_started_atlas}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <Image
+                          src={
+                            PlaceHolderImages.find(
+                              (img) => img.id === 'forest-protection'
+                            )?.imageUrl || ''
+                          }
+                          alt="Forest Protection"
+                          width={400}
+                          height={300}
+                          className="w-full h-auto rounded-md object-cover"
+                          data-ai-hint="forest protection"
+                        />
+                      </CardContent>
+                    </Card>
                   )}
                 </div>
               </div>

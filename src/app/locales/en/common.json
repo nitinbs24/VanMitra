@@ -135,6 +135,7 @@
   "watchdog_description_select": "Select a claim polygon on the map to begin analysis.",
   "watchdog_description_analyzing": "Analyzing claim area",
   "watchdog_description_slider": "Use the slider to view changes over time.",
+  "watchdog_description_results_for": "Showing analysis for claim area",
   "start_ai_analysis": "Start AI Analysis",
   "exit_analysis_mode": "Exit Analysis Mode",
   "timelapse_analysis": "Time-Lapse Analysis",
@@ -143,10 +144,6 @@
   "year": "Year",
   "ai_alert": "AI Alert",
   "deforestation_detected": "Deforestation Detected",
-  "alerts_overview": "Alerts Overview",
-  "high_priority_alerts_desc": "High-priority alerts from monitored zones.",
-  "high_risk": "High Risk",
-  "medium_risk": "Medium Risk",
   "alert_details_A001": "Rapid deforestation detected near claim #OD-SDG-045.",
   "alert_details_A002": "Unauthorized construction activity inside a CFR zone.",
   "alert_details_A003": "Unusual nighttime activity detected via satellite.",
@@ -233,5 +230,13 @@
   "claims_overview": "Claims Overview",
   "claims_overview_description": "A summary of all claims by their current status.",
   "total": "Total",
-  "chatbot_greeting": "Hi! I'm Van Mitra, your AI assistant. How can I help you today?"
+  "chatbot_greeting": "Hi! I'm Van Mitra, your AI assistant. How can I help you today?",
+  "forest_interactive_atlas": "Forest Interactive Atlas",
+  "getting_started_atlas": "To get started, click the \"Start AI Analysis\" button and select a claim area on the map.",
+  "running_ai_analysis": "Running AI Analysis...",
+  "analysis_report": "Analysis Report",
+  "key_features": "Key Features",
+  "usage_patterns": "Usage Patterns",
+  "fra_compliance_risks": "FRA Compliance Risks",
+  "land_dispute_potential": "Land Dispute Potential"
 }

@@ -135,6 +135,7 @@
   "watchdog_description_select": "विश्लेषण शुरू करने के लिए نقشے پر ایک दावा बहुभुज चुनें।",
   "watchdog_description_analyzing": "दावा क्षेत्र का विश्लेषण",
   "watchdog_description_slider": "समय के साथ परिवर्तन देखने के लिए سلائیڈر کا उपयोग करें।",
+  "watchdog_description_results_for": "दावा क्षेत्र के लिए विश्लेषण दिखाया जा रहा है",
   "start_ai_analysis": "एआई विश्लेषण शुरू करें",
   "exit_analysis_mode": "विश्लेषण मोड से बाहर निकलें",
   "timelapse_analysis": "टाइम-लैप्स विश्लेषण",
@@ -232,5 +233,14 @@
   "notifications": "अधिसूचनाएं",
   "claims_overview": "दावों का अवलोकन",
   "claims_overview_description": "उनकी वर्तमान स्थिति के अनुसार सभी दावों का सारांश।",
-  "total": "कुल"
+  "total": "कुल",
+  "chatbot_greeting": "नमस्ते! मैं वन मित्र, आपका एआई सहायक हूं। मैं आज आपकी कैसे मदद कर सकता हूं?",
+  "forest_interactive_atlas": "वन संवादात्मक एटलस",
+  "getting_started_atlas": "शुरू करने के लिए, \"एआई विश्लेषण शुरू करें\" बटन पर क्लिक करें और मानचित्र पर एक दावा क्षेत्र चुनें।",
+  "running_ai_analysis": "एआई विश्लेषण चल रहा है...",
+  "analysis_report": "विश्लेषण रिपोर्ट",
+  "key_features": "मुख्य विशेषताएं",
+  "usage_patterns": "उपयोग पैटर्न",
+  "fra_compliance_risks": "एफआरए अनुपालन जोखिम",
+  "land_dispute_potential": "भूमि विवाद क्षमता"
 }

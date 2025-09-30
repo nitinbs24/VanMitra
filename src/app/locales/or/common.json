@@ -70,5 +70,15 @@
   "ai_verified": "AI ସତ୍ୟାପିତ",
   "approved": "ଅନୁମୋଦିତ",
   "rejected": "ପ୍ରତ୍ୟାଖ୍ୟାନ",
-  "total": "ମୋଟ"
+  "total": "ମୋଟ",
+  "chatbot_greeting": "ନମସ୍କାର! ମୁଁ ବନ ମିତ୍ର, ଆପଣଙ୍କ AI ସହାୟକ। ଆଜି ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
+  "forest_interactive_atlas": "ଜଙ୍ଗଲ ଇଣ୍ଟରାକ୍ଟିଭ୍ ଆଟଲାସ୍",
+  "getting_started_atlas": "ଆରମ୍ଭ କରିବାକୁ, \"AI ବିଶ୍ଳେଷଣ ଆରମ୍ଭ କରନ୍ତୁ\" ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ ଏବଂ ମାନଚିତ୍ରରେ ଏକ ଦାବି ଅଞ୍ଚଳ ଚୟନ କରନ୍ତୁ।",
+  "running_ai_analysis": "AI ବିଶ୍ଳେଷଣ ଚାଲୁଅଛି...",
+  "analysis_report": "ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ",
+  "key_features": "ମୁଖ୍ୟ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ",
+  "usage_patterns": "ବ୍ୟବହାର ପ୍ୟାଟର୍ନ",
+  "fra_compliance_risks": "FRA ଅନୁପାଳନ ବିପଦ",
+  "land_dispute_potential": "ଜମି ବିବାଦ ସମ୍ଭାବନା",
+  "watchdog_description_results_for": "ଦାବି ଅଞ୍ଚଳ ପାଇଁ ବିଶ୍ଳେଷଣ ଦେଖାଉଛି"
 }
