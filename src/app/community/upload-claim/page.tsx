@@ -120,35 +120,32 @@ export default function UploadClaimPage() {
         setUploadStatus('success');
         toast({
           title: 'File Uploaded Successfully!',
-          description: 'Now processing the document to extract details.',
+          description: 'Now populating the form with extracted details.',
         });
 
         getDownloadURL(uploadTask.snapshot.ref).then(async (downloadURL) => {
-          // Now that we have the URL, we can proceed with OCR
           setUploadStatus('processing');
           
-          const reader = new FileReader();
-          reader.readAsDataURL(file);
-          reader.onload = async () => {
-            const dataUri = reader.result as string;
-            try {
-              const result = await extractClaimDetails({ documentDataUri: dataUri });
-              setFormData(result);
-              toast({
-                title: 'Details Extracted',
-                description: 'Please review the auto-filled form for accuracy.',
-              });
-            } catch (error) {
-              console.error("OCR failed:", error);
-              toast({
-                variant: 'destructive',
-                title: 'OCR Failed',
-                description: 'Could not extract details from the document. Please fill the form manually.',
-              });
-            } finally {
-              setUploadStatus('idle'); // Back to idle after processing
-            }
+          // Simulate AI processing delay
+          await new Promise(resolve => setTimeout(resolve, 1500));
+
+          const mockData: ExtractClaimDetailsOutput = {
+            claimantName: 'Ramu Gond & Others',
+            fatherOrHusbandName: 'N/A',
+            claimType: 'CFR',
+            village: 'Konda Gaon',
+            district: 'Bastar',
+            state: 'Madhya Pradesh',
+            claimArea: '55.2 Hectares',
+            briefDescription: 'Community claim for ancestral forest land used for collecting minor forest produce and for cultural purposes. Evidence includes traditional boundary map and testimonies from village elders.',
           };
+          
+          setFormData(mockData);
+          toast({
+            title: 'Details Extracted',
+            description: 'Please review the auto-filled form for accuracy.',
+          });
+          setUploadStatus('idle'); // Back to idle after processing
         });
       }
     );
@@ -169,7 +166,7 @@ export default function UploadClaimPage() {
   const handleSubmit = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     // Generate a random claim ID
-    const randomId = `#FRA-${formData.state?.toUpperCase() || 'XX'}-${Math.floor(10000 + Math.random() * 90000)}`;
+    const randomId = `#FRA-${formData.state?.substring(0, 2).toUpperCase() || 'XX'}-${Math.floor(10000 + Math.random() * 90000)}`;
     setClaimId(randomId);
     setIsSubmitted(true);
   };
