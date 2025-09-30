@@ -384,7 +384,7 @@ export default function UploadClaimPage() {
                               </Label>
                               <Input
                                 id="claimArea"
-                                placeholder="e.g., 2.5"
+                                placeholder="e.g., 2.5 Hectares"
                                 value={formData.claimArea || ''}
                                 onChange={handleFormChange}
                                 disabled={isProcessing}
@@ -420,3 +420,5 @@ export default function UploadClaimPage() {
     </SidebarProvider>
   );
 }
+
+    
