@@ -12,6 +12,7 @@ import {
   Map,
   Search,
   Loader2,
+  List,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -82,6 +83,13 @@ const analysisData = [
   { year: 2024, deforestation: 20, alert: 'alert_2024' },
   { year: 2025, deforestation: 28, alert: 'alert_2025' },
 ];
+
+const recentAlerts = [
+    { location: 'Sundargarh, OD', details: 'illegal_mining_alert' },
+    { location: 'Khammam, TS', details: 'high_priority_alert' },
+    { location: 'Dhalai, TR', details: 'high_priority_alert' },
+];
+
 
 export default function ForestWatchdogPage() {
   const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('inactive');
@@ -428,28 +436,39 @@ export default function ForestWatchdogPage() {
                       <TimeLapseAnalysis />
                     </>
                   ) : (
-                    <Card className="flex-1">
+                     <Card className="flex-1">
                       <CardHeader>
-                        <CardTitle>
-                          {t.forest_interactive_atlas}
+                        <CardTitle className="flex items-center gap-2">
+                           <AlertTriangle className="text-destructive" />
+                           {t.forest_watchdog}
                         </CardTitle>
                         <CardDescription>
-                          {t.getting_started_atlas}
+                           {t.getting_started_atlas}
                         </CardDescription>
                       </CardHeader>
-                      <CardContent>
-                        <Image
-                          src={
-                            PlaceHolderImages.find(
-                              (img) => img.id === 'forest-protection'
-                            )?.imageUrl || ''
-                          }
-                          alt="Forest Protection"
-                          width={400}
-                          height={300}
-                          className="w-full h-auto rounded-md object-cover"
-                          data-ai-hint="forest protection"
-                        />
+                      <CardContent className="space-y-4">
+                         <div>
+                            <h4 className="font-semibold mb-2">{t.recent_activity}</h4>
+                             <ul className="space-y-2 text-sm">
+                                {recentAlerts.map((alert, index) => (
+                                    <li key={index} className="flex items-start gap-2">
+                                        <Badge variant='destructive' className='mt-1'>!</Badge>
+                                        <div>
+                                            <p className="font-medium">{t[alert.details as keyof Translations]}</p>
+                                            <p className="text-xs text-muted-foreground">{alert.location}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                         </div>
+                         <div>
+                            <h4 className="font-semibold mb-2">How to Use</h4>
+                            <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+                                <li>Click <strong>Start AI Analysis</strong> to enter analysis mode.</li>
+                                <li>Select a colored claim area on the map.</li>
+                                <li>Review the AI-generated report and time-lapse imagery.</li>
+                            </ol>
+                         </div>
                       </CardContent>
                     </Card>
                   )}
@@ -462,5 +481,3 @@ export default function ForestWatchdogPage() {
     </SidebarProvider>
   );
 }
-
-    
