@@ -64,5 +64,11 @@
   "new_cfr_claim_received": "ନୂଆ CFR ଦାବି ପ୍ରାପ୍ତ ହେଲା",
   "dispute_resolved": "ବିବାଦ ସମାଧାନ ହେଲା",
   "notifications": "ବିଜ୍ଞପ୍ତି",
-  "toggle_notifications": "ବିଜ୍ଞପ୍ତି ଟୋଗଲ୍ କରନ୍ତୁ"
+  "toggle_notifications": "ବିଜ୍ଞପ୍ତି ଟୋଗଲ୍ କରନ୍ତୁ",
+  "claims_overview": "ଦାବି ସମୀକ୍ଷା",
+  "claims_overview_description": "ସେମାନଙ୍କର ବର୍ତ୍ତମାନର ସ୍ଥିତି ଅନୁଯାୟୀ ସମସ୍ତ ଦାବିର ସାରାଂଶ",
+  "ai_verified": "AI ସତ୍ୟାପିତ",
+  "approved": "ଅନୁମୋଦିତ",
+  "rejected": "ପ୍ରତ୍ୟାଖ୍ୟାନ",
+  "total": "ମୋଟ"
 }

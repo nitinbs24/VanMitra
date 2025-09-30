@@ -48,6 +48,7 @@ import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
 import { cn } from '@/lib/utils';
+import { ClaimsOverviewChart } from '@/components/admin/claims-overview-chart';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
@@ -216,8 +217,8 @@ export default function AdminDashboard() {
                     <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.english}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('hi')} className="font-bold">{t.hindi}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setLang('or')} className="font-bold">{t.odia}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.bengali}</DropdownMenuItem>
-                    <DropdownMenuItem className="font-bold">{t.tamil}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.bengali}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => setLang('en')} className="font-bold">{t.tamil}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
@@ -266,28 +267,28 @@ export default function AdminDashboard() {
                 </Card>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
-                <div className="lg:col-span-2 flex flex-col gap-4">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
-                        <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
-                          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
-                            <TabsTrigger value="odisha">{t.odisha}</TabsTrigger>
-                            <TabsTrigger value="madhya-pradesh">{t.madhya_pradesh}</TabsTrigger>
-                            <TabsTrigger value="telangana">{t.telangana}</TabsTrigger>
-                            <TabsTrigger value="tripura">{t.tripura}</TabsTrigger>
-                          </TabsList>
-                        </Tabs>
-                      </CardHeader>
-                      <CardContent className="h-[400px] md:h-[500px] w-full">
-                        <InteractiveMap selectedState={selectedState} />
-                      </CardContent>
-                    </Card>
-                </div>
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>{t.national_fra_claims_atlas}</CardTitle>
+                    <Tabs value={selectedState} onValueChange={(value) => setSelectedState(value as StateId)}>
+                      <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
+                        <TabsTrigger value="odisha">{t.odisha}</TabsTrigger>
+                        <TabsTrigger value="madhya-pradesh">{t.madhya_pradesh}</TabsTrigger>
+                        <TabsTrigger value="telangana">{t.telangana}</TabsTrigger>
+                        <TabsTrigger value="tripura">{t.tripura}</TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  </CardHeader>
+                  <CardContent className="h-[400px] w-full">
+                    <InteractiveMap selectedState={selectedState} />
+                  </CardContent>
+                </Card>
+                
+                <div className="flex flex-col gap-4">
+                  <ClaimsOverviewChart translations={t} />
 
-                <div className="lg:col-span-1 flex flex-col">
-                  <Card className="flex flex-col flex-1">
+                  <Card className="flex-1 flex flex-col">
                     <CardHeader>
                       <CardTitle>{t.recent_activity}</CardTitle>
                       <CardDescription>
@@ -328,6 +329,7 @@ export default function AdminDashboard() {
                     </CardContent>
                   </Card>
                 </div>
+
               </div>
             </main>
           </div>

@@ -229,5 +229,8 @@
   "ifr": "आईएफआर",
   "cfr": "सीएफआर",
   "toggle_notifications": "अधिसूचनाएं टॉगल करें",
-  "notifications": "अधिसूचनाएं"
+  "notifications": "अधिसूचनाएं",
+  "claims_overview": "दावों का अवलोकन",
+  "claims_overview_description": "उनकी वर्तमान स्थिति के अनुसार सभी दावों का सारांश।",
+  "total": "कुल"
 }
