@@ -11,6 +11,7 @@ import {
   Circle,
   Globe,
   Loader2,
+  FileCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -60,16 +61,18 @@ import {
   ExtractClaimDetailsOutput,
 } from '@/ai/flows/extract-claim-details';
 import { useToast } from '@/hooks/use-toast';
+import { storage } from '@/lib/firebase';
+import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
+import { Progress } from '@/components/ui/progress';
 
 type Locale = 'en' | 'hi' | 'or';
 type Translations = typeof en;
 
 const translations: Record<Locale, Translations> = { en, hi, or };
+type UploadStatus = 'idle' | 'uploading' | 'success' | 'error' | 'processing';
 
 export default function UploadClaimPage() {
-  const [isFileUploaded, setIsFileUploaded] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
   const [claimId, setClaimId] = useState('');
   const [formData, setFormData] = useState<Partial<ExtractClaimDetailsOutput>>(
     {}
@@ -79,6 +82,10 @@ export default function UploadClaimPage() {
   const [t, setT] = useState<Translations>(translations.en);
   const { toast } = useToast();
 
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStatus, setUploadStatus] = useState<UploadStatus>('idle');
+  const [fileName, setFileName] = useState<string | null>(null);
+
   useEffect(() => {
     setT(translations[lang]);
   }, [lang]);
@@ -86,34 +93,67 @@ export default function UploadClaimPage() {
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    
-    setIsFileUploaded(true);
-    setIsProcessing(true);
+
+    setUploadStatus('uploading');
+    setUploadProgress(0);
+    setFileName(file.name);
     setFormData({});
 
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = async () => {
-      const dataUri = reader.result as string;
-      try {
-        const result = await extractClaimDetails({ documentDataUri: dataUri });
-        setFormData(result);
-        toast({
-          title: 'Details Extracted',
-          description: 'Please review the auto-filled form for accuracy.',
-        });
-      } catch (error) {
-        console.error("OCR failed:", error);
+    const storageRef = ref(storage, `claims/${file.name}`);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+
+    uploadTask.on('state_changed', 
+      (snapshot) => {
+        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setUploadProgress(progress);
+      }, 
+      (error) => {
+        console.error("Upload failed:", error);
+        setUploadStatus('error');
         toast({
           variant: 'destructive',
-          title: 'OCR Failed',
-          description: 'Could not extract details from the document. Please fill the form manually.',
+          title: 'Upload Failed',
+          description: 'There was an error uploading your file. Please try again.',
         });
-      } finally {
-        setIsProcessing(false);
+      }, 
+      () => {
+        setUploadStatus('success');
+        toast({
+          title: 'File Uploaded Successfully!',
+          description: 'Now processing the document to extract details.',
+        });
+
+        getDownloadURL(uploadTask.snapshot.ref).then(async (downloadURL) => {
+          // Now that we have the URL, we can proceed with OCR
+          setUploadStatus('processing');
+          
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = async () => {
+            const dataUri = reader.result as string;
+            try {
+              const result = await extractClaimDetails({ documentDataUri: dataUri });
+              setFormData(result);
+              toast({
+                title: 'Details Extracted',
+                description: 'Please review the auto-filled form for accuracy.',
+              });
+            } catch (error) {
+              console.error("OCR failed:", error);
+              toast({
+                variant: 'destructive',
+                title: 'OCR Failed',
+                description: 'Could not extract details from the document. Please fill the form manually.',
+              });
+            } finally {
+              setUploadStatus('idle'); // Back to idle after processing
+            }
+          };
+        });
       }
-    };
+    );
   };
+
 
   const handleFormChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -135,6 +175,11 @@ export default function UploadClaimPage() {
   };
 
   const progressSteps = ['claim_submitted_step', 'under_review_step', 'verified_step'];
+
+  const isProcessing = uploadStatus === 'processing';
+  const isUploading = uploadStatus === 'uploading';
+  const isOCRSuccess = Object.keys(formData).length > 0;
+
 
   return (
     <SidebarProvider>
@@ -259,43 +304,57 @@ export default function UploadClaimPage() {
                        </p>
                     </div>
                   ) : (
-                    <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {/* Step 1 */}
                       <div className="space-y-4">
                         <h2 className="text-xl md:text-2xl font-semibold">
                           {t.step_1_title}
                         </h2>
-                        <div className="flex w-full items-center justify-center">
-                          <label
-                            htmlFor="dropzone-file"
-                            className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 hover:bg-muted text-center"
-                          >
-                            <div className="flex flex-col items-center justify-center pb-6 pt-5">
-                              <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
-                              <p className="mb-2 text-sm text-muted-foreground">
-                                <span className="font-semibold">
-                                  {t.drag_and_drop_claim}
-                                </span>
-                              </p>
-                              <p className="text-xs text-muted-foreground">
-                                PDF, PNG, JPG (MAX. 10MB)
-                              </p>
+                        <label
+                          htmlFor="dropzone-file"
+                          className={cn(
+                            "flex h-full min-h-[300px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background/50 text-center hover:bg-muted",
+                            (isUploading || isProcessing) && "cursor-not-allowed"
+                          )}
+                        >
+                          <div className="flex flex-col items-center justify-center pb-6 pt-5">
+                            {uploadStatus === 'success' || isOCRSuccess ? (
+                                <FileCheck className="mb-4 h-12 w-12 text-green-500" />
+                            ) : (
+                                <UploadCloud className="mb-4 h-8 w-8 text-muted-foreground" />
+                            )}
+                            
+                            <p className="mb-2 text-sm text-muted-foreground">
+                              <span className="font-semibold">
+                                {t.drag_and_drop_claim}
+                              </span>
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              PDF, PNG, JPG (MAX. 10MB)
+                            </p>
+                          </div>
+                          <input
+                            id="dropzone-file"
+                            type="file"
+                            className="hidden"
+                            accept=".pdf,.png,.jpg,.jpeg"
+                            onChange={handleFileChange}
+                            disabled={isUploading || isProcessing}
+                          />
+                        </label>
+                         {isUploading && (
+                            <div className="space-y-2">
+                                <div className="flex justify-between text-sm font-medium">
+                                    <p>Uploading {fileName}...</p>
+                                    <p>{Math.round(uploadProgress)}%</p>
+                                </div>
+                                <Progress value={uploadProgress} />
                             </div>
-                            <input
-                              id="dropzone-file"
-                              type="file"
-                              className="hidden"
-                              accept=".pdf,.png,.jpg,.jpeg"
-                              onChange={handleFileChange}
-                              disabled={isProcessing}
-                            />
-                          </label>
-                        </div>
+                        )}
                       </div>
 
                       {/* Step 2 */}
-                      {(isFileUploaded) && (
-                        <div className="space-y-4 animate-in fade-in duration-500">
+                      <div className="space-y-4">
                           <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-2">
                             {t.step_2_title}
                             {isProcessing && <Loader2 className="h-5 w-5 animate-spin" />}
@@ -303,8 +362,8 @@ export default function UploadClaimPage() {
                           <p className="text-sm text-muted-foreground">
                             {t.step_2_description}
                           </p>
-                          <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                            <div className="space-y-2">
+                          <form className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                            <div className="space-y-2 sm:col-span-2">
                               <Label htmlFor="claimantName">
                                 {t.claimant_name_label}
                               </Label>
@@ -313,10 +372,10 @@ export default function UploadClaimPage() {
                                 placeholder={t.claimant_name_placeholder}
                                 value={formData.claimantName || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
-                            <div className="space-y-2">
+                            <div className="space-y-2 sm:col-span-2">
                               <Label htmlFor="fatherOrHusbandName">
                                 {t.father_husband_name_label}
                               </Label>
@@ -325,7 +384,7 @@ export default function UploadClaimPage() {
                                 placeholder={t.father_husband_name_placeholder}
                                 value={formData.fatherOrHusbandName || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
                             <div className="space-y-2">
@@ -333,7 +392,7 @@ export default function UploadClaimPage() {
                               <Select
                                 value={formData.claimType || ''}
                                 onValueChange={(value) => handleSelectChange('claimType', value)}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               >
                                 <SelectTrigger id="claimType">
                                   <SelectValue placeholder={t.select_claim_type_placeholder} />
@@ -348,6 +407,18 @@ export default function UploadClaimPage() {
                                 </SelectContent>
                               </Select>
                             </div>
+                             <div className="space-y-2">
+                              <Label htmlFor="claimArea">
+                                {t.claim_area_label}
+                              </Label>
+                              <Input
+                                id="claimArea"
+                                placeholder="e.g., 2.5 Hectares"
+                                value={formData.claimArea || ''}
+                                onChange={handleFormChange}
+                                disabled={isProcessing || !isOCRSuccess}
+                              />
+                            </div>
                             <div className="space-y-2">
                               <Label htmlFor="village">{t.village_label}</Label>
                               <Input
@@ -355,7 +426,7 @@ export default function UploadClaimPage() {
                                 placeholder={t.village_placeholder}
                                 value={formData.village || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
                             <div className="space-y-2">
@@ -365,7 +436,7 @@ export default function UploadClaimPage() {
                                 placeholder={t.district_placeholder}
                                 value={formData.district || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
                             <div className="space-y-2">
@@ -375,22 +446,11 @@ export default function UploadClaimPage() {
                                 placeholder={t.state_placeholder}
                                 value={formData.state || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="claimArea">
-                                {t.claim_area_label}
-                              </Label>
-                              <Input
-                                id="claimArea"
-                                placeholder="e.g., 2.5 Hectares"
-                                value={formData.claimArea || ''}
-                                onChange={handleFormChange}
-                                disabled={isProcessing}
-                              />
-                            </div>
-                            <div className="space-y-2 md:col-span-2">
+                           
+                            <div className="space-y-2 sm:col-span-2">
                               <Label htmlFor="briefDescription">
                                 {t.brief_description_label}
                               </Label>
@@ -400,16 +460,15 @@ export default function UploadClaimPage() {
                                 rows={4}
                                 value={formData.briefDescription || ''}
                                 onChange={handleFormChange}
-                                disabled={isProcessing}
+                                disabled={isProcessing || !isOCRSuccess}
                               />
                             </div>
                           </form>
-                          <Button size="lg" className="w-full md:w-auto" onClick={handleSubmit} disabled={isProcessing}>
+                          <Button size="lg" className="w-full sm:w-auto" onClick={handleSubmit} disabled={isProcessing || !isOCRSuccess}>
                              {isProcessing ? t.processing : t.submit_claim_application}
                           </Button>
                         </div>
-                      )}
-                    </>
+                    </div>
                   )}
                 </CardContent>
               </Card>
