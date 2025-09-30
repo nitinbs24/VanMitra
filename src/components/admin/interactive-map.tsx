@@ -151,7 +151,7 @@ type InteractiveMapProps = {
   showLayers?: Partial<LayerVisibility>;
 };
 
-export function InteractiveMap({ selectedState, onPolygonClick, isClickable = false, showLayers: initialShowLayers = { claims: true, farmlands: true, waterbodies: true, settlements: true } }: InteractiveMapProps) {
+export function InteractiveMap({ selectedState, onPolygonClick, isClickable = false, showLayers: initialShowLayers }: InteractiveMapProps) {
   const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey,
@@ -159,10 +159,10 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
   });
 
   const [layers, setLayers] = useState<LayerVisibility>({
-    claims: initialShowLayers.claims ?? true,
-    farmlands: initialShowLayers.farmlands ?? true,
-    waterbodies: initialShowLayers.waterbodies ?? true,
-    settlements: initialShowLayers.settlements ?? true,
+    claims: initialShowLayers?.claims ?? true,
+    farmlands: initialShowLayers?.farmlands ?? true,
+    waterbodies: initialShowLayers?.waterbodies ?? true,
+    settlements: initialShowLayers?.settlements ?? true,
   });
 
   const handleLayerToggle = (layer: keyof LayerVisibility) => {
@@ -173,7 +173,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
 
   if (!googleMapsApiKey) {
     return (
-      <div className="flex h-[500px] w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
+      <div className="flex h-full w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
         Google Maps API key is missing. Please add it to your environment variables.
       </div>
     );
@@ -181,7 +181,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
 
   if (loadError) {
     return (
-      <div className="flex h-[500px] w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
+      <div className="flex h-full w-full items-center justify-center rounded-md bg-destructive/10 text-destructive">
         Error loading map. Please check your API key and ensure the 'Maps JavaScript API' is enabled in the Google Cloud Console.
       </div>
     );
@@ -206,7 +206,7 @@ export function InteractiveMap({ selectedState, onPolygonClick, isClickable = fa
   };
 
   return (
-    <div className="relative h-full w-full rounded-md bg-muted overflow-hidden">
+    <div className="relative h-full w-full">
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
