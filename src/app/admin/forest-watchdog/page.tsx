@@ -115,33 +115,24 @@ export default function ForestWatchdogPage() {
     [year]
   );
 
-  const handlePolygonClick = async (claim: Claim) => {
+  const handlePolygonClick = (claim: Claim) => {
     if (analysisMode === 'select') {
       setSelectedClaim(claim);
-      setAnalysisMode('analyzing');
+      setAnalysisMode('analyzing'); // briefly show analyzing state
       setAnalysisResult(null);
 
-      // This is a mock data URI. In a real app, you would generate this from the map.
-      const mockSatelliteImage =
-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
-
-      try {
-        const result = await detectDeforestationThreats({
-          satelliteImageDataUri: mockSatelliteImage,
-          locationDescription: `Analysis for claim ${claim.id}, Status: ${claim.status}`,
-        });
-        setAnalysisResult(result);
+      const mockResult: DetectDeforestationThreatsOutput = {
+        threatDetected: true,
+        threatDescription: "Significant deforestation of approximately 12 Hectares detected between 2022 and 2023. Satellite imagery shows patterns consistent with illegal logging and early signs of road construction.",
+        confidenceLevel: 0.88,
+        suggestedActions: "1. Immediate ground-truthing required by the local forest department. 2. Cross-reference with any approved development projects in the vicinity. 3. Issue a high-priority alert to the District Level Committee."
+      };
+      
+      // Simulate analysis time
+      setTimeout(() => {
+        setAnalysisResult(mockResult);
         setAnalysisMode('results');
-      } catch (error) {
-        console.error('Analysis failed:', error);
-        toast({
-          variant: 'destructive',
-          title: 'AI Analysis Failed',
-          description:
-            'There was an error while analyzing the land parcel. Please try again.',
-        });
-        setAnalysisMode('select');
-      }
+      }, 500);
     }
   };
 
