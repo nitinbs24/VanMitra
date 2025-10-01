@@ -106,14 +106,14 @@ export default function UploadClaimPage() {
     // Simulate AI processing delay
     setTimeout(() => {
       const mockData: ExtractClaimDetailsOutput = {
-        claimantName: 'Ramu Gond & Others',
-        fatherOrHusbandName: 'N/A',
-        claimType: 'CFR',
-        village: 'Konda Gaon',
-        district: 'Bastar',
-        state: 'Madhya Pradesh',
-        claimArea: '55.2 Hectares',
-        briefDescription: 'Community claim for ancestral forest land used for collecting minor forest produce and for cultural purposes. Evidence includes traditional boundary map and testimonies from village elders.',
+        claimantName: 'Mangala Munda',
+        fatherOrHusbandName: 'Budhu Munda',
+        claimType: 'IFR',
+        village: 'Raiboga',
+        district: 'Sundargarh',
+        state: 'Odisha',
+        claimArea: 'Approximately 1.8 Hectares',
+        briefDescription: 'Individual Forest Right claim for land that has been in the family\'s possession for multiple generations. The claim is for agricultural purposes.',
       };
       
       setFormData(mockData);
