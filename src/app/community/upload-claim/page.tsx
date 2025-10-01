@@ -100,7 +100,7 @@ export default function UploadClaimPage() {
 
     toast({
       title: 'File Selected',
-      description: 'Simulating document analysis...',
+      description: 'Extracting information...',
     });
 
     // Simulate AI processing delay
@@ -450,3 +450,5 @@ export default function UploadClaimPage() {
     </SidebarProvider>
   );
 }
+
+    
