@@ -52,9 +52,9 @@ import en from '@/app/locales/en/common.json';
 import hi from '@/app/locales/hi/common.json';
 import or from '@/app/locales/or/common.json';
 import {
-  analyzeLandParcel,
-  AnalyzeLandParcelOutput,
-} from '@/ai/flows/analyze-land-parcels';
+  detectDeforestationThreats,
+  DetectDeforestationThreatsOutput,
+} from '@/ai/flows/detect-deforestation-threats';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -96,7 +96,7 @@ export default function ForestWatchdogPage() {
   const [selectedClaim, setSelectedClaim] = useState<Claim | null>(null);
   const [year, setYear] = useState(2022);
   const [analysisResult, setAnalysisResult] =
-    useState<AnalyzeLandParcelOutput | null>(null);
+    useState<DetectDeforestationThreatsOutput | null>(null);
 
   const [lang, setLang] = useState<Locale>('en');
   const [t, setT] = useState<Translations>(translations.en);
@@ -126,9 +126,9 @@ export default function ForestWatchdogPage() {
         'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
       try {
-        const result = await analyzeLandParcel({
+        const result = await detectDeforestationThreats({
           satelliteImageDataUri: mockSatelliteImage,
-          parcelDescription: `Analysis for claim ${claim.id}, Status: ${claim.status}`,
+          locationDescription: `Analysis for claim ${claim.id}, Status: ${claim.status}`,
         });
         setAnalysisResult(result);
         setAnalysisMode('results');
@@ -188,36 +188,32 @@ export default function ForestWatchdogPage() {
         ) : (
           analysisResult && (
             <div className="space-y-4 text-sm">
-              <div>
-                <h4 className="font-semibold">{t.key_features}</h4>
-                <ul className="list-disc pl-5 text-muted-foreground">
-                  {analysisResult.keyFeatures.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold">{t.usage_patterns}</h4>
-                <ul className="list-disc pl-5 text-muted-foreground">
-                  {analysisResult.usagePatterns.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold">{t.fra_compliance_risks}</h4>
-                <ul className="list-disc pl-5 text-muted-foreground">
-                  {analysisResult.fraComplianceRisks.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold">{t.land_dispute_potential}</h4>
-                <p className="text-muted-foreground">
-                  {analysisResult.landDisputePotential}
-                </p>
-              </div>
+                {analysisResult.threatDetected ? (
+                    <Alert variant="destructive">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>Deforestation Threat Detected!</AlertTitle>
+                    <AlertDescription className='space-y-2'>
+                       <p>{analysisResult.threatDescription}</p>
+                        <div>
+                          <strong>Confidence:</strong>{' '}
+                          <Badge variant="secondary">
+                            {(analysisResult.confidenceLevel * 100).toFixed(0)}%
+                          </Badge>
+                        </div>
+                        <div>
+                          <strong>Suggested Actions:</strong>
+                           <p>{analysisResult.suggestedActions}</p>
+                        </div>
+                    </AlertDescription>
+                    </Alert>
+                ) : (
+                     <Alert>
+                        <AlertTitle>No Immediate Threats Detected</AlertTitle>
+                        <AlertDescription>
+                            {analysisResult.threatDescription}
+                        </AlertDescription>
+                     </Alert>
+                )}
             </div>
           )
         )}
