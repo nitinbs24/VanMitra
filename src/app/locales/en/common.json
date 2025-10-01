@@ -130,7 +130,7 @@
   "dispute_description_3": "Our approved claim (#FRA004) has an error in the official record. The total area is listed as 150 hectares, but the surveyed and agreed-upon area is 155 hectares. We have attached the survey documents for correction.",
   "dispute_description_4": "For the past month, we have witnessed illegal sand mining from the riverbed that flows through our community forest. This is destroying the river ecosystem. We request immediate intervention.",
   "dispute_description_5": "My IFR claim (#FRA007) is still pending with a moderate confidence score. It has been several months. I would like to know the reason for the delay and if any further information is required from my side.",
-  "ai_deforestation_monitoring": "AI-Powered Deforestation Monitoring",
+  "ai_deforestation_monitoring": "AI-Powered Analysis",
   "watchdog_description_inactive": "Click \"Start AI Analysis\" to begin monitoring a claim area for environmental changes.",
   "watchdog_description_select": "Select a claim polygon on the map to begin analysis.",
   "watchdog_description_analyzing": "Analyzing claim area",
