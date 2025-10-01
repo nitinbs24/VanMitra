@@ -112,7 +112,7 @@ export default function UploadClaimPage() {
         village: 'Raiboga',
         district: 'Sundargarh',
         state: 'Odisha',
-        claimArea: 'Approximately 1.8 Hectares',
+        claimArea: '1.8',
         briefDescription: 'Individual Forest Right claim for land that has been in the family\'s possession for multiple generations. The claim is for agricultural purposes.',
       };
       
@@ -450,5 +450,3 @@ export default function UploadClaimPage() {
     </SidebarProvider>
   );
 }
-
-    
